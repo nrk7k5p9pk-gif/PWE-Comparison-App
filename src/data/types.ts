@@ -87,6 +87,14 @@ export interface OfferWarranties {
   installerYears: number | null;
 }
 
+/** Angehängtes Foto/PDF des Angebots; die Datei selbst liegt in IndexedDB (siehe attachments.ts). */
+export interface AttachmentMeta {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+}
+
 /** Ein Angebot (CLAUDE.md 4.2). */
 export interface Offer {
   id: string;
@@ -114,6 +122,8 @@ export interface Offer {
 
   /** Vom Anbieter angegebene Jahresproduktion in kWh. */
   claimedAnnualProductionKwh: number | null;
+  /** Installationszeitraum in Wochen (frei, z. B. „4–6“). */
   installationPeriod: string;
   notes: string;
+  attachments: AttachmentMeta[];
 }

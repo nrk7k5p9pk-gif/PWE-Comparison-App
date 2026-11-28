@@ -76,3 +76,16 @@ describe('Demo-Angebote', () => {
     expect(a?.validUntil).toBe('2026-12-28');
   });
 });
+
+describe('Normalisieren', () => {
+  it('ergänzt fehlende Felder älterer Angebote', async () => {
+    const { normalizeOffer } = await import('./defaults');
+    const old = { id: 'x', installer: 'Alt', modules: { powerW: 400 } } as never;
+    const o = normalizeOffer(old);
+    expect(o.installer).toBe('Alt');
+    expect(o.modules.powerW).toBe(400);
+    expect(o.modules.count).toBeNull();
+    expect(o.attachments).toEqual([]);
+    expect(o.scope.dgegRegistration).toBe(false);
+  });
+});

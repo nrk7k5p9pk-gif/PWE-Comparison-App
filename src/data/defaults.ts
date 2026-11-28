@@ -81,5 +81,21 @@ export function emptyOffer(now = new Date()): Offer {
     claimedAnnualProductionKwh: null,
     installationPeriod: '',
     notes: '',
+    attachments: [],
+  };
+}
+
+/** Ergänzt fehlende Felder (z. B. aus einer älteren App-Version gespeicherte Angebote). */
+export function normalizeOffer(stored: Partial<Offer> & { id: string }): Offer {
+  const base = emptyOffer();
+  return {
+    ...base,
+    ...stored,
+    modules: { ...base.modules, ...stored.modules },
+    inverter: { ...base.inverter, ...stored.inverter },
+    battery: { ...base.battery, ...stored.battery },
+    scope: { ...base.scope, ...stored.scope },
+    warranties: { ...base.warranties, ...stored.warranties },
+    attachments: stored.attachments ?? [],
   };
 }

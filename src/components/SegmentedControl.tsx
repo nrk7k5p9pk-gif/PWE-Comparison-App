@@ -33,7 +33,10 @@ export function SegmentedControl<T extends string>({
   const name = useId();
   // Lange Beschriftungen: in schmalen Containern (Handy, Split View) 2er-Raster statt gequetschter
   // Reihe – so wird kein Wort mitten im Wort getrennt (CLAUDE.md 5.3).
-  const long = options.length >= 3 && options.some((o) => o.label.length > 10);
+  const longestWord = Math.max(
+    ...options.flatMap((o) => o.label.split(/\s+/).map((w) => w.length)),
+  );
+  const long = options.length >= 4 || (options.length >= 3 && longestWord > 10);
   return (
     <fieldset className="@container min-w-0">
       <legend className={hideLabel ? 'sr-only' : 'mb-2 text-[15px] font-semibold'}>{label}</legend>

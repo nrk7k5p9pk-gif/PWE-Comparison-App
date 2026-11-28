@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { defaultProfile } from '../data/defaults';
+import { defaultProfile, newId, normalizeOffer } from '../data/defaults';
 import { DEMO_IDS, demoOffers } from '../data/demoOffers';
 import type { HouseholdProfile, Offer } from '../data/types';
 import { createIdbStorage } from './idbStorage';
@@ -19,6 +19,8 @@ interface DataState {
   updateProfile: (patch: Partial<HouseholdProfile>) => void;
   saveOffer: (offer: Offer) => void;
   deleteOffer: (id: string) => void;
+  /** Kopie eines Angebots (z. B. eines Beispiels zum Bearbeiten); gibt die neue ID zurück. */
+  duplicateOffer: (id: string) => string | null;
   loadDemoOffers: () => void;
   removeDemoOffers: () => void;
   setCompareIds: (ids: string[] | null) => void;
@@ -28,7 +30,7 @@ export const DATA_STORAGE_KEY = 'solarcheck-data';
 
 export const useData = create<DataState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       profile: defaultProfile(),
       offers: [],
       compareIds: null,
@@ -55,6 +57,21 @@ export const useData = create<DataState>()(
           offers: s.offers.filter((o) => o.id !== id),
           compareIds: s.compareIds?.filter((c) => c !== id) ?? null,
         })),
+
+      duplicateOffer: (id) => {
+        const source = get().offers.find((o) => o.id === id);
+        if (!source) return null;
+        const now = new Date().toISOString();
+        const copy = {
+          ...structuredClone(source),
+          id: newId(),
+          isDemo: false,
+          createdAt: now,
+          updatedAt: now,
+        };
+        set((s) => ({ offers: [...s.offers, copy] }));
+        return copy.id;
+      },
 
       loadDemoOffers: () =>
         set((s) => {
@@ -85,10 +102,11 @@ export const useData = create<DataState>()(
           ...current,
           ...p,
           profile: { ...defaultProfile(), ...p.profile },
-          offers: p.offers ?? [],
+          offers: (p.offers ?? []).map(normalizeOffer),
         };
       },
-      onRehydrateStorage: () => () => useData.setState({ hydrated: true }),
+      // Mikrotask: beim synchronen Laden (Speicher im Arbeitsspeicher) existiert useData sonst noch nicht.
+      onRehydrateStorage: () => () => queueMicrotask(() => useData.setState({ hydrated: true })),
     },
   ),
 );

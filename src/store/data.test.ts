@@ -55,3 +55,19 @@ describe('Auswahl für den Vergleich', () => {
     expect(selectCompareOffers(offers, ids).map((o) => o.id)).toEqual([ids[1], ids[0]]);
   });
 });
+
+describe('Kopieren und Normalisieren', () => {
+  it('kopiert ein Beispiel als eigenes Angebot', () => {
+    useData.getState().loadDemoOffers();
+    const id = useData.getState().duplicateOffer('demo-a');
+    const copy = useData.getState().offers.find((o) => o.id === id);
+    expect(copy?.isDemo).toBe(false);
+    expect(copy?.installer).toBe('Exemplo Solar A');
+    expect(useData.getState().duplicateOffer('gibt-es-nicht')).toBeNull();
+  });
+
+  it('wird nach dem Laden als geladen markiert', async () => {
+    await Promise.resolve();
+    expect(useData.getState().hydrated).toBe(true);
+  });
+});

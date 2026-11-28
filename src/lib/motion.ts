@@ -52,6 +52,12 @@ export const PRESS_SCALE = 0.97;
 /** Seitenwechsel: horizontale Bewegung in px (Vorgabe 8–16 px). */
 export const PAGE_SHIFT_PX = { phone: 16, tablet: 12 } as const;
 
+/** Assistent: Schritte gleiten seitlich um diese Strecke (px). */
+export const WIZARD_SHIFT_PX = 24;
+
+/** Count-up von Kennzahlen: Dauer in Sekunden. */
+export const COUNT_UP_S = 0.9;
+
 /** Leichte Aufwärtsbewegung beim Einblenden von Karten in px. */
 export const ITEM_RISE_PX = 8;
 
@@ -90,4 +96,15 @@ export const staggerContainer: Variants = {
 export const staggerItem: Variants = {
   hidden: { opacity: 0, y: ITEM_RISE_PX },
   show: target({ opacity: 1, y: 0 }, { duration: DURATION.slow, ease: EASE_IOS }),
+};
+
+/** Assistent: Schritt gleitet aus der Richtung herein (`custom` = +1 weiter, −1 zurück). */
+export const stepVariants: Variants = {
+  enter: (direction: number) => target({ opacity: 0, x: direction * WIZARD_SHIFT_PX }),
+  center: target({ opacity: 1, x: 0 }, { duration: DURATION.slow, ease: EASE_IOS }),
+  exit: (direction: number) =>
+    target(
+      { opacity: 0, x: -direction * WIZARD_SHIFT_PX },
+      { duration: DURATION.fast, ease: EASE_IOS },
+    ),
 };
