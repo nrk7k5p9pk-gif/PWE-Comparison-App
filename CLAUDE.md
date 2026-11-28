@@ -123,6 +123,54 @@ Der Nutzer arbeitet hauptsächlich auf dem iPad. Die App muss auf **allen iPad-S
 - Eingaben: Die Bildschirmtastatur darf das aktive Feld nicht verdecken. Passende Tastaturtypen verwenden (`inputmode="decimal"` für Zahlen).
 - Unterstützung für Hardware-Tastatur und Trackpad (Fokus-Ringe, Hover-Zustände, Tab-Reihenfolge)
 
+### 5.2 Motion-Design & Start-Animation (Pflicht – „Premium-Gefühl“)
+Ziel: Die App soll sich anfühlen wie ein hochwertiges Apple-Produkt. Animationen sollen erklären und Freude machen, aber nie bremsen oder ablenken.
+
+**Bibliothek:** `motion` (Motion for React, früher Framer Motion) für Seitenübergänge, Layout-Animationen und Gesten. Begründung: Spring-Physik, `AnimatePresence`, Shared-Layout-Animationen und Gesten wären mit reinem CSS sehr aufwendig. Einfache Effekte (Hover, Press, Ladeschimmer) bleiben in CSS/Tailwind. Diagramme nutzen die eingebauten Recharts-Animationen.
+
+**Start-Animation (Intro):**
+- Kurze, elegante Sonnen-Animation beim **Kaltstart** (einmal pro Sitzung, nicht bei jedem Seitenwechsel): Eine Sonne geht über einem stilisierten Horizont bzw. einer Dachlinie auf, die Strahlen drehen sich sanft und laden dabei ein Solarmodul-Raster „auf“ (Zellen leuchten nacheinander warm auf). Danach geht die Szene fließend in das App-Logo über und blendet in den Startbildschirm.
+- Komplett als **inline SVG + Motion/CSS**, keine Videos, kein Lottie und keine großen Assets. Ziel unter 15 KB.
+- Dauer insgesamt **1,2–1,8 s**. Antippen überspringt sofort. Die App lädt im Hintergrund weiter; das Intro darf den Start nie verzögern.
+- **Nahtloser Übergang:** Das statische Startbild (PWA `apple-touch-startup-image` bzw. das native Launch-Storyboard in iOS) zeigt **exakt die erste Szene** der Animation, also gleicher Hintergrund, gleiche Sonnenposition. In Capacitor `@capacitor/splash-screen` mit `launchAutoHide: false` verwenden und erst nach dem ersten Render ausblenden, damit kein Blitzen oder Springen entsteht.
+- Hell und dunkel: Im Dark Mode wird daraus ein Sonnenaufgang in der Morgendämmerung (tiefes Blau → warmes Orange).
+
+**Übergänge & Mikro-Interaktionen:**
+- Seitenwechsel: sanftes Überblenden mit leichter Bewegung (8–16 px), auf dem iPad horizontal und auf dem Handy wie iOS-Navigation
+- Navigation: Die Markierung des aktiven Tabs bzw. Seitenleisten-Eintrags gleitet mit einer Spring-Animation (`layoutId`)
+- Karten und Listen erscheinen gestaffelt (Stagger 30–50 ms)
+- Buttons: Beim Drücken skalieren sie leicht (0,97) mit Spring zurück. Hover und Fokus sind dezent.
+- Kennzahlen zählen beim ersten Erscheinen hoch (Count-up), z. B. €/kWp und Amortisation
+- Die Gesamtbewertung 0–100 ist ein Ring, der sich füllt; die Farbe wandert dabei von grau zur Ampelfarbe
+- Diagramme zeichnen sich beim Erscheinen ein: Linien wachsen von links, Balken von unten
+- Sheets und Modals kommen mit Spring von unten (Handy) bzw. als skalierendes Panel (iPad); Hintergrund weichzeichnen
+- Wizard-Schritte: Fortschrittsbalken mit Sonnen-Punkt, der weiterwandert; Schritte gleiten seitlich
+- Red Flags erscheinen mit einem einzelnen sanften „Pulse“, nicht dauerhaft blinkend
+- Abschluss-Moment: Wenn der Vergleich fertig ist, einmal ein kurzer, warmer Lichtschein („Sun-Burst“) hinter dem besten Angebot. Kein Konfetti-Kitsch.
+- Leere Zustände: kleine animierte Solar-Illustrationen (SVG) statt leerer Flächen
+- Ladezustände: Skeleton mit warmem Schimmer statt Spinner
+- iOS-App: dezente Haptik (`@capacitor/haptics`) bei wichtigen Aktionen (Angebot gespeichert, Schritt fertig, Fehler)
+
+**Animations-Tokens (zentral in `src/lib/motion.ts`):**
+- Dauern: `fast 150 ms` · `base 250 ms` · `slow 400 ms` · `intro 1200–1800 ms`
+- Easing: iOS-ähnlich `cubic-bezier(0.32, 0.72, 0, 1)`; Springs mit `stiffness ≈ 400, damping ≈ 32` für UI-Elemente
+- Alle Komponenten nutzen diese Tokens, keine Einzelwerte im Code
+
+**Qualitätsregeln:**
+- Nur `transform` und `opacity` animieren, damit es auf dem iPad mit 60–120 fps (ProMotion) flüssig läuft. Kein Animieren von `width`, `height` oder `top`.
+- `prefers-reduced-motion` respektieren: Dann gibt es kein Intro (direkt das Logo), nur Überblendungen, kein Count-up und keine Bewegungen. Zusätzlich gibt es in den Einstellungen einen Schalter „Animationen reduzieren“.
+- Keine Animation darf eine Eingabe blockieren oder Inhalte verdecken
+- Schnelles Wiederholen (Tab hin und her) darf nicht ruckeln oder sich stauen (Animationen unterbrechbar)
+
+### 5.3 Premium-Qualität – Checkliste
+- Eigenes, konsistentes Icon-Set (SVG, gleiche Strichstärke), eigenes App-Icon: Sonne + Modulraster, modern und flach, in hell und dunkel getestet
+- Klare Typo-Skala (z. B. Large Title / Title / Headline / Body / Caption wie iOS), tabellarische Ziffern (`font-variant-numeric: tabular-nums`) für alle Zahlen
+- Jeder Bildschirm hat einen durchdachten leeren Zustand, Lade- und Fehlerzustand
+- Texte freundlich, kurz und ohne Fachchinesisch; Fachbegriffe immer mit ⓘ erklärt
+- Keine „Lorem ipsum“- oder Platzhalter-Texte in der Vorschau
+- Pixel-Details: einheitliche Abstände (4-px-Raster), Radien, Schatten; keine abgeschnittenen Texte in DE/PT (längere Wörter)
+- Vor jedem Pull Request: Screenshots in hell/dunkel und in den Testbreiten aus 5.1 prüfen
+
 ## 6. Projektstruktur (Ziel)
 
 ```

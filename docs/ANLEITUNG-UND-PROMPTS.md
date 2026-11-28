@@ -41,6 +41,20 @@ Arbeite in kleinen Schritten, halte Tests und Build grün und erstelle am Ende e
 Erkläre mir zum Schluss in einfachem Deutsch, was ich jetzt in der Vorschau sehen kann und was ich auf GitHub tun muss.
 ```
 
+### Phase 1.5 – Animationen, Start-Animation & Premium-Look
+```
+Lies CLAUDE.md, besonders die Abschnitte 5.2 und 5.3.
+Setze das Motion-Design für alles um, was es schon gibt:
+- src/lib/motion.ts mit den Animations-Tokens
+- die Sonnen-Start-Animation (Intro) als inline SVG, mit nahtlosem Übergang vom statischen Startbild, Antippen zum Überspringen, hell/dunkel und prefers-reduced-motion
+- passendes apple-touch-startup-image für die PWA, das exakt der ersten Szene entspricht
+- Seitenübergänge, gleitende Markierung in Seitenleiste/Tab-Leiste, Press-Effekt auf Buttons, gestaffeltes Einblenden der Karten auf dem Startbildschirm
+- Schalter „Animationen reduzieren“ in den Einstellungen
+- neues App-Icon (Sonne + Modulraster) für PWA
+Prüfe die Animationen per Playwright-Screenshots bzw. Frames in den iPad-Testbreiten (hoch/quer) und am Handy, in hell und dunkel.
+Halte Tests und Build grün, erstelle einen Pull Request und erkläre mir, worauf ich in der Vorschau achten soll.
+```
+
 ### Phase 2 – Kernfunktionen
 ```
 Lies CLAUDE.md und docs/fachwissen-algarve.md.
