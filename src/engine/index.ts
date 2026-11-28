@@ -7,4 +7,6 @@ export * from './economics';
 export * from './analyzeOffer';
 export * from './consumption';
 export * from './compare';
+export * from './redFlags';
+export * from './scoring';
 export { roundToCents } from './math';

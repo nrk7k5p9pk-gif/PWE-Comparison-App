@@ -248,3 +248,89 @@ export const DEFAULT_ASSUMPTIONS: Readonly<Assumptions> = {
   discountRate: DEFAULT_DISCOUNT_RATE,
   analysisYears: DEFAULT_ANALYSIS_YEARS,
 };
+
+// ---------------------------------------------------------------------------
+// Warnsignale (CLAUDE.md 4.5) – Schwellen editierbar im Experten-Modus
+// ---------------------------------------------------------------------------
+
+export interface RedFlagThresholds {
+  /** Marktkorridor €/kWp (ohne Speicher). Quelle: Fachwissen Abschnitt 8. */
+  marketPriceMinEurPerKwp: number;
+  marketPriceMaxEurPerKwp: number;
+  /** Obergrenze für die Ertragsangabe des Anbieters. Fachwissen Abschnitt 6 [Annahme]. */
+  claimedYieldMaxKwhPerKwp: number;
+  /** Höchste unauffällige Anzahlung (Anteil). CLAUDE.md 4.5. */
+  downPaymentMaxShare: number;
+  /** Mindest-Montagegarantie des Installateurs in Jahren. Fachwissen Abschnitt 9 [Annahme]. */
+  installerWarrantyMinYears: number;
+  /** Mindest-Garantie Wechselrichter in Jahren. Fachwissen Abschnitt 9 [Annahme]. */
+  inverterWarrantyMinYears: number;
+  /** Ab dieser Leistung ist Telecontagem Pflicht. Fachwissen Abschnitt 3. */
+  telecontagemFromKw: number;
+  /**
+   * Speicher gilt als zu groß, wenn er die sinnvolle Größe (typischer täglicher Überschuss bzw.
+   * Nachtverbrauch, Fachwissen Abschnitt 8) um mehr als diesen Anteil überschreitet.
+   */
+  batteryOversizeTolerance: number;
+}
+
+export const DEFAULT_RED_FLAG_THRESHOLDS: Readonly<RedFlagThresholds> = {
+  marketPriceMinEurPerKwp: MARKET_PRICE_CORRIDOR_EUR_PER_KWP.min,
+  marketPriceMaxEurPerKwp: MARKET_PRICE_CORRIDOR_EUR_PER_KWP.max,
+  claimedYieldMaxKwhPerKwp: CLAIMED_YIELD_RED_FLAG_KWH_PER_KWP,
+  downPaymentMaxShare: DOWN_PAYMENT_RED_FLAG_SHARE,
+  installerWarrantyMinYears: WARRANTY_GUIDE.installerYearsMin,
+  inverterWarrantyMinYears: WARRANTY_GUIDE.inverterYearsMin,
+  telecontagemFromKw: TELECONTAGEM_REQUIRED_FROM_KW,
+  batteryOversizeTolerance: 0.25, // TODO: Quelle prüfen – Toleranz ist eine Annahme
+};
+
+// ---------------------------------------------------------------------------
+// Gesamtbewertung 0–100 (CLAUDE.md 4.4) – Gewichte editierbar im Experten-Modus
+// ---------------------------------------------------------------------------
+
+export const SCORE_CATEGORIES = [
+  'price',
+  'economics',
+  'components',
+  'warranties',
+  'scope',
+  'fit',
+] as const;
+export type ScoreCategory = (typeof SCORE_CATEGORIES)[number];
+export type ScoreWeights = Readonly<Record<ScoreCategory, number>>;
+
+/** Gewichte der Kategorien (Summe beliebig, wird normiert). Im Fachwissen nicht enthalten. */
+export const DEFAULT_SCORE_WEIGHTS: ScoreWeights = {
+  // TODO: Quelle prüfen – Gewichtung ist eine Annahme
+  price: 20,
+  economics: 30,
+  components: 15,
+  warranties: 15,
+  scope: 10,
+  fit: 10,
+};
+
+/**
+ * Skalen der Bewertung. Im Fachwissen nicht enthalten – bewusst einfach und im Experten-Modus
+ * erklärt. Preis: Korridorgrenzen aus dem Fachwissen.
+ */
+export const SCORE_SCALES = {
+  // TODO: Quelle prüfen – alle Skalen sind Annahmen
+  /** Amortisation: bis zu so vielen Jahren volle Punkte … */
+  paybackBestYears: 6,
+  /** … ab so vielen Jahren keine Punkte. */
+  paybackWorstYears: 20,
+  /** Punkte für eine Komponente: bekannte Marke / andere Marke / nicht angegeben. */
+  componentKnown: 100,
+  componentOther: 60,
+  componentMissing: 30,
+  /** Abschlag auf „Passung“, wenn der Speicher zu groß ist. */
+  oversizedBatteryFactor: 0.8,
+  /** Punktabzug von der Gesamtbewertung je Warnsignal (wichtig / weiteres). */
+  redFlagPenaltyHigh: 6,
+  redFlagPenaltyMedium: 3,
+} as const;
+
+/** Grenzen der Ampel: ab „good“ grün, ab „warn“ gelb, darunter rot. Annahme. */
+export const SCORE_BANDS = { good: 75, warn: 50 } as const; // TODO: Quelle prüfen
