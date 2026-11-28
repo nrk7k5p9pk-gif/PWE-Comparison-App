@@ -47,7 +47,7 @@ export function AppShell({ route, children }: AppShellProps) {
           tabIndex={-1}
           className="tablet:pt-[calc(env(safe-area-inset-top)+2.5rem)] tablet:pb-[calc(env(safe-area-inset-bottom)+2.5rem)] tablet:pl-10 tablet:pr-[max(2.5rem,env(safe-area-inset-right))] flex-1 pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(env(safe-area-inset-bottom)+6rem)] pl-[max(1rem,env(safe-area-inset-left))] outline-none"
         >
-          <div className="mx-auto w-full max-w-3xl">{children}</div>
+          <div className="@container mx-auto w-full max-w-3xl">{children}</div>
         </main>
       </div>
       <TabBar route={route} />

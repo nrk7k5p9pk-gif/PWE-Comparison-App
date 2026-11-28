@@ -41,7 +41,7 @@ export function HomePage() {
       <PageHeader title={t('home.title')} description={t('home.intro')} />
 
       <h2 className="mb-3 text-xl font-semibold">{t('home.stepsTitle')}</h2>
-      <ol className="tablet:grid-cols-3 mb-8 grid gap-3">
+      <ol className="mb-8 grid gap-3 @2xl:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.route}>
             <a

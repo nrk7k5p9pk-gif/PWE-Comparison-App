@@ -63,6 +63,8 @@
   body {
     @apply bg-canvas text-ink font-sans antialiased;
     min-height: 100dvh;
+    overflow-wrap: break-word;
+    hyphens: auto; /* lange deutsche Wörter sauber trennen */
   }
 
   /* Deutliche Fokus-Ringe für Hardware-Tastatur und Trackpad */
