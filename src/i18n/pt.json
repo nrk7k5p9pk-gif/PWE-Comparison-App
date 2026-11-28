@@ -176,9 +176,235 @@
   },
   "knowledge": {
     "title": "Guia e ajuda",
-    "description": "Explicações curtas sobre IVA, registo, venda de excedentes, apoios, baterias e particularidades do Algarve.",
+    "description": "Explicações curtas sobre sistemas solares no Algarve – com fontes.",
     "asOf": "Atualizado em: {{date}}",
-    "disclaimer": "Informação geral, não constitui aconselhamento jurídico ou fiscal. Confirme com o instalador ou com um contabilista."
+    "disclaimer": "Informação geral, não constitui aconselhamento jurídico ou fiscal. Confirme com o instalador ou com um contabilista.",
+    "topicsTitle": "Temas",
+    "helpersTitle": "Ajudas",
+    "sources": "Fontes",
+    "back": "Todos os temas",
+    "topics": {
+      "vat": {
+        "title": "IVA",
+        "summary": "Porque é que os preços com e sem IVA são tão diferentes.",
+        "sections": [
+          {
+            "title": "O que se aplica hoje?",
+            "text": [
+              "Desde 1 de julho de 2025 aplica-se de novo no continente – incluindo o Algarve – a taxa normal de 23 % ao fornecimento e instalação de painéis solares.",
+              "De julho de 2022 a junho de 2025 vigorou temporariamente a taxa de 6 %. Por isso, conhecidos ou propostas antigas ainda falam de preços mais baixos."
+            ]
+          },
+          {
+            "title": "Com ou sem IVA?",
+            "text": [
+              "Muitas propostas indicam preços sem IVA. Uma proposta de 14 800 € mais 23 % custa na realidade 18 204 € – mais do que uma proposta de 17 000 € com IVA incluído.",
+              "Por isso, o SolarCheck calcula sempre com o preço final com IVA. Se a proposta não o indicar, a aplicação mostra um alerta."
+            ]
+          },
+          {
+            "title": "O IVA vai voltar a descer?",
+            "text": [
+              "No Orçamento de 2026 foram rejeitadas todas as propostas para baixar o IVA dos painéis solares. A proposta de Orçamento para 2027 está no Parlamento – ainda não se sabe se algo muda."
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "title": "Registo na DGEG",
+        "summary": "Que sistema precisa de que registo.",
+        "sections": [
+          {
+            "title": "O que é necessário?",
+            "text": [
+              "A base legal é o Decreto-Lei 15/2022, na redação do Decreto-Lei 130/2026.",
+              "Os sistemas domésticos típicos de 3 a 15 kWp precisam de uma comunicação prévia no portal da DGEG."
+            ]
+          },
+          {
+            "title": "Os limites em resumo",
+            "text": [
+              "O limite de 800 W aplica-se desde 28 de agosto de 2026; antes era de 700 W."
+            ],
+            "points": [
+              "Até 800 W sem injeção: sem registo",
+              "Até 800 W com injeção: comunicação prévia",
+              "Mais de 800 W até 30 kW: comunicação prévia",
+              "Mais de 30 kW até 1 MW: registo prévio e certificado de exploração",
+              "Mais de 1 MW: licença de produção e de exploração"
+            ]
+          },
+          {
+            "title": "O que significa para a sua proposta?",
+            "text": [
+              "Uma boa proposta inclui o registo. Se não estiver incluído, o SolarCheck mostra um alerta. O operador da rede no continente é a E-REDES."
+            ]
+          }
+        ]
+      },
+      "surplus": {
+        "title": "Vender o excedente",
+        "summary": "Porque a energia que consome vale mais do que a que vende.",
+        "sections": [
+          {
+            "title": "Sem net metering",
+            "text": [
+              "Em Portugal o excedente não é compensado com o seu consumo. É vendido a um preço negociado livremente – fixo ou indexado ao preço grossista (OMIE).",
+              "Por isso, cada kWh que consome vale muito mais do que um kWh vendido."
+            ]
+          },
+          {
+            "title": "Quanto se paga?",
+            "text": [
+              "O SolarCheck calcula com 0,03 € por kWh. Pode alterar o valor na secção Casa."
+            ],
+            "points": [
+              "Goldenergy: fixo de 0,03 € por kWh para sistemas até 10 kW, só para clientes de eletricidade próprios",
+              "Comunidade DECO: fixo de cerca de 0,035 a 0,039 €, indexado cerca de 0,005 a 0,009 € por kWh"
+            ]
+          },
+          {
+            "title": "Obrigações",
+            "text": [
+              "Segundo a Lei 29/2026, a ERSE deve disponibilizar um comparador gratuito de compradores (agregadores). Pode manter o seu fornecedor de eletricidade e vender o excedente a outro."
+            ],
+            "points": [
+              "O contador tem de medir nos dois sentidos; o custo é do operador da rede.",
+              "A partir de 4 kW a telecontagem é obrigatória; o custo é seu.",
+              "É preciso declarar início de atividade nas Finanças.",
+              "Os rendimentos do excedente até 1000 € por ano estão isentos de IRS; mantêm-se as obrigações de IVA e de declaração."
+            ]
+          }
+        ]
+      },
+      "subsidies": {
+        "title": "Apoios",
+        "summary": "O que existe atualmente – e o que não existe.",
+        "sections": [
+          {
+            "title": "De momento, sem apoios abertos",
+            "text": [
+              "O programa “Edifícios + Sustentáveis” terminou; não foi anunciada nova fase.",
+              "A segunda fase do E-Lar está fechada a novas candidaturas.",
+              "Em janeiro de 2026 foi anunciado um novo programa de vales para painéis solares com bateria. Em julho de 2026 foi dito que um arranque este ano é improvável."
+            ]
+          },
+          {
+            "title": "Impostos",
+            "text": [
+              "Não existe dedução no IRS para sistemas solares."
+            ]
+          },
+          {
+            "title": "No SolarCheck",
+            "text": [
+              "Os apoios não entram no cálculo. Conte com o preço total – se surgir algum apoio, tanto melhor."
+            ]
+          }
+        ]
+      },
+      "battery": {
+        "title": "Bateria: sim ou não?",
+        "summary": "Quando compensa uma bateria e que tamanho deve ter.",
+        "sections": [
+          {
+            "title": "Para que serve",
+            "text": [
+              "Uma bateria guarda a energia solar do dia para a noite. Assim usa mais energia própria e compra menos à rede.",
+              "Perdem-se cerca de 10 % na carga e descarga."
+            ]
+          },
+          {
+            "title": "Quanto custa",
+            "text": [
+              "Uma bateria aumenta o preço do sistema em cerca de 2000 a 4000 €. Preços de tabela de uma gama: 4180 € para 5 kWh, 6410 € para 10 kWh e 8828 € para 15 kWh – baterias pequenas são mais caras por kWh."
+            ]
+          },
+          {
+            "title": "O tamanho certo",
+            "text": [
+              "Uma bateria só compensa até ao tamanho do seu excedente diário típico ou do consumo noturno. Se for maior, paga capacidade que nunca é carregada.",
+              "O que conta é a capacidade útil, não a nominal. O SolarCheck verifica cada proposta e mostra um alerta se a bateria for grande demais."
+            ]
+          }
+        ]
+      },
+      "algarve": {
+        "title": "Particularidades do Algarve",
+        "summary": "Sol, poeira do Sara, ar salino e vento.",
+        "sections": [
+          {
+            "title": "Muito sol",
+            "text": [
+              "O Algarve tem mais de 3000 horas de sol por ano. É realista contar com cerca de 1400 a 1700 kWh por kWp e ano; o SolarCheck usa 1600 kWh para telhados virados a sul.",
+              "O calor reduz ligeiramente a produção. O coeficiente de temperatura na ficha técnica dos painéis indica quanto."
+            ]
+          },
+          {
+            "title": "Poeira do Sara",
+            "text": [
+              "A poeira do Sara pode depositar-se nos painéis. A limpeza regular faz parte – pergunte se limpeza ou manutenção estão incluídas e quanto custam."
+            ]
+          },
+          {
+            "title": "Ar salino na costa",
+            "text": [
+              "Se vive a menos de 1 km do mar, os painéis devem ter certificação contra névoa salina (IEC 61701). A estrutura deve ser resistente à corrosão, por exemplo em aço inoxidável ou alumínio anodizado."
+            ]
+          },
+          {
+            "title": "Vento",
+            "text": [
+              "Em locais expostos, pergunte pela estrutura e pela fixação."
+            ]
+          }
+        ]
+      }
+    },
+    "questions": {
+      "title": "Perguntas ao instalador",
+      "summary": "Doze perguntas a fazer antes de assinar.",
+      "intro": "Leve a lista para a reunião ou envie-a ao instalador com antecedência.",
+      "share": "Partilhar perguntas",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "print": "Imprimir",
+      "shareTitle": "Perguntas ao instalador solar",
+      "items": [
+        "O preço inclui IVA a 23 %?",
+        "Que painéis, que inversor, que bateria – modelo exato e kWh úteis?",
+        "Qual é a produção anual prevista em kWh, e como foi calculada (orientação, sombra)?",
+        "Estão incluídos o registo na DGEG, o contador ou a telecontagem e a adaptação do quadro elétrico?",
+        "Que garantias existem (produto, rendimento, inversor, bateria), e por quanto tempo garantem a instalação?",
+        "Quem trata de uma avaria, e em quanto tempo?",
+        "Qual é o valor do sinal, e quando se paga o resto?",
+        "A limpeza ou a manutenção estão incluídas, e quanto custam?",
+        "Os painéis têm certificação contra névoa salina (IEC 61701), e de que material é a estrutura?",
+        "Ajudam na venda do excedente (agregadores, início de atividade nas Finanças)?",
+        "A bateria funciona como energia de reserva num corte de luz?",
+        "Inclui uma aplicação de monitorização?"
+      ]
+    },
+    "installers": {
+      "title": "Instaladores no Algarve",
+      "summary": "Uma lista inicial – orientação, não recomendação.",
+      "disclaimer": "Orientação, não recomendação. A lista não está completa; confirme os dados antes de os usar. Ao registar uma proposta pode indicar qualquer instalador.",
+      "area": "Zona",
+      "website": "Site",
+      "nationalTitle": "A nível nacional",
+      "nationalText": "Normalmente combinados com contrato de eletricidade próprio: {{list}}. Plataforma de intermediação: {{broker}}.",
+      "notes": {
+        "sevenSkills": "Visita e orçamento gratuitos.",
+        "tecnisul": "Habitações e empresas, equipas próprias.",
+        "voltaicos": "Painéis, baterias, carports, wallbox, sistemas isolados; fala DE, EN, NL, FR e PT.",
+        "visky": "33 anos no Algarve; solar, bombas de calor, climatização.",
+        "solarAlgarve": "Baterias disponíveis.",
+        "solartec": "Baterias disponíveis.",
+        "sunlift": "Sobretudo sistemas mais pequenos.",
+        "algarveSeasons": "Instalação e assistência.",
+        "dsClimaservice": "Sobretudo climatização e bombas de calor, também solar."
+      }
+    }
   },
   "settings": {
     "title": "Definições",

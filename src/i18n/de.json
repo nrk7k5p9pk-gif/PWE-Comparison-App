@@ -175,10 +175,236 @@
     "groupRating": "Bewertung"
   },
   "knowledge": {
-    "title": "Wissen & Hilfe",
-    "description": "Kurze Erklärungen zu IVA, Anmeldung, Verkauf von Überschuss, Förderungen, Speichern und Besonderheiten der Algarve.",
+    "title": "Wissen und Hilfe",
+    "description": "Kurze Erklärungen rund um Solaranlagen in der Algarve – mit Quellen.",
     "asOf": "Stand: {{date}}",
-    "disclaimer": "Allgemeine Informationen, keine Rechts- oder Steuerberatung. Bitte beim Anbieter bzw. Steuerberater bestätigen."
+    "disclaimer": "Allgemeine Informationen, keine Rechts- oder Steuerberatung. Bitte beim Anbieter bzw. Steuerberater bestätigen.",
+    "topicsTitle": "Themen",
+    "helpersTitle": "Hilfen",
+    "sources": "Quellen",
+    "back": "Alle Themen",
+    "topics": {
+      "vat": {
+        "title": "IVA – die Mehrwertsteuer",
+        "summary": "Warum Netto- und Bruttopreise so verschieden sind.",
+        "sections": [
+          {
+            "title": "Was gilt heute?",
+            "text": [
+              "Seit dem 1. Juli 2025 gilt auf dem Festland – also auch in der Algarve – für Lieferung und Montage von Solaranlagen wieder der normale Satz von 23 %.",
+              "Von Juli 2022 bis Juni 2025 galten vorübergehend 6 %. Deshalb erzählen Bekannte oder ältere Angebote oft noch von niedrigeren Preisen."
+            ]
+          },
+          {
+            "title": "Netto oder brutto?",
+            "text": [
+              "Viele Angebote nennen Preise ohne IVA. Ein Angebot über 14.800 € zzgl. 23 % kostet in Wahrheit 18.204 € – mehr als ein Angebot über 17.000 € inklusive IVA.",
+              "SolarCheck rechnet deshalb immer mit dem Endpreis inklusive IVA. Fehlt im Angebot die Angabe, zeigt die App einen Hinweis."
+            ]
+          },
+          {
+            "title": "Wird die IVA wieder gesenkt?",
+            "text": [
+              "Im Haushalt 2026 wurden alle Anträge auf eine niedrigere IVA für Solaranlagen abgelehnt. Der Entwurf für 2027 liegt dem Parlament vor – ob sich etwas ändert, ist offen."
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "title": "Anmeldung bei der DGEG",
+        "summary": "Welche Anlage wie angemeldet werden muss.",
+        "sections": [
+          {
+            "title": "Was ist nötig?",
+            "text": [
+              "Rechtsgrundlage ist das Decreto-Lei 15/2022 in der Fassung des Decreto-Lei 130/2026.",
+              "Typische Hausanlagen mit 3 bis 15 kWp brauchen eine Voranmeldung, die „comunicação prévia“, im Portal der DGEG."
+            ]
+          },
+          {
+            "title": "Die Grenzen im Überblick",
+            "text": [
+              "Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."
+            ],
+            "points": [
+              "Bis 800 W ohne Einspeisung: keine Anmeldung",
+              "Bis 800 W mit Einspeisung: comunicação prévia",
+              "Über 800 W bis 30 kW: comunicação prévia",
+              "Über 30 kW bis 1 MW: registo prévio und certificado de exploração",
+              "Über 1 MW: Produktions- und Betriebslizenz"
+            ]
+          },
+          {
+            "title": "Was heißt das für dein Angebot?",
+            "text": [
+              "Ein gutes Angebot enthält die Anmeldung. Fehlt sie im Leistungsumfang, zeigt SolarCheck einen Hinweis. Netzbetreiber auf dem Festland ist E-REDES."
+            ]
+          }
+        ]
+      },
+      "surplus": {
+        "title": "Überschuss verkaufen",
+        "summary": "Warum selbst genutzter Strom mehr wert ist als verkaufter.",
+        "sections": [
+          {
+            "title": "Kein Net-Metering",
+            "text": [
+              "In Portugal wird Überschuss nicht mit dem eigenen Verbrauch verrechnet. Er wird zu einem frei verhandelten Preis verkauft – fest oder an den Großhandelspreis (OMIE) gekoppelt.",
+              "Deshalb ist jede kWh, die du selbst nutzt, viel mehr wert als eine verkaufte."
+            ]
+          },
+          {
+            "title": "Was wird gezahlt?",
+            "text": [
+              "SolarCheck rechnet mit 0,03 € pro kWh. Den Wert kannst du im Haushalt ändern."
+            ],
+            "points": [
+              "Goldenergy: fest 0,03 € pro kWh für Anlagen bis 10 kW, nur für eigene Stromkunden",
+              "DECO-Community: fest etwa 0,035 bis 0,039 €, an den Großhandel gekoppelt etwa 0,005 bis 0,009 € pro kWh"
+            ]
+          },
+          {
+            "title": "Pflichten",
+            "text": [
+              "Laut Lei 29/2026 soll die ERSE ein kostenloses Vergleichstool für Aufkäufer bereitstellen. Du kannst deinen Stromanbieter behalten und den Überschuss an einen anderen verkaufen."
+            ],
+            "points": [
+              "Der Zähler muss in beide Richtungen messen; die Kosten trägt der Netzbetreiber.",
+              "Ab 4 kW ist Telecontagem Pflicht; die Kosten trägst du.",
+              "Beim Finanzamt muss eine Tätigkeit angemeldet werden (início de atividade).",
+              "Einkünfte aus Überschuss bis 1.000 € im Jahr sind von der IRS befreit; die Pflichten zu IVA und Anmeldung bleiben."
+            ]
+          }
+        ]
+      },
+      "subsidies": {
+        "title": "Förderungen",
+        "summary": "Was es aktuell gibt – und was nicht.",
+        "sections": [
+          {
+            "title": "Aktuell keine offene Förderung",
+            "text": [
+              "Das Programm „Edifícios + Sustentáveis“ ist beendet, eine neue Phase ist nicht angekündigt.",
+              "Die zweite Phase von E-Lar ist für neue Anträge geschlossen.",
+              "Ein neues Gutschein-Programm für Solaranlagen mit Speicher wurde im Januar 2026 angekündigt. Im Juli 2026 hieß es, ein Start in diesem Jahr sei unwahrscheinlich."
+            ]
+          },
+          {
+            "title": "Steuern",
+            "text": [
+              "Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."
+            ]
+          },
+          {
+            "title": "In SolarCheck",
+            "text": [
+              "Förderungen werden nicht eingerechnet. Rechne mit dem vollen Preis – kommt doch etwas dazu, umso besser."
+            ]
+          }
+        ]
+      },
+      "battery": {
+        "title": "Speicher: ja oder nein?",
+        "summary": "Wann sich ein Batteriespeicher lohnt und wie groß er sein sollte.",
+        "sections": [
+          {
+            "title": "Was ein Speicher bringt",
+            "text": [
+              "Ein Speicher hebt Solarstrom vom Tag für den Abend auf. So nutzt du mehr eigenen Strom und kaufst weniger aus dem Netz.",
+              "Rund 10 % gehen beim Laden und Entladen verloren."
+            ]
+          },
+          {
+            "title": "Was er kostet",
+            "text": [
+              "Ein Speicher erhöht den Preis einer Anlage um etwa 2.000 bis 4.000 €. Listenpreise einer Produktreihe: 4.180 € für 5 kWh, 6.410 € für 10 kWh und 8.828 € für 15 kWh – kleine Speicher sind pro kWh teurer."
+            ]
+          },
+          {
+            "title": "Die richtige Größe",
+            "text": [
+              "Ein Speicher lohnt sich nur bis zur Größe deines typischen täglichen Überschusses bzw. Nachtverbrauchs. Ist er größer, bezahlst du Kapazität, die nie geladen wird.",
+              "Entscheidend ist die nutzbare Kapazität, nicht die Nennkapazität. SolarCheck rechnet für jedes Angebot nach und zeigt einen Hinweis, wenn der Speicher zu groß ist."
+            ]
+          }
+        ]
+      },
+      "algarve": {
+        "title": "Besonderheiten der Algarve",
+        "summary": "Sonne, Saharastaub, Salzluft und Wind.",
+        "sections": [
+          {
+            "title": "Viel Sonne",
+            "text": [
+              "Die Algarve hat über 3.000 Sonnenstunden im Jahr. Realistisch sind etwa 1.400 bis 1.700 kWh pro kWp und Jahr; SolarCheck rechnet bei Südausrichtung mit 1.600 kWh.",
+              "Hitze senkt den Ertrag leicht. Wie stark, verrät der Temperaturkoeffizient im Datenblatt der Module."
+            ]
+          },
+          {
+            "title": "Saharastaub",
+            "text": [
+              "Staub aus der Sahara kann sich auf den Modulen ablagern. Regelmäßiges Reinigen gehört dazu – frag, ob Reinigung oder Wartung enthalten ist und was sie kostet."
+            ]
+          },
+          {
+            "title": "Salzluft an der Küste",
+            "text": [
+              "Wohnst du weniger als 1 km vom Meer entfernt, sollten die Module für Salznebel zertifiziert sein (IEC 61701). Die Unterkonstruktion sollte korrosionsfest sein, etwa aus Edelstahl oder eloxiertem Aluminium."
+            ]
+          },
+          {
+            "title": "Wind",
+            "text": [
+              "In exponierten Lagen nach Statik und Befestigung fragen."
+            ]
+          }
+        ]
+      }
+    },
+    "questions": {
+      "title": "Fragen an den Anbieter",
+      "summary": "Zwölf Fragen, die du vor der Unterschrift stellen solltest.",
+      "intro": "Nimm die Liste mit ins Gespräch oder schick sie dem Anbieter vorab.",
+      "share": "Fragen teilen",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "print": "Drucken",
+      "shareTitle": "Fragen an den Solar-Anbieter",
+      "items": [
+        "Ist der Preis inklusive 23 % IVA?",
+        "Welche Module, welcher Wechselrichter, welcher Speicher – genaues Modell und nutzbare kWh?",
+        "Wie hoch ist die erwartete Jahresproduktion in kWh, und wie wurde sie berechnet (Ausrichtung, Schatten)?",
+        "Sind DGEG-Anmeldung, Zähler bzw. Telecontagem und die Anpassung des Zählerschranks enthalten?",
+        "Welche Garantien gibt es (Produkt, Leistung, Wechselrichter, Speicher), und wie lange garantiert ihr selbst auf die Montage?",
+        "Wer kümmert sich bei einem Defekt, und wie schnell?",
+        "Wie hoch ist die Anzahlung, und wann wird der Rest fällig?",
+        "Sind Reinigung oder Wartung enthalten, und was kosten sie?",
+        "Haben die Module eine Salznebel-Zertifizierung (IEC 61701), und woraus ist die Unterkonstruktion?",
+        "Helft ihr beim Verkauf des Überschusses (Aufkäufer, Anmeldung beim Finanzamt)?",
+        "Funktioniert der Speicher als Notstrom bei Stromausfall?",
+        "Ist eine Monitoring-App enthalten?"
+      ]
+    },
+    "installers": {
+      "title": "Anbieter in der Algarve",
+      "summary": "Eine Startliste – Orientierung, keine Empfehlung.",
+      "disclaimer": "Orientierung, keine Empfehlung. Die Liste ist nicht vollständig; prüf die Angaben vor der Nutzung. Beim Erfassen kannst du jeden Anbieter frei eintragen.",
+      "area": "Gebiet",
+      "website": "Webseite",
+      "nationalTitle": "Landesweit",
+      "nationalText": "Meist mit eigenem Stromvertrag kombiniert: {{list}}. Vermittlungsplattform: {{broker}}.",
+      "notes": {
+        "sevenSkills": "Kostenlose Besichtigung und Angebot.",
+        "tecnisul": "Wohnhäuser und Firmen, eigene Teams.",
+        "voltaicos": "Module, Speicher, Carports, Wallbox, Inselanlagen; spricht DE, EN, NL, FR und PT.",
+        "visky": "Seit 33 Jahren in der Algarve; Solar, Wärmepumpen, Klima.",
+        "solarAlgarve": "Speicher im Angebot.",
+        "solartec": "Speicher im Angebot.",
+        "sunlift": "Eher kleinere Anlagen.",
+        "algarveSeasons": "Installation und Service.",
+        "dsClimaservice": "Vor allem Klima und Wärmepumpen, auch Solar."
+      }
+    }
   },
   "settings": {
     "title": "Einstellungen",

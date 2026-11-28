@@ -175,10 +175,236 @@
     "groupRating": "Rating"
   },
   "knowledge": {
-    "title": "Knowledge & help",
-    "description": "Short explanations about VAT, registration, selling surplus power, subsidies, batteries and Algarve specifics.",
+    "title": "Knowledge and help",
+    "description": "Short explanations about solar systems in the Algarve – with sources.",
     "asOf": "As of: {{date}}",
-    "disclaimer": "General information only, not legal or tax advice. Please confirm with the installer or a tax advisor."
+    "disclaimer": "General information only, not legal or tax advice. Please confirm with the installer or a tax advisor.",
+    "topicsTitle": "Topics",
+    "helpersTitle": "Helpers",
+    "sources": "Sources",
+    "back": "All topics",
+    "topics": {
+      "vat": {
+        "title": "IVA – Portuguese VAT",
+        "summary": "Why net and gross prices differ so much.",
+        "sections": [
+          {
+            "title": "What applies today?",
+            "text": [
+              "Since 1 July 2025 the standard rate of 23 % applies again on the mainland – including the Algarve – to the supply and installation of solar systems.",
+              "From July 2022 to June 2025 a temporary 6 % applied. That’s why friends or older offers often still mention lower prices."
+            ]
+          },
+          {
+            "title": "Net or gross?",
+            "text": [
+              "Many offers show prices without VAT. An offer of €14,800 plus 23 % really costs €18,204 – more than an offer of €17,000 including VAT.",
+              "SolarCheck therefore always calculates with the final price including VAT. If the offer doesn’t say, the app shows a warning."
+            ]
+          },
+          {
+            "title": "Will VAT come down again?",
+            "text": [
+              "In the 2026 budget, all proposals for lower VAT on solar systems were rejected. The 2027 draft budget is before parliament – whether anything changes is open."
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "title": "Registration with the DGEG",
+        "summary": "Which system needs which registration.",
+        "sections": [
+          {
+            "title": "What is required?",
+            "text": [
+              "The legal basis is Decreto-Lei 15/2022 as amended by Decreto-Lei 130/2026.",
+              "Typical home systems of 3 to 15 kWp need a prior notification, the “comunicação prévia”, on the DGEG portal."
+            ]
+          },
+          {
+            "title": "The limits at a glance",
+            "text": [
+              "The 800 W limit has applied since 28 August 2026; before that it was 700 W."
+            ],
+            "points": [
+              "Up to 800 W without feed-in: no registration",
+              "Up to 800 W with feed-in: comunicação prévia",
+              "Over 800 W up to 30 kW: comunicação prévia",
+              "Over 30 kW up to 1 MW: registo prévio and certificado de exploração",
+              "Over 1 MW: production and operating licence"
+            ]
+          },
+          {
+            "title": "What does that mean for your offer?",
+            "text": [
+              "A good offer includes the registration. If it is missing from what’s included, SolarCheck shows a warning. The grid operator on the mainland is E-REDES."
+            ]
+          }
+        ]
+      },
+      "surplus": {
+        "title": "Selling surplus power",
+        "summary": "Why power you use yourself is worth more than power you sell.",
+        "sections": [
+          {
+            "title": "No net metering",
+            "text": [
+              "In Portugal, surplus power is not offset against your own consumption. It is sold at a freely negotiated price – fixed or linked to the wholesale price (OMIE).",
+              "That’s why every kWh you use yourself is worth much more than one you sell."
+            ]
+          },
+          {
+            "title": "What is paid?",
+            "text": [
+              "SolarCheck calculates with €0.03 per kWh. You can change the value in your household."
+            ],
+            "points": [
+              "Goldenergy: fixed €0.03 per kWh for systems up to 10 kW, only for its own electricity customers",
+              "DECO community: fixed about €0.035 to €0.039, linked to the wholesale price about €0.005 to €0.009 per kWh"
+            ]
+          },
+          {
+            "title": "Obligations",
+            "text": [
+              "Under Lei 29/2026, ERSE is to provide a free comparison tool for buyers. You can keep your electricity supplier and sell the surplus to another one."
+            ],
+            "points": [
+              "The meter must measure in both directions; the grid operator pays for it.",
+              "From 4 kW, telecontagem is mandatory; you pay for it.",
+              "An activity must be registered with the tax office (início de atividade).",
+              "Income from surplus up to €1,000 a year is exempt from IRS; the VAT and registration obligations remain."
+            ]
+          }
+        ]
+      },
+      "subsidies": {
+        "title": "Subsidies",
+        "summary": "What is currently available – and what isn’t.",
+        "sections": [
+          {
+            "title": "No open subsidy at the moment",
+            "text": [
+              "The “Edifícios + Sustentáveis” programme has ended; no new phase has been announced.",
+              "The second phase of E-Lar is closed to new applications.",
+              "A new voucher programme for solar systems with batteries was announced in January 2026. In July 2026 a start this year was described as unlikely."
+            ]
+          },
+          {
+            "title": "Taxes",
+            "text": [
+              "There is no IRS tax deduction for solar systems."
+            ]
+          },
+          {
+            "title": "In SolarCheck",
+            "text": [
+              "Subsidies are not included. Calculate with the full price – if something does come along, all the better."
+            ]
+          }
+        ]
+      },
+      "battery": {
+        "title": "Battery: yes or no?",
+        "summary": "When a battery pays off and how big it should be.",
+        "sections": [
+          {
+            "title": "What a battery does",
+            "text": [
+              "A battery saves solar power from the day for the evening. You use more of your own power and buy less from the grid.",
+              "About 10 % is lost when charging and discharging."
+            ]
+          },
+          {
+            "title": "What it costs",
+            "text": [
+              "A battery adds about €2,000 to €4,000 to the price of a system. List prices of one product range: €4,180 for 5 kWh, €6,410 for 10 kWh and €8,828 for 15 kWh – small batteries cost more per kWh."
+            ]
+          },
+          {
+            "title": "The right size",
+            "text": [
+              "A battery only pays off up to the size of your typical daily surplus or night consumption. If it is bigger, you pay for capacity that never gets charged.",
+              "What matters is the usable capacity, not the nominal one. SolarCheck checks every offer and shows a warning if the battery is too big."
+            ]
+          }
+        ]
+      },
+      "algarve": {
+        "title": "Algarve specifics",
+        "summary": "Sun, Saharan dust, salty air and wind.",
+        "sections": [
+          {
+            "title": "Plenty of sun",
+            "text": [
+              "The Algarve has more than 3,000 hours of sunshine a year. About 1,400 to 1,700 kWh per kWp a year is realistic; SolarCheck uses 1,600 kWh for south-facing roofs.",
+              "Heat lowers the yield slightly. How much is shown by the temperature coefficient in the panel’s data sheet."
+            ]
+          },
+          {
+            "title": "Saharan dust",
+            "text": [
+              "Dust from the Sahara can settle on the panels. Regular cleaning is part of it – ask whether cleaning or maintenance is included and what it costs."
+            ]
+          },
+          {
+            "title": "Salty air on the coast",
+            "text": [
+              "If you live less than 1 km from the sea, the panels should be certified for salt mist (IEC 61701). The mounting system should be corrosion-resistant, for example stainless steel or anodised aluminium."
+            ]
+          },
+          {
+            "title": "Wind",
+            "text": [
+              "In exposed locations, ask about the structural design and fixings."
+            ]
+          }
+        ]
+      }
+    },
+    "questions": {
+      "title": "Questions for the installer",
+      "summary": "Twelve questions to ask before you sign.",
+      "intro": "Take the list to the meeting or send it to the installer beforehand.",
+      "share": "Share questions",
+      "copy": "Copy",
+      "copied": "Copied",
+      "print": "Print",
+      "shareTitle": "Questions for the solar installer",
+      "items": [
+        "Does the price include 23 % VAT?",
+        "Which panels, which inverter, which battery – exact model and usable kWh?",
+        "What is the expected annual production in kWh, and how was it calculated (direction, shade)?",
+        "Are DGEG registration, meter or telecontagem and the meter cabinet adaptation included?",
+        "Which warranties are there (product, performance, inverter, battery), and how long do you yourselves guarantee the installation?",
+        "Who takes care of a fault, and how quickly?",
+        "How high is the down payment, and when is the rest due?",
+        "Are cleaning or maintenance included, and what do they cost?",
+        "Do the panels have salt-mist certification (IEC 61701), and what is the mounting system made of?",
+        "Do you help with selling the surplus (buyers, registering with the tax office)?",
+        "Does the battery work as backup power during an outage?",
+        "Is a monitoring app included?"
+      ]
+    },
+    "installers": {
+      "title": "Installers in the Algarve",
+      "summary": "A starting list – for orientation, not a recommendation.",
+      "disclaimer": "For orientation, not a recommendation. The list is not complete; check the details before using them. You can enter any installer freely when adding an offer.",
+      "area": "Area",
+      "website": "Website",
+      "nationalTitle": "Nationwide",
+      "nationalText": "Usually combined with their own electricity contract: {{list}}. Broker platform: {{broker}}.",
+      "notes": {
+        "sevenSkills": "Free site visit and quote.",
+        "tecnisul": "Homes and businesses, own teams.",
+        "voltaicos": "Panels, batteries, carports, wallboxes, off-grid; speaks DE, EN, NL, FR and PT.",
+        "visky": "33 years in the Algarve; solar, heat pumps, air-con.",
+        "solarAlgarve": "Batteries available.",
+        "solartec": "Batteries available.",
+        "sunlift": "Mostly smaller systems.",
+        "algarveSeasons": "Installation and service.",
+        "dsClimaservice": "Mainly air-con and heat pumps, also solar."
+      }
+    }
   },
   "settings": {
     "title": "Settings",
