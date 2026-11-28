@@ -344,7 +344,7 @@ function Details({ offer, update }: { offer: Offer; update: UpdateOffer }) {
         title={t('offer.warrantiesTitle')}
         summary={
           w.installerYears !== null
-            ? t('offer.warrantySummary', { years: w.installerYears })
+            ? t('offer.warrantySummary', { count: w.installerYears })
             : t('offer.notYetEntered')
         }
       >

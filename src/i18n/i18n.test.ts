@@ -66,3 +66,17 @@ describe('Spracherkennung', () => {
     expect(detectLanguage([])).toBe('en');
   });
 });
+
+describe('Mehrzahl', () => {
+  it('„1 Jahr“, aber „5 Jahre“ (de/en/pt)', async () => {
+    const { i18n, initI18n } = await import('./index');
+    initI18n('de');
+    expect(i18n.t('units.yearCount', { count: 1, value: '1' })).toBe('1 Jahr');
+    expect(i18n.t('units.yearCount', { count: 5, value: '5' })).toBe('5 Jahre');
+    await i18n.changeLanguage('en');
+    expect(i18n.t('units.yearCount', { count: 1, value: '1' })).toBe('1 year');
+    await i18n.changeLanguage('pt');
+    expect(i18n.t('units.yearCount', { count: 5, value: '5' })).toBe('5 anos');
+    await i18n.changeLanguage('de');
+  });
+});

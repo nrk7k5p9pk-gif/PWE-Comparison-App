@@ -142,7 +142,32 @@
   },
   "compare": {
     "title": "Vergleich",
-    "description": "2–5 Angebote nebeneinander vergleichen – mit Bewertung, Diagrammen und Warnsignalen."
+    "description": "Deine Angebote nebeneinander – gerechnet für deinen Haushalt.",
+    "groupPrice": "Preis",
+    "groupSystem": "Anlage und Strom",
+    "groupMoney": "Wirtschaftlichkeit",
+    "groupWarranty": "Garantien",
+    "emptyTitle": "Zum Vergleichen braucht es zwei Angebote",
+    "emptyText": "Trag mindestens zwei Angebote ein – oder sieh dir drei Beispiele an, um zu sehen, wie der Vergleich funktioniert.",
+    "emptyOne": "Du hast bisher ein Angebot. Füg ein zweites hinzu – oder sieh dir zuerst drei Beispiele an.",
+    "selection": "Im Vergleich (bis zu {{max}})",
+    "winnerLabel": "Über 25 Jahre am wirtschaftlichsten",
+    "winnerText": "Nach 25 Jahren bringt dieses Angebot voraussichtlich {{profit}} – {{lead}} mehr als {{runnerUp}}.",
+    "winnerPayback": "Es hat sich nach {{years}} Jahren bezahlt gemacht.",
+    "winnerDetails": "Kennzahlen ansehen",
+    "tableTitle": "Nebeneinander",
+    "bestHint": "Hervorgehoben: der beste Wert jeder Zeile.",
+    "best": "bester Wert",
+    "metric": "Kennzahl",
+    "incomplete": "Angaben fehlen",
+    "cardsLabel": "Angebote – seitlich wischen",
+    "cashflowTitle": "Gewinn über 25 Jahre",
+    "cashflowText": "Beginnt beim Kaufpreis im Minus. Wo eine Linie die Null kreuzt, hat sich die Anlage bezahlt gemacht.",
+    "perKwpTitle": "Preis pro kWp",
+    "perKwpText": "Endpreis geteilt durch die Leistung der Anlage. Ein Speicher hebt den Wert an.",
+    "today": "Heute",
+    "yearShort": "J. {{year}}",
+    "afterYears": "Nach {{year}} Jahren"
   },
   "knowledge": {
     "title": "Wissen & Hilfe",
@@ -184,7 +209,9 @@
     "eur": "€",
     "eurPerKwp": "€/kWp",
     "cycles": "Zyklen",
-    "perKwh": "pro kWh"
+    "perKwh": "pro kWh",
+    "yearCount_one": "{{value}} Jahr",
+    "yearCount_other": "{{value}} Jahre"
   },
   "wizard": {
     "stepOf": "Schritt {{step}} von {{total}}",
@@ -291,7 +318,6 @@
       "wallbox": "Wallbox"
     },
     "warrantiesTitle": "Garantien",
-    "warrantySummary": "Montage {{years}} Jahre",
     "warrantyModuleProduct": "Module (Produkt)",
     "warrantyInstaller": "Montage durch den Anbieter",
     "warrantyPerformance": "Leistungsgarantie",
@@ -321,7 +347,9 @@
     "expiredLine": "Abgelaufen am {{date}}.",
     "expired": "Abgelaufen",
     "notFoundTitle": "Angebot nicht gefunden",
-    "notFoundText": "Es wurde gelöscht oder stammt von einem anderen Gerät. In der Liste findest du alle gespeicherten Angebote."
+    "notFoundText": "Es wurde gelöscht oder stammt von einem anderen Gerät. In der Liste findest du alle gespeicherten Angebote.",
+    "warrantySummary_one": "Montage {{count}} Jahr",
+    "warrantySummary_other": "Montage {{count}} Jahre"
   },
   "offerDetail": {
     "keyFigures": "Wichtigste Kennzahlen",

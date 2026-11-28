@@ -142,7 +142,32 @@
   },
   "compare": {
     "title": "Comparar",
-    "description": "Compare 2 a 5 propostas lado a lado, com avaliação, gráficos e sinais de alerta."
+    "description": "As suas propostas lado a lado – calculadas para a sua casa.",
+    "groupPrice": "Preço",
+    "groupSystem": "Sistema e energia",
+    "groupMoney": "Rentabilidade",
+    "groupWarranty": "Garantias",
+    "emptyTitle": "Para comparar são precisas duas propostas",
+    "emptyText": "Registe pelo menos duas propostas – ou veja três exemplos para perceber como funciona a comparação.",
+    "emptyOne": "Por agora tem uma proposta. Acrescente uma segunda – ou veja primeiro três exemplos.",
+    "selection": "Na comparação (até {{max}})",
+    "winnerLabel": "A mais rentável em 25 anos",
+    "winnerText": "Ao fim de 25 anos, esta proposta deverá render {{profit}} – mais {{lead}} do que {{runnerUp}}.",
+    "winnerPayback": "Fica paga ao fim de {{years}} anos.",
+    "winnerDetails": "Ver indicadores",
+    "tableTitle": "Lado a lado",
+    "bestHint": "Em destaque: o melhor valor de cada linha.",
+    "best": "melhor valor",
+    "metric": "Indicador",
+    "incomplete": "Faltam dados",
+    "cardsLabel": "Propostas – deslize para o lado",
+    "cashflowTitle": "Ganho em 25 anos",
+    "cashflowText": "Começa negativo, com o preço de compra. Onde uma linha cruza o zero, o sistema ficou pago.",
+    "perKwpTitle": "Preço por kWp",
+    "perKwpText": "Preço final a dividir pela potência do sistema. Uma bateria aumenta o valor.",
+    "today": "Hoje",
+    "yearShort": "Ano {{year}}",
+    "afterYears": "Ao fim de {{year}} anos"
   },
   "knowledge": {
     "title": "Guia e ajuda",
@@ -184,7 +209,9 @@
     "eur": "€",
     "eurPerKwp": "€/kWp",
     "cycles": "ciclos",
-    "perKwh": "por kWh"
+    "perKwh": "por kWh",
+    "yearCount_one": "{{value}} ano",
+    "yearCount_other": "{{value}} anos"
   },
   "wizard": {
     "stepOf": "Passo {{step}} de {{total}}",
@@ -291,7 +318,6 @@
       "wallbox": "Wallbox"
     },
     "warrantiesTitle": "Garantias",
-    "warrantySummary": "Instalação {{years}} anos",
     "warrantyModuleProduct": "Painéis (produto)",
     "warrantyInstaller": "Instalação pelo instalador",
     "warrantyPerformance": "Garantia de rendimento",
@@ -321,7 +347,9 @@
     "expiredLine": "Expirou a {{date}}.",
     "expired": "Expirada",
     "notFoundTitle": "Proposta não encontrada",
-    "notFoundText": "Foi apagada ou vem de outro dispositivo. Na lista encontra todas as propostas guardadas."
+    "notFoundText": "Foi apagada ou vem de outro dispositivo. Na lista encontra todas as propostas guardadas.",
+    "warrantySummary_one": "Instalação {{count}} ano",
+    "warrantySummary_other": "Instalação {{count}} anos"
   },
   "offerDetail": {
     "keyFigures": "Indicadores principais",

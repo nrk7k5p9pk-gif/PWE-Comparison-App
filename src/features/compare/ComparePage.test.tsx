@@ -1,0 +1,76 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { defaultProfile } from '../../data/defaults';
+import { initI18n } from '../../i18n';
+import { useData } from '../../store/data';
+import { useSettings } from '../../store/settings';
+import { ComparePage } from './ComparePage';
+
+/** Breite simulieren: matchMedia trifft für min-width-Abfragen bis `width` zu. */
+function setWidth(width: number) {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: /min-width:\s*(\d+)px/.test(query) && width >= Number(/(\d+)px/.exec(query)?.[1]),
+      media: query,
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
+}
+
+beforeEach(() => {
+  useSettings.setState({ language: 'de', reduceMotion: true });
+  initI18n('de');
+  useData.setState({ profile: defaultProfile(), offers: [], compareIds: null, hydrated: true });
+});
+
+describe('Vergleich', () => {
+  it('ohne zwei Angebote: leerer Zustand mit Beispielen', async () => {
+    const user = userEvent.setup();
+    render(<ComparePage />);
+    expect(screen.getByRole('heading', { name: /zwei Angebote/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Beispiele ansehen' }));
+    expect(screen.getByRole('heading', { name: 'Nebeneinander' })).toBeInTheDocument();
+  });
+
+  it('iPad: Tabelle mit hervorgehobenem Bestwert und Gewinner', () => {
+    setWidth(1180);
+    useData.getState().loadDemoOffers();
+    render(<ComparePage />);
+    const table = screen.getByRole('table', { name: 'Nebeneinander' });
+    const priceRow = within(table).getByRole('row', { name: /^Endpreis/ });
+    const cells = within(priceRow).getAllByRole('cell');
+    expect(cells.map((c) => c.textContent?.replace(/\s/g, ' '))).toEqual([
+      '17.000 €',
+      '18.204 €',
+      '9.900 € (bester Wert)',
+    ]);
+    expect(screen.getByText('Über 25 Jahre am wirtschaftlichsten')).toBeInTheDocument();
+    expect(
+      within(table).getByRole('row', { name: /Montage durch den Anbieter/ }),
+    ).toHaveTextContent('1 Jahr');
+  });
+
+  it('Handy: wischbare Karten statt Tabelle', () => {
+    setWidth(393);
+    useData.getState().loadDemoOffers();
+    render(<ComparePage />);
+    expect(screen.queryByRole('table')).toBeNull();
+    const cards = screen.getByRole('list', { name: /seitlich wischen/ });
+    expect(within(cards).getAllByRole('listitem')).toHaveLength(3);
+  });
+
+  it('Auswahl: mindestens zwei Angebote bleiben im Vergleich', async () => {
+    const user = userEvent.setup();
+    setWidth(1180);
+    useData.getState().loadDemoOffers();
+    render(<ComparePage />);
+    await user.click(screen.getByRole('button', { name: 'Exemplo Solar C', pressed: true }));
+    expect(useData.getState().compareIds).toEqual(['demo-a', 'demo-b']);
+    expect(screen.getByRole('button', { name: 'Exemplo Solar A', pressed: true })).toBeDisabled();
+  });
+});

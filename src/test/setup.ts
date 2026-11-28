@@ -33,6 +33,15 @@ class NoopObserver {
 window.ResizeObserver ??= NoopObserver as unknown as typeof ResizeObserver;
 window.IntersectionObserver ??= NoopObserver as unknown as typeof IntersectionObserver;
 
+// jsdom kennt keinen ResizeObserver (Recharts' ResponsiveContainer braucht ihn).
+if (!('ResizeObserver' in window)) {
+  (window as unknown as { ResizeObserver: unknown }).ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
 // jsdom implementiert scrollTo nicht.
 window.scrollTo = () => undefined;
 

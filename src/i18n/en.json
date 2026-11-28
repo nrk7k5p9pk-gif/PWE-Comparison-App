@@ -142,7 +142,32 @@
   },
   "compare": {
     "title": "Compare",
-    "description": "Compare 2–5 offers side by side with a rating, charts and warning signs."
+    "description": "Your offers side by side – calculated for your household.",
+    "groupPrice": "Price",
+    "groupSystem": "System and power",
+    "groupMoney": "Value for money",
+    "groupWarranty": "Warranties",
+    "emptyTitle": "Two offers are needed to compare",
+    "emptyText": "Add at least two offers – or look at three examples to see how the comparison works.",
+    "emptyOne": "You have one offer so far. Add a second one – or look at three examples first.",
+    "selection": "In the comparison (up to {{max}})",
+    "winnerLabel": "Best value over 25 years",
+    "winnerText": "After 25 years this offer is expected to bring {{profit}} – {{lead}} more than {{runnerUp}}.",
+    "winnerPayback": "It pays for itself after {{years}} years.",
+    "winnerDetails": "View key figures",
+    "tableTitle": "Side by side",
+    "bestHint": "Highlighted: the best value in each row.",
+    "best": "best value",
+    "metric": "Key figure",
+    "incomplete": "Details missing",
+    "cardsLabel": "Offers – swipe sideways",
+    "cashflowTitle": "Profit over 25 years",
+    "cashflowText": "Starts at minus the purchase price. Where a line crosses zero, the system has paid for itself.",
+    "perKwpTitle": "Price per kWp",
+    "perKwpText": "Final price divided by system output. A battery raises the value.",
+    "today": "Today",
+    "yearShort": "Yr {{year}}",
+    "afterYears": "After {{year}} years"
   },
   "knowledge": {
     "title": "Knowledge & help",
@@ -184,7 +209,9 @@
     "eur": "€",
     "eurPerKwp": "€/kWp",
     "cycles": "cycles",
-    "perKwh": "per kWh"
+    "perKwh": "per kWh",
+    "yearCount_one": "{{value}} year",
+    "yearCount_other": "{{value}} years"
   },
   "wizard": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -291,7 +318,6 @@
       "wallbox": "Wallbox"
     },
     "warrantiesTitle": "Warranties",
-    "warrantySummary": "Installation {{years}} years",
     "warrantyModuleProduct": "Panels (product)",
     "warrantyInstaller": "Installation by the installer",
     "warrantyPerformance": "Performance warranty",
@@ -321,7 +347,9 @@
     "expiredLine": "Expired on {{date}}.",
     "expired": "Expired",
     "notFoundTitle": "Offer not found",
-    "notFoundText": "It was deleted or comes from another device. You’ll find all saved offers in the list."
+    "notFoundText": "It was deleted or comes from another device. You’ll find all saved offers in the list.",
+    "warrantySummary_one": "Installation {{count}} year",
+    "warrantySummary_other": "Installation {{count}} years"
   },
   "offerDetail": {
     "keyFigures": "Key figures",
