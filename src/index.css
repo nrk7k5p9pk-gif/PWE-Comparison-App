@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Dark Mode über die Klasse .dark am <html>-Element (gesteuert in den Einstellungen) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Breakpoints laut CLAUDE.md 5.1 – richten sich nach der Fensterbreite */
+  --breakpoint-tablet: 700px;
+  --breakpoint-desktop: 1100px;
+
+  /* System-Schriften, keine externen Fonts */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  /* Farbtokens; Werte wechseln im Dark Mode (siehe unten) */
+  --color-canvas: var(--sc-canvas);
+  --color-surface: var(--sc-surface);
+  --color-surface-muted: var(--sc-surface-muted);
+  --color-ink: var(--sc-ink);
+  --color-ink-muted: var(--sc-ink-muted);
+  --color-line: var(--sc-line);
+  --color-accent: var(--sc-accent);
+  --color-accent-strong: var(--sc-accent-strong);
+  --color-accent-soft: var(--sc-accent-soft);
+  --color-accent-ink: var(--sc-accent-ink);
+}
+
+:root {
+  --sc-canvas: #f5f5f7;
+  --sc-surface: #ffffff;
+  --sc-surface-muted: #ececf0;
+  --sc-ink: #1d1d1f;
+  --sc-ink-muted: #5f5f66; /* 6,0:1 auf Weiß */
+  --sc-line: #dcdce1;
+  --sc-accent: #f59e0b; /* Sonnen-Gelb/Orange (Flächen, Icons) */
+  --sc-accent-strong: #b45309; /* Text in Akzentfarbe, 5,0:1 auf Weiß */
+  --sc-accent-soft: #fef3c7;
+  --sc-accent-ink: #78350f; /* Text auf accent-soft, 8,9:1 */
+  color-scheme: light;
+}
+
+.dark {
+  --sc-canvas: #000000;
+  --sc-surface: #1c1c1e;
+  --sc-surface-muted: #2c2c2e;
+  --sc-ink: #f5f5f7;
+  --sc-ink-muted: #a1a1a8; /* 7,4:1 auf #1c1c1e */
+  --sc-line: #38383c;
+  --sc-accent: #fbbf24;
+  --sc-accent-strong: #fbbf24;
+  --sc-accent-soft: #3a2a0a;
+  --sc-accent-ink: #fde68a;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+    hyphens: auto; /* lange deutsche Wörter sauber trennen */
+  }
+
+  /* Deutliche Fokus-Ringe für Hardware-Tastatur und Trackpad */
+  :focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

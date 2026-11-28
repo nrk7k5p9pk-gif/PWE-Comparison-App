@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "SolarCheck",
+    "tagline": "Comparar propostas solares no Algarve",
+    "preview": "Pré-visualização"
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "home": "Visão geral",
+    "profile": "Casa",
+    "offers": "Propostas",
+    "compare": "Comparar",
+    "knowledge": "Guia",
+    "settings": "Definições",
+    "collapseSidebar": "Recolher barra lateral",
+    "expandSidebar": "Expandir barra lateral",
+    "skipToContent": "Saltar para o conteúdo"
+  },
+  "common": {
+    "comingSoon": "Em breve",
+    "comingSoonText": "Esta secção está a ser construída e ficará disponível numa das próximas atualizações."
+  },
+  "home": {
+    "title": "Bem-vindo ao SolarCheck",
+    "intro": "Compare propostas de painéis solares e baterias para a sua casa no Algarve – de forma justa, clara e em linguagem simples.",
+    "stepsTitle": "Como funciona",
+    "step1Title": "Descrever a casa",
+    "step1Text": "Consumo, preço da eletricidade e telhado – introduzidos uma vez.",
+    "step2Title": "Registar propostas",
+    "step2Text": "Preço, componentes, garantias e âmbito de cada proposta.",
+    "step3Title": "Comparar",
+    "step3Text": "Avaliação clara, indicadores e sinais de alerta lado a lado.",
+    "vatTitle": "Porque é que o IVA conta",
+    "vatText": "Uma proposta de {{net}} mais {{rate}} de IVA custa na realidade {{gross}} – mais do que uma proposta de {{other}} com IVA incluído.",
+    "vatHint": "O SolarCheck compara sempre preços com IVA incluído.",
+    "privacy": "Os seus dados ficam neste dispositivo. Sem conta, sem nuvem."
+  },
+  "profile": {
+    "title": "Casa",
+    "description": "Consumo anual, preço da eletricidade, telhado e planos – introduzidos uma vez e usados em todas as propostas."
+  },
+  "offers": {
+    "title": "Propostas",
+    "description": "Registe propostas de forma rápida ou detalhada: preço, IVA, módulos, inversor, bateria, âmbito e garantias."
+  },
+  "compare": {
+    "title": "Comparar",
+    "description": "Compare 2 a 5 propostas lado a lado, com avaliação, gráficos e sinais de alerta."
+  },
+  "knowledge": {
+    "title": "Guia e ajuda",
+    "description": "Explicações curtas sobre IVA, registo, venda de excedentes, apoios, baterias e particularidades do Algarve.",
+    "asOf": "Atualizado em: {{date}}",
+    "disclaimer": "Informação geral, não constitui aconselhamento jurídico ou fiscal. Confirme com o instalador ou com um contabilista."
+  },
+  "settings": {
+    "title": "Definições",
+    "language": "Idioma",
+    "languageSystem": "Idioma do dispositivo",
+    "appearance": "Aspeto",
+    "themeSystem": "Automático",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "about": "Sobre",
+    "version": "Versão {{version}}",
+    "privacy": "Todos os dados são guardados apenas neste dispositivo. Só saem do dispositivo se os exportar."
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "pt": "Português"
+  }
+}

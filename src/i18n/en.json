@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "SolarCheck",
+    "tagline": "Compare solar offers in the Algarve",
+    "preview": "Preview"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Overview",
+    "profile": "Household",
+    "offers": "Offers",
+    "compare": "Compare",
+    "knowledge": "Knowledge",
+    "settings": "Settings",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "skipToContent": "Skip to content"
+  },
+  "common": {
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This section is being built and will be available in one of the next updates."
+  },
+  "home": {
+    "title": "Welcome to SolarCheck",
+    "intro": "Compare offers for solar panels and batteries for your home in the Algarve – fair, clear and in plain language.",
+    "stepsTitle": "How it works",
+    "step1Title": "Describe your household",
+    "step1Text": "Consumption, electricity price and roof – entered once.",
+    "step2Title": "Enter offers",
+    "step2Text": "Price, components, warranties and scope of each offer.",
+    "step3Title": "Compare",
+    "step3Text": "Clear rating, key figures and warning signs side by side.",
+    "vatTitle": "Why VAT matters",
+    "vatText": "An offer of {{net}} plus {{rate}} VAT really costs {{gross}} – more than an offer of {{other}} including VAT.",
+    "vatHint": "SolarCheck always compares gross prices (including VAT).",
+    "privacy": "Your data stays on this device. No account, no cloud."
+  },
+  "profile": {
+    "title": "Household",
+    "description": "Annual consumption, electricity price, roof and plans – entered once and used for all offers."
+  },
+  "offers": {
+    "title": "Offers",
+    "description": "Record offers quickly or in detail: price, VAT, modules, inverter, battery, scope and warranties."
+  },
+  "compare": {
+    "title": "Compare",
+    "description": "Compare 2–5 offers side by side with a rating, charts and warning signs."
+  },
+  "knowledge": {
+    "title": "Knowledge & help",
+    "description": "Short explanations about VAT, registration, selling surplus power, subsidies, batteries and Algarve specifics.",
+    "asOf": "As of: {{date}}",
+    "disclaimer": "General information only, not legal or tax advice. Please confirm with the installer or a tax advisor."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageSystem": "Device language",
+    "appearance": "Appearance",
+    "themeSystem": "Automatic",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "about": "About",
+    "version": "Version {{version}}",
+    "privacy": "All data is stored only on this device. It only leaves the device if you export it."
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "pt": "Português"
+  }
+}

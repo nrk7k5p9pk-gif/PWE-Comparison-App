@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "SolarCheck",
+    "tagline": "Solarangebote in der Algarve vergleichen",
+    "preview": "Vorschau"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Übersicht",
+    "profile": "Haushalt",
+    "offers": "Angebote",
+    "compare": "Vergleich",
+    "knowledge": "Wissen",
+    "settings": "Einstellungen",
+    "collapseSidebar": "Seitenleiste einklappen",
+    "expandSidebar": "Seitenleiste ausklappen",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "common": {
+    "comingSoon": "Kommt bald",
+    "comingSoonText": "Dieser Bereich wird gerade gebaut und ist in einem der nächsten Updates verfügbar."
+  },
+  "home": {
+    "title": "Willkommen bei SolarCheck",
+    "intro": "Vergleiche Angebote für Solaranlagen und Speicher für dein Haus in der Algarve – fair, übersichtlich und in einfachen Worten.",
+    "stepsTitle": "So funktioniert’s",
+    "step1Title": "Haushalt beschreiben",
+    "step1Text": "Verbrauch, Strompreis und Dach – einmal eingeben.",
+    "step2Title": "Angebote erfassen",
+    "step2Text": "Preis, Komponenten, Garantien und Leistungsumfang jedes Angebots.",
+    "step3Title": "Vergleichen",
+    "step3Text": "Klare Bewertung, Kennzahlen und Warnsignale nebeneinander.",
+    "vatTitle": "Warum die IVA wichtig ist",
+    "vatText": "Ein Angebot über {{net}} zzgl. {{rate}} IVA kostet in Wahrheit {{gross}} – mehr als ein Angebot über {{other}} inkl. IVA.",
+    "vatHint": "SolarCheck vergleicht immer Bruttopreise (inkl. IVA).",
+    "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, keine Cloud."
+  },
+  "profile": {
+    "title": "Haushalt",
+    "description": "Jahresverbrauch, Strompreis, Dach und Pläne – einmal eingeben, gilt für alle Angebote."
+  },
+  "offers": {
+    "title": "Angebote",
+    "description": "Angebote schnell oder ausführlich erfassen: Preis, IVA, Module, Wechselrichter, Speicher, Leistungsumfang und Garantien."
+  },
+  "compare": {
+    "title": "Vergleich",
+    "description": "2–5 Angebote nebeneinander vergleichen – mit Bewertung, Diagrammen und Warnsignalen."
+  },
+  "knowledge": {
+    "title": "Wissen & Hilfe",
+    "description": "Kurze Erklärungen zu IVA, Anmeldung, Verkauf von Überschuss, Förderungen, Speichern und Besonderheiten der Algarve.",
+    "asOf": "Stand: {{date}}",
+    "disclaimer": "Allgemeine Informationen, keine Rechts- oder Steuerberatung. Bitte beim Anbieter bzw. Steuerberater bestätigen."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "languageSystem": "Gerätesprache",
+    "appearance": "Darstellung",
+    "themeSystem": "Automatisch",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "about": "Über die App",
+    "version": "Version {{version}}",
+    "privacy": "Alle Daten werden nur auf diesem Gerät gespeichert. Sie verlassen das Gerät nur, wenn du sie exportierst."
+  },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "pt": "Português"
+  }
+}
