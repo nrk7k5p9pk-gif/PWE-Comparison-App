@@ -216,7 +216,10 @@
     "cycles": "ciclos",
     "perKwh": "por kWh",
     "yearCount_one": "{{value}} ano",
-    "yearCount_other": "{{value}} anos"
+    "yearCount_other": "{{value}} anos",
+    "percentPerYear": "%/ano",
+    "eurPerYear": "€/ano",
+    "perYear": "/ano"
   },
   "wizard": {
     "stepOf": "Passo {{step}} de {{total}}",
@@ -542,6 +545,107 @@
     "open": "Ver relatório"
   },
   "expert": {
-    "showFormulas": "Ver pressupostos e fórmulas"
+    "showFormulas": "Ver pressupostos e fórmulas",
+    "switch": "Modo especialista",
+    "switchHint": "Mostra todos os pressupostos e fórmulas e mais indicadores. Todos os valores podem ser alterados.",
+    "title": "Pressupostos e fórmulas",
+    "description": "Todos os valores com que o SolarCheck calcula. As alterações aplicam-se de imediato a todas as propostas.",
+    "ownValues_one": "{{count}} valor próprio",
+    "ownValues_other": "{{count}} valores próprios",
+    "allDefault": "Todos os valores correspondem ao padrão.",
+    "resetAll": "Repor tudo no padrão",
+    "reset": "Repor",
+    "default": "Padrão: {{value}}",
+    "assumption": "Pressuposto",
+    "fromKnowledge": "Pesquisa",
+    "section": {
+      "yield": "Produção",
+      "selfConsumption": "Autoconsumo e bateria",
+      "economics": "Rentabilidade",
+      "flags": "Limites para alertas",
+      "weights": "Ponderação da avaliação"
+    },
+    "field": {
+      "specificYield": "Produção virada a sul",
+      "orientation": {
+        "south": "Fator sul",
+        "southeastSouthwest": "Fator sudeste ou sudoeste",
+        "eastWest": "Fator este e oeste",
+        "flat": "Fator telhado plano"
+      },
+      "shading": {
+        "light": "Fator pouca sombra",
+        "heavy": "Fator muita sombra"
+      },
+      "degradation": "Perda de rendimento dos painéis",
+      "simultaneity": "Simultaneidade",
+      "batteryEfficiency": "Eficiência da bateria",
+      "cycles": "Ciclos completos da bateria",
+      "priceIncrease": "Aumento do preço da eletricidade",
+      "maintenance": "Manutenção e limpeza",
+      "inverterYear": "Substituição do inversor após",
+      "inverterCost": "Custo de substituição do inversor",
+      "discountRate": "Taxa de atualização",
+      "years": "Período considerado",
+      "marketMin": "Intervalo de mercado desde",
+      "marketMax": "Intervalo de mercado até",
+      "yieldMax": "Produção indicada no máximo",
+      "downPaymentMax": "Sinal no máximo",
+      "installerMin": "Garantia de instalação no mínimo",
+      "inverterMin": "Garantia do inversor no mínimo",
+      "telecontagem": "Telecontagem a partir de",
+      "batteryTolerance": "Margem da bateria"
+    },
+    "weightsText": "Quanto conta cada categoria na avaliação global. Os valores são convertidos para 100 %.",
+    "weightShare": "Peso: {{share}}",
+    "formulasTitle": "Fórmulas",
+    "formulasText": "Como o SolarCheck calcula – propositadamente simples, para que cada passo seja claro.",
+    "formula": {
+      "production": {
+        "title": "Produção prevista",
+        "formula": "Produção = kWp × produção específica × fator de orientação × fator de sombra",
+        "text": "A partir do segundo ano, a produção desce todos os anos de acordo com a perda de rendimento dos painéis."
+      },
+      "direct": {
+        "title": "Consumo direto",
+        "formula": "Direto = mínimo(produção × simultaneidade; consumo × parte diurna)",
+        "text": "Só parte da energia solar é produzida exatamente quando a casa precisa de eletricidade."
+      },
+      "battery": {
+        "title": "Consumo via bateria",
+        "formula": "Bateria = mínimo(kWh úteis × eficiência × ciclos completos; excedente × eficiência; consumo noturno)",
+        "text": "A bateria não pode fornecer mais do que consegue carregar, do que sobra ou do que é preciso à noite."
+      },
+      "feedIn": {
+        "title": "Vendido à rede",
+        "formula": "Injeção = produção − direto − carregado na bateria",
+        "text": "O que sobra é vendido ao preço do excedente."
+      },
+      "savings": {
+        "title": "Poupança por ano",
+        "formula": "Poupança = (direto + bateria) × preço da eletricidade + injeção × preço do excedente − manutenção",
+        "text": "O preço da eletricidade sobe todos os anos de acordo com o aumento previsto."
+      },
+      "payback": {
+        "title": "Retorno e ganho",
+        "formula": "Ganho após n anos = soma das poupanças − preço de compra − substituição do inversor",
+        "text": "O retorno é o momento em que o ganho fica positivo pela primeira vez."
+      },
+      "lcoe": {
+        "title": "Custo por kWh solar",
+        "formula": "Custo por kWh = custos atualizados ÷ produção atualizada",
+        "text": "Os custos são o preço de compra, a manutenção e a substituição do inversor, todos convertidos para valores de hoje com a taxa de atualização."
+      },
+      "batterySize": {
+        "title": "Tamanho sensato da bateria",
+        "formula": "Sensato = mínimo(excedente; consumo noturno) ÷ 365",
+        "text": "Uma bateria só compensa até ao tamanho do excedente diário típico ou do consumo noturno. Se o ultrapassar em mais do que a margem, aparece um alerta."
+      },
+      "score": {
+        "title": "Avaliação global",
+        "formula": "Avaliação = média ponderada das categorias − 6 por alerta importante − 3 por outro alerta",
+        "text": "Preço: limite inferior do intervalo de mercado 100, limite superior 50 pontos. Rentabilidade: retorno até 6 anos 100, a partir de 20 anos 0 pontos. Componentes: marca conhecida 100, outra 60, não indicada 30. Garantias: medidas pelos valores de referência. O que está incluído: parte dos itens incluídos (sem wallbox). Adequação: autossuficiência e autoconsumo, com desconto para bateria grande demais."
+      }
+    }
   }
 }

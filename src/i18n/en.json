@@ -216,7 +216,10 @@
     "cycles": "cycles",
     "perKwh": "per kWh",
     "yearCount_one": "{{value}} year",
-    "yearCount_other": "{{value}} years"
+    "yearCount_other": "{{value}} years",
+    "percentPerYear": "%/year",
+    "eurPerYear": "€/year",
+    "perYear": "/year"
   },
   "wizard": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -542,6 +545,107 @@
     "open": "View report"
   },
   "expert": {
-    "showFormulas": "View assumptions and formulas"
+    "showFormulas": "View assumptions and formulas",
+    "switch": "Expert mode",
+    "switchHint": "Shows all assumptions and formulas plus additional figures. Every value can be changed.",
+    "title": "Assumptions and formulas",
+    "description": "All values SolarCheck calculates with. Changes apply to every offer straight away.",
+    "ownValues_one": "{{count}} custom value",
+    "ownValues_other": "{{count}} custom values",
+    "allDefault": "All values are at their defaults.",
+    "resetAll": "Reset everything to defaults",
+    "reset": "Reset",
+    "default": "Default: {{value}}",
+    "assumption": "Assumption",
+    "fromKnowledge": "Research",
+    "section": {
+      "yield": "Yield",
+      "selfConsumption": "Self-consumption and battery",
+      "economics": "Value for money",
+      "flags": "Thresholds for warnings",
+      "weights": "Rating weights"
+    },
+    "field": {
+      "specificYield": "Yield facing south",
+      "orientation": {
+        "south": "Factor south",
+        "southeastSouthwest": "Factor south-east or south-west",
+        "eastWest": "Factor east and west",
+        "flat": "Factor flat roof"
+      },
+      "shading": {
+        "light": "Factor a little shade",
+        "heavy": "Factor a lot of shade"
+      },
+      "degradation": "Panel output loss",
+      "simultaneity": "Simultaneity",
+      "batteryEfficiency": "Battery efficiency",
+      "cycles": "Battery full cycles",
+      "priceIncrease": "Electricity price increase",
+      "maintenance": "Maintenance and cleaning",
+      "inverterYear": "Inverter replaced after",
+      "inverterCost": "Inverter replacement cost",
+      "discountRate": "Discount rate",
+      "years": "Period considered",
+      "marketMin": "Market range from",
+      "marketMax": "Market range up to",
+      "yieldMax": "Yield claim at most",
+      "downPaymentMax": "Down payment at most",
+      "installerMin": "Installation warranty at least",
+      "inverterMin": "Inverter warranty at least",
+      "telecontagem": "Telecontagem from",
+      "batteryTolerance": "Battery margin"
+    },
+    "weightsText": "How much each category counts in the overall rating. The values are converted to 100 %.",
+    "weightShare": "Share: {{share}}",
+    "formulasTitle": "Formulas",
+    "formulasText": "How SolarCheck calculates – deliberately simple so every step stays clear.",
+    "formula": {
+      "production": {
+        "title": "Expected production",
+        "formula": "Production = kWp × yield × direction factor × shade factor",
+        "text": "From the second year on, production falls each year by the panel output loss."
+      },
+      "direct": {
+        "title": "Used directly",
+        "formula": "Direct = minimum(production × simultaneity; consumption × daytime share)",
+        "text": "Only part of the solar power is produced exactly when the house needs electricity."
+      },
+      "battery": {
+        "title": "Used via the battery",
+        "formula": "Battery = minimum(usable kWh × efficiency × full cycles; surplus × efficiency; night consumption)",
+        "text": "The battery can’t deliver more than it can charge, than is left over or than is needed at night."
+      },
+      "feedIn": {
+        "title": "Sold to the grid",
+        "formula": "Feed-in = production − direct − charged into the battery",
+        "text": "Whatever is left is sold at the price for surplus power."
+      },
+      "savings": {
+        "title": "Savings per year",
+        "formula": "Savings = (direct + battery) × electricity price + feed-in × surplus price − maintenance",
+        "text": "The electricity price rises every year by the assumed increase."
+      },
+      "payback": {
+        "title": "Payback and profit",
+        "formula": "Profit after n years = sum of savings − purchase price − inverter replacement",
+        "text": "Payback is the moment the profit turns positive for the first time."
+      },
+      "lcoe": {
+        "title": "Cost per kWh of solar power",
+        "formula": "Cost per kWh = discounted costs ÷ discounted production",
+        "text": "Costs are purchase price, maintenance and inverter replacement, each converted to today’s value with the discount rate."
+      },
+      "batterySize": {
+        "title": "Sensible battery size",
+        "formula": "Sensible = minimum(surplus; night consumption) ÷ 365",
+        "text": "A battery only pays off up to the size of the typical daily surplus or night consumption. If it exceeds that by more than the margin, a warning appears."
+      },
+      "score": {
+        "title": "Overall rating",
+        "formula": "Rating = weighted average of the categories − 6 per important warning − 3 per other warning",
+        "text": "Price: lower end of the market range 100, upper end 50 points. Value for money: payback up to 6 years 100, from 20 years 0 points. Components: known brand 100, other 60, not stated 30. Warranties: measured against the guide values. What’s included: share of items included (without wallbox). Fit: self-sufficiency and self-consumption, minus an allowance for an oversized battery."
+      }
+    }
   }
 }

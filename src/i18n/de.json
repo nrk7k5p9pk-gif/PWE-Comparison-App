@@ -216,7 +216,10 @@
     "cycles": "Zyklen",
     "perKwh": "pro kWh",
     "yearCount_one": "{{value}} Jahr",
-    "yearCount_other": "{{value}} Jahre"
+    "yearCount_other": "{{value}} Jahre",
+    "percentPerYear": "%/Jahr",
+    "eurPerYear": "€/Jahr",
+    "perYear": "/Jahr"
   },
   "wizard": {
     "stepOf": "Schritt {{step}} von {{total}}",
@@ -542,6 +545,107 @@
     "open": "Bericht ansehen"
   },
   "expert": {
-    "showFormulas": "Annahmen und Formeln ansehen"
+    "showFormulas": "Annahmen und Formeln ansehen",
+    "switch": "Experten-Modus",
+    "switchHint": "Zeigt alle Annahmen und Formeln und weitere Kennzahlen. Alle Werte sind änderbar.",
+    "title": "Annahmen und Formeln",
+    "description": "Alle Werte, mit denen SolarCheck rechnet. Änderungen wirken sofort auf alle Angebote.",
+    "ownValues_one": "{{count}} eigener Wert",
+    "ownValues_other": "{{count}} eigene Werte",
+    "allDefault": "Alle Werte entsprechen dem Standard.",
+    "resetAll": "Alle auf Standard zurücksetzen",
+    "reset": "Zurücksetzen",
+    "default": "Standard: {{value}}",
+    "assumption": "Annahme",
+    "fromKnowledge": "Fachwissen",
+    "section": {
+      "yield": "Ertrag",
+      "selfConsumption": "Eigenverbrauch und Speicher",
+      "economics": "Wirtschaftlichkeit",
+      "flags": "Schwellen für Hinweise",
+      "weights": "Gewichtung der Bewertung"
+    },
+    "field": {
+      "specificYield": "Ertrag bei Südausrichtung",
+      "orientation": {
+        "south": "Faktor Süden",
+        "southeastSouthwest": "Faktor Südost oder Südwest",
+        "eastWest": "Faktor Osten und Westen",
+        "flat": "Faktor Flachdach"
+      },
+      "shading": {
+        "light": "Faktor etwas Schatten",
+        "heavy": "Faktor viel Schatten"
+      },
+      "degradation": "Leistungsverlust der Module",
+      "simultaneity": "Gleichzeitigkeit",
+      "batteryEfficiency": "Wirkungsgrad des Speichers",
+      "cycles": "Vollzyklen des Speichers",
+      "priceIncrease": "Strompreissteigerung",
+      "maintenance": "Wartung und Reinigung",
+      "inverterYear": "Wechselrichter-Tausch nach",
+      "inverterCost": "Kosten Wechselrichter-Tausch",
+      "discountRate": "Abzinsung",
+      "years": "Betrachtungszeitraum",
+      "marketMin": "Marktkorridor ab",
+      "marketMax": "Marktkorridor bis",
+      "yieldMax": "Ertragsangabe höchstens",
+      "downPaymentMax": "Anzahlung höchstens",
+      "installerMin": "Montagegarantie mindestens",
+      "inverterMin": "Wechselrichter-Garantie mindestens",
+      "telecontagem": "Telecontagem ab",
+      "batteryTolerance": "Speicher-Spielraum"
+    },
+    "weightsText": "Wie stark jede Kategorie in die Gesamtbewertung eingeht. Die Werte werden auf 100 % umgerechnet.",
+    "weightShare": "Anteil: {{share}}",
+    "formulasTitle": "Formeln",
+    "formulasText": "So rechnet SolarCheck – bewusst einfach, damit jeder Schritt nachvollziehbar bleibt.",
+    "formula": {
+      "production": {
+        "title": "Erwartete Produktion",
+        "formula": "Produktion = kWp × Ertrag × Ausrichtungsfaktor × Schattenfaktor",
+        "text": "Ab dem zweiten Jahr sinkt die Produktion jedes Jahr um den Leistungsverlust der Module."
+      },
+      "direct": {
+        "title": "Direkt selbst genutzt",
+        "formula": "Direkt = Minimum(Produktion × Gleichzeitigkeit; Verbrauch × Tagesanteil)",
+        "text": "Nur ein Teil des Solarstroms fällt genau dann an, wenn im Haus Strom gebraucht wird."
+      },
+      "battery": {
+        "title": "Über den Speicher genutzt",
+        "formula": "Speicher = Minimum(nutzbare kWh × Wirkungsgrad × Vollzyklen; Überschuss × Wirkungsgrad; Nachtverbrauch)",
+        "text": "Der Speicher kann nicht mehr abgeben, als er laden kann, als übrig ist oder als nachts gebraucht wird."
+      },
+      "feedIn": {
+        "title": "Ins Netz verkauft",
+        "formula": "Einspeisung = Produktion − Direkt − in den Speicher geladen",
+        "text": "Alles, was übrig bleibt, wird zum Preis für Überschuss verkauft."
+      },
+      "savings": {
+        "title": "Ersparnis pro Jahr",
+        "formula": "Ersparnis = (Direkt + Speicher) × Strompreis + Einspeisung × Preis für Überschuss − Wartung",
+        "text": "Der Strompreis steigt jedes Jahr um die angenommene Steigerung."
+      },
+      "payback": {
+        "title": "Amortisation und Gewinn",
+        "formula": "Gewinn nach n Jahren = Summe der Ersparnisse − Kaufpreis − Wechselrichter-Tausch",
+        "text": "Die Amortisation ist der Zeitpunkt, an dem der Gewinn zum ersten Mal positiv wird."
+      },
+      "lcoe": {
+        "title": "Kosten pro kWh Solarstrom",
+        "formula": "Kosten pro kWh = abgezinste Kosten ÷ abgezinste Produktion",
+        "text": "Kosten sind Kaufpreis, Wartung und Wechselrichter-Tausch, jeweils mit der Abzinsung auf heute umgerechnet."
+      },
+      "batterySize": {
+        "title": "Sinnvolle Speichergröße",
+        "formula": "Sinnvoll = Minimum(Überschuss; Nachtverbrauch) ÷ 365",
+        "text": "Ein Speicher lohnt sich nur bis zur Größe des typischen täglichen Überschusses bzw. Nachtverbrauchs. Liegt er mehr als den Spielraum darüber, gibt es einen Hinweis."
+      },
+      "score": {
+        "title": "Gesamtbewertung",
+        "formula": "Bewertung = gewichteter Durchschnitt der Kategorien − 6 je wichtigem Hinweis − 3 je weiterem Hinweis",
+        "text": "Preis: Korridor-Untergrenze 100, -Obergrenze 50 Punkte. Wirtschaftlichkeit: Amortisation bis 6 Jahre 100, ab 20 Jahren 0 Punkte. Komponenten: bekannte Marke 100, andere 60, ohne Angabe 30. Garantien: an den Richtwerten gemessen. Leistungsumfang: Anteil der enthaltenen Punkte (ohne Wallbox). Passung: Eigenversorgung und Eigenverbrauch, Abzug bei zu großem Speicher."
+      }
+    }
   }
 }
