@@ -174,10 +174,12 @@ function WinnerStage({ columns, winnerIndex }: { columns: CompareColumn[]; winne
         className="pointer-events-none absolute -top-40 -right-24 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.55),rgb(255_179_71/0.12)_55%,transparent)]"
       />
       <BrandMark className="tablet:block absolute top-10 right-10 hidden size-20 opacity-90" />
-      <p className="relative text-[14px] font-medium text-[#ffd9a0]">{t('compare.winnerLabel')}</p>
+      <p className="tablet:pr-28 relative text-[14px] font-medium text-[#ffd9a0]">
+        {t('compare.winnerLabel')}
+      </p>
       <h2
         id="winner-title"
-        className="headline relative mt-2 max-w-[18ch] text-[34px] leading-[1.05] font-[680] tablet:text-[44px]"
+        className="headline tablet:pr-28 relative mt-2 max-w-[18ch] text-[34px] leading-[1.05] font-[680] tablet:text-[44px]"
       >
         {column.offer.installer || t('offer.unnamed')}
       </h2>

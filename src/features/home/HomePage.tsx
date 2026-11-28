@@ -2,10 +2,11 @@ import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { hrefFor } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
-import { ChevronRightIcon, LockIcon } from '../../components/icons';
+import { CheckIcon, ChevronRightIcon, LockIcon } from '../../components/icons';
 import { DEFAULT_VAT_RATE, toGrossPrice } from '../../engine';
 import { formatCurrency, formatPercent } from '../../lib/format';
 import { DURATION, EASE_IOS, staggerContainer, staggerItem } from '../../lib/motion';
+import { useData } from '../../store/data';
 import { useIntroActive } from '../intro/intro';
 import { SkyHero } from './SkyHero';
 
@@ -44,7 +45,7 @@ export function HomePage() {
               {t('home.ctaHousehold')}
             </a>
             <a
-              href={hrefFor('offers')}
+              href={hrefFor('offers', 'new')}
               className="press inline-flex min-h-12 items-center rounded-full bg-white/12 px-6 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
             >
               {t('home.ctaOffer')}
@@ -77,18 +78,41 @@ export function HomePage() {
 
 function Steps() {
   const { t } = useTranslation();
+  const profileDone = useData((s) => s.profile.updatedAt !== null);
+  const offerCount = useData((s) => s.offers.filter((o) => !o.isDemo).length);
   const steps = [
-    { route: 'profile', title: t('home.step1Title'), text: t('home.step1Text') },
-    { route: 'offers', title: t('home.step2Title'), text: t('home.step2Text') },
-    { route: 'compare', title: t('home.step3Title'), text: t('home.step3Text') },
-  ] as const;
+    {
+      key: 'profile',
+      href: hrefFor('profile'),
+      title: t('home.step1Title'),
+      text: t('home.step1Text'),
+      action: profileDone ? t('home.step1ActionDone') : t('home.step1Action'),
+      done: profileDone,
+    },
+    {
+      key: 'offers',
+      href: offerCount > 0 ? hrefFor('offers') : hrefFor('offers', 'new'),
+      title: t('home.step2Title'),
+      text: t('home.step2Text'),
+      action: offerCount > 0 ? t('home.step2ActionList') : t('home.step2Action'),
+      done: offerCount > 0,
+    },
+    {
+      key: 'compare',
+      href: hrefFor('compare'),
+      title: t('home.step3Title'),
+      text: t('home.step3Text'),
+      action: t('home.step3Action'),
+      done: false,
+    },
+  ];
 
   return (
     <ol className="bg-surface divide-line grid overflow-hidden rounded-[24px] shadow-[var(--shadow-card)] divide-y @3xl:grid-cols-3 @3xl:divide-x @3xl:divide-y-0 dark:ring-1 dark:ring-white/[0.06]">
       {steps.map((step, index) => (
-        <li key={step.route} className="min-w-0">
+        <li key={step.key} className="min-w-0">
           <a
-            href={hrefFor(step.route)}
+            href={step.href}
             className="group hover:bg-surface-muted/60 ease-ios flex h-full gap-4 p-6 transition-colors duration-(--duration-base) @3xl:flex-col @3xl:gap-5 @3xl:p-7"
           >
             {/* Echte Reihenfolge – deshalb Nummern */}
@@ -98,11 +122,23 @@ function Steps() {
             >
               {index + 1}
             </span>
+            {step.done && <span className="sr-only">{t('home.stepDone')}</span>}
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-[17px] font-semibold">{step.title}</span>
+              <span className="flex items-center gap-2 text-[17px] font-semibold">
+                {step.title}
+                {step.done && (
+                  <span
+                    aria-hidden="true"
+                    className="bg-sun grid size-5 shrink-0 place-items-center rounded-full text-[#0b1b2f]"
+                    title={t('home.stepDone')}
+                  >
+                    <CheckIcon className="size-3.5" strokeWidth={2.6} />
+                  </span>
+                )}
+              </span>
               <span className="text-ink-muted mt-1 text-[15px] leading-relaxed">{step.text}</span>
               <span className="text-accent-strong mt-4 inline-flex items-center gap-1 text-[15px] font-semibold @3xl:mt-auto @3xl:pt-5">
-                {t(`home.step${index + 1}Action` as const)}
+                {step.action}
                 <ChevronRightIcon className="ease-ios size-4 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
               </span>
             </span>

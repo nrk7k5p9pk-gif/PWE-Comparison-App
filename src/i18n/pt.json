@@ -38,7 +38,7 @@
     "step2Title": "Registar propostas",
     "step2Text": "Preço, componentes, garantias e âmbito de cada proposta.",
     "step3Title": "Comparar",
-    "step3Text": "Avaliação clara, indicadores e sinais de alerta lado a lado.",
+    "step3Text": "Indicadores, gráficos e a proposta mais rentável lado a lado.",
     "vatTitle": "O preço mais baixo nem sempre é o mais barato",
     "vatText": "Uma proposta de {{net}} mais {{rate}} de IVA custa na realidade {{gross}} – mais do que uma proposta de {{other}} com IVA incluído.",
     "vatHint": "O SolarCheck compara sempre preços com IVA incluído.",
@@ -61,7 +61,11 @@
     "vatOfferB": "Proposta B",
     "vatOfferBValue": "{{net}} mais {{rate}} de IVA",
     "vatLegendPrice": "Preço indicado",
-    "vatLegendVat": "{{rate}} de IVA a acrescentar"
+    "vatLegendVat": "{{rate}} de IVA a acrescentar",
+    "stepDone": "Concluído",
+    "step1ActionDone": "Ajustar a casa",
+    "step2ActionMore": "Adicionar outra proposta",
+    "step2ActionList": "Ver propostas"
   },
   "profile": {
     "title": "A sua casa",

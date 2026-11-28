@@ -38,7 +38,7 @@
     "step2Title": "Enter offers",
     "step2Text": "Price, components, warranties and scope of each offer.",
     "step3Title": "Compare",
-    "step3Text": "Clear rating, key figures and warning signs side by side.",
+    "step3Text": "Key figures, charts and the best-value offer side by side.",
     "vatTitle": "The lower price isn’t always cheaper",
     "vatText": "An offer of {{net}} plus {{rate}} VAT really costs {{gross}} – more than an offer of {{other}} including VAT.",
     "vatHint": "SolarCheck always compares gross prices (including VAT).",
@@ -61,7 +61,11 @@
     "vatOfferB": "Offer B",
     "vatOfferBValue": "{{net}} plus {{rate}} VAT",
     "vatLegendPrice": "Price as quoted",
-    "vatLegendVat": "{{rate}} VAT added on top"
+    "vatLegendVat": "{{rate}} VAT added on top",
+    "stepDone": "Done",
+    "step1ActionDone": "Adjust household",
+    "step2ActionMore": "Add another offer",
+    "step2ActionList": "View offers"
   },
   "profile": {
     "title": "Your household",

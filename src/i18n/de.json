@@ -38,7 +38,7 @@
     "step2Title": "Angebote erfassen",
     "step2Text": "Preis, Komponenten, Garantien und Leistungsumfang jedes Angebots.",
     "step3Title": "Vergleichen",
-    "step3Text": "Klare Bewertung, Kennzahlen und Warnsignale nebeneinander.",
+    "step3Text": "Kennzahlen, Diagramme und das wirtschaftlichste Angebot nebeneinander.",
     "vatTitle": "Der niedrigere Preis ist nicht immer günstiger",
     "vatText": "Ein Angebot über {{net}} zzgl. {{rate}} IVA kostet in Wahrheit {{gross}} – mehr als ein Angebot über {{other}} inkl. IVA.",
     "vatHint": "SolarCheck vergleicht immer Bruttopreise (inkl. IVA).",
@@ -61,7 +61,11 @@
     "vatOfferB": "Angebot B",
     "vatOfferBValue": "{{net}} zzgl. {{rate}} IVA",
     "vatLegendPrice": "Preis laut Angebot",
-    "vatLegendVat": "{{rate}} IVA obendrauf"
+    "vatLegendVat": "{{rate}} IVA obendrauf",
+    "stepDone": "Erledigt",
+    "step1ActionDone": "Haushalt anpassen",
+    "step2ActionMore": "Weiteres Angebot hinzufügen",
+    "step2ActionList": "Angebote ansehen"
   },
   "profile": {
     "title": "Dein Haushalt",
