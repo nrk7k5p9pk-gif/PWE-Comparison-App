@@ -31,6 +31,57 @@ export const DEFAULT_CALC_SETTINGS: CalcSettings = {
   weights: DEFAULT_SCORE_WEIGHTS,
 };
 
+/**
+ * Eigene Werte aus dem Experten-Modus – gespeichert als Abweichung vom Standard. So folgen alle
+ * nicht geänderten Werte automatisch neuen Standardwerten (z. B. nach einem Fachwissen-Update).
+ */
+export interface CalcOverrides {
+  assumptions: Partial<Omit<Assumptions, 'orientationFactors' | 'shadingFactors'>>;
+  orientationFactors: Partial<Assumptions['orientationFactors']>;
+  shadingFactors: Partial<Assumptions['shadingFactors']>;
+  thresholds: Partial<RedFlagThresholds>;
+  weights: Partial<ScoreWeights>;
+}
+
+export const EMPTY_OVERRIDES: CalcOverrides = {
+  assumptions: {},
+  orientationFactors: {},
+  shadingFactors: {},
+  thresholds: {},
+  weights: {},
+};
+
+/** Entfernt `undefined`-Einträge (zurückgesetzte Werte). */
+function defined<T extends object>(o: T): Partial<T> {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
+
+/** Standardwerte + eigene Werte = Rechengrundlagen. */
+export function mergeCalc(overrides: CalcOverrides = EMPTY_OVERRIDES): CalcSettings {
+  const d = DEFAULT_CALC_SETTINGS;
+  return {
+    assumptions: {
+      ...d.assumptions,
+      ...defined(overrides.assumptions),
+      orientationFactors: {
+        ...d.assumptions.orientationFactors,
+        ...defined(overrides.orientationFactors),
+      },
+      shadingFactors: { ...d.assumptions.shadingFactors, ...defined(overrides.shadingFactors) },
+    },
+    thresholds: { ...d.thresholds, ...defined(overrides.thresholds) },
+    weights: { ...d.weights, ...defined(overrides.weights) },
+  };
+}
+
+/** Anzahl geänderter Werte (für „X eigene Werte“). */
+export function countOverrides(overrides: CalcOverrides): number {
+  return Object.values(overrides).reduce(
+    (n, group: object) => n + Object.values(group).filter((v) => v !== undefined).length,
+    0,
+  );
+}
+
 export interface OfferEvaluation {
   analysis: OfferAnalysis | null;
   flags: RedFlag[];

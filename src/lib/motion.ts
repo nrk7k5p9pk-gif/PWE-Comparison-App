@@ -58,6 +58,13 @@ export const WIZARD_SHIFT_PX = 24;
 /** Count-up von Kennzahlen: Dauer in Sekunden. */
 export const COUNT_UP_S = 0.9;
 
+/** Bewertungsring: Füllen in Sekunden. */
+export const RING_FILL_S = 1.1;
+
+/** Warnhinweise: ein einziger sanfter Pulse (Sekunden, Verzögerung je Hinweis). */
+export const PULSE_S = 1.2;
+export const PULSE_STAGGER_S = 0.12;
+
 /** Leichte Aufwärtsbewegung beim Einblenden von Karten in px. */
 export const ITEM_RISE_PX = 8;
 

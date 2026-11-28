@@ -71,3 +71,15 @@ describe('Kopieren und Normalisieren', () => {
     expect(useData.getState().hydrated).toBe(true);
   });
 });
+
+describe('Experten-Werte im Speicher', () => {
+  it('setzt und entfernt eigene Werte', () => {
+    useData.getState().setCalc('assumptions', 'specificYieldKwhPerKwp', 1500);
+    expect(useData.getState().calc.assumptions.specificYieldKwhPerKwp).toBe(1500);
+    useData.getState().setCalc('assumptions', 'specificYieldKwhPerKwp', undefined);
+    expect(useData.getState().calc.assumptions.specificYieldKwhPerKwp).toBeUndefined();
+    useData.getState().setCalc('weights', 'price', 50);
+    useData.getState().resetCalc();
+    expect(useData.getState().calc.weights).toEqual({});
+  });
+});

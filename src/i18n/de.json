@@ -171,7 +171,8 @@
     "perKwpText": "Endpreis geteilt durch die Leistung der Anlage. Ein Speicher hebt den Wert an.",
     "today": "Heute",
     "yearShort": "J. {{year}}",
-    "afterYears": "Nach {{year}} Jahren"
+    "afterYears": "Nach {{year}} Jahren",
+    "groupRating": "Bewertung"
   },
   "knowledge": {
     "title": "Wissen & Hilfe",
@@ -370,7 +371,8 @@
     "complete": "Angaben ergänzen",
     "edit": "Bearbeiten",
     "delete": "Löschen",
-    "deleteConfirm": "Angebot wirklich löschen?"
+    "deleteConfirm": "Angebot wirklich löschen?",
+    "expertTitle": "Für Profis"
   },
   "metrics": {
     "grossPrice": "Endpreis",
@@ -405,6 +407,141 @@
     "pricePerKwpNoBatteryInfo": "Zieht den Speicher ab, damit du den Preis der Solaranlage selbst mit Angeboten ohne Speicher vergleichen kannst.",
     "pricePerBatteryKwh": "Preis pro kWh Speicher",
     "pricePerBatteryKwhInfo": "Speicherpreis geteilt durch die nutzbare Kapazität. Große Speicher sind pro kWh meist günstiger.",
-    "estimatedBattery": "Speicherpreis geschätzt, weil das Angebot ihn nicht einzeln nennt."
+    "estimatedBattery": "Speicherpreis geschätzt, weil das Angebot ihn nicht einzeln nennt.",
+    "npv": "Kapitalwert",
+    "npvInfo": "Alle künftigen Ein- und Ausgaben, abgezinst mit {{rate}} pro Jahr, minus Kaufpreis. Positiv heißt: Die Anlage lohnt sich auch im Vergleich zu einer Geldanlage mit diesem Zins.",
+    "selfConsumptionRate": "Eigenverbrauchsquote",
+    "selfConsumptionRateInfo": "Anteil der Produktion, den du selbst nutzt.",
+    "batteryLosses": "Speicherverluste",
+    "gridImport": "Weiterhin aus dem Netz"
+  },
+  "score": {
+    "title": "Gesamtbewertung",
+    "outOf": "von 100",
+    "short": "{{score}}/100",
+    "ringLabel": "{{score}} von 100 Punkten, {{band}}",
+    "band": {
+      "good": "Gut",
+      "warn": "Mit Einschränkungen",
+      "bad": "Kritisch"
+    },
+    "bandText": {
+      "good": "– ein stimmiges Angebot.",
+      "warn": "– einige Punkte solltest du klären.",
+      "bad": "– so besser nicht unterschreiben."
+    },
+    "penaltyNote": "{{weighted}} Punkte aus den Kategorien, abzüglich {{penalty}} Punkten für Hinweise.",
+    "category": {
+      "price": "Preis/Leistung",
+      "economics": "Wirtschaftlichkeit",
+      "components": "Komponenten",
+      "warranties": "Garantien",
+      "scope": "Leistungsumfang",
+      "fit": "Passung zum Haushalt"
+    }
+  },
+  "flags": {
+    "title": "Hinweise",
+    "important": "Wichtig",
+    "count_one": "{{count}} Hinweis",
+    "count_other": "{{count}} Hinweise",
+    "sectionTitle": "Worauf du achten solltest",
+    "sectionText_one": "Einen Punkt solltest du vor der Unterschrift klären.",
+    "sectionText_other": "{{count}} Punkte solltest du vor der Unterschrift klären.",
+    "none": "Keine Auffälligkeiten gefunden. Geh trotzdem die Fragenliste im Bereich Wissen durch.",
+    "vatUnknown": {
+      "title": "IVA nicht angegeben",
+      "text": "Aus dem Angebot geht nicht hervor, ob die IVA enthalten ist. Der echte Preis kann bis zu 23 % höher sein.",
+      "short": "keine Angabe zur IVA"
+    },
+    "expired": {
+      "title": "Angebot abgelaufen",
+      "text": "Die Gültigkeit ist abgelaufen. Lass dir Preis und Lieferbarkeit neu bestätigen.",
+      "short": "ein abgelaufenes Angebot"
+    },
+    "claimedYieldTooHigh": {
+      "title": "Ertragsangabe zu hoch",
+      "text": "Der Anbieter rechnet mit {{value}} kWh pro kWp. Mehr als {{max}} sind in der Algarve kaum realistisch – frag, wie die Zahl berechnet wurde.",
+      "short": "eine zu hohe Ertragsangabe"
+    },
+    "priceAboveMarket": {
+      "title": "Preis über dem Üblichen",
+      "text": "Ohne Speicher kostet die Anlage {{value}} pro kWp – üblich sind bis etwa {{max}}. Frag, was den Preis erklärt.",
+      "short": "ein Preis über dem Markt"
+    },
+    "priceBelowMarket": {
+      "title": "Auffällig günstig",
+      "text": "Ohne Speicher sind es {{value}} pro kWp – üblich sind ab etwa {{min}}. Prüf, ob Montage, Anmeldung und Zubehör wirklich enthalten sind.",
+      "short": "ein auffällig niedriger Preis"
+    },
+    "downPaymentHigh": {
+      "title": "Hohe Anzahlung",
+      "text": "Verlangt werden {{value}} vorab – mehr als {{max}} ist unüblich. Zahl besser nach Baufortschritt.",
+      "short": "eine hohe Anzahlung"
+    },
+    "dgegMissing": {
+      "title": "DGEG-Anmeldung nicht enthalten",
+      "text": "Die Anmeldung der Anlage (comunicação prévia) ist Pflicht. Klär, ob der Anbieter sie übernimmt.",
+      "short": "keine DGEG-Anmeldung"
+    },
+    "telecontagemMissing": {
+      "title": "Telecontagem nicht enthalten",
+      "text": "Ab {{kw}} kW ist ein Zähler mit Telecontagem Pflicht, die Kosten trägst du. Frag, ob er im Preis enthalten ist.",
+      "short": "keine Telecontagem"
+    },
+    "installerWarrantyMissing": {
+      "title": "Keine Montagegarantie angegeben",
+      "text": "Wie lange haftet der Anbieter selbst für die Montage? Üblich sind mindestens {{min}} Jahre.",
+      "short": "keine Angabe zur Montagegarantie"
+    },
+    "installerWarrantyShort": {
+      "title": "Kurze Montagegarantie",
+      "text": "Die Garantie auf die Montage liegt unter {{min}} Jahren (angegeben: {{value}}).",
+      "short": "eine kurze Montagegarantie"
+    },
+    "inverterWarrantyShort": {
+      "title": "Kurze Wechselrichter-Garantie",
+      "text": "Für den Wechselrichter gibt es weniger als {{min}} Jahre Garantie (angegeben: {{value}}). Er ist das Teil, das am ehesten ausfällt.",
+      "short": "eine kurze Wechselrichter-Garantie"
+    },
+    "saltMistMissing": {
+      "title": "Salzluft: Zertifizierung fehlt",
+      "text": "Du wohnst nah am Meer. Die Module sollten für Salznebel zertifiziert sein (IEC 61701) – im Angebot steht dazu nichts.",
+      "short": "keine Salznebel-Zertifizierung"
+    },
+    "batteryOversized": {
+      "title": "Speicher wohl zu groß",
+      "text": "{{value}} kWh nutzbar – für deinen Haushalt sinnvoll wären etwa {{useful}} kWh. Den Rest bezahlst du, ohne ihn täglich zu nutzen.",
+      "short": "einen zu großen Speicher"
+    }
+  },
+  "verdict": {
+    "label": "Vorne im Vergleich",
+    "lead_zero": "Es liegt mit {{score}} von 100 Punkten gleichauf an der Spitze.",
+    "lead_one": "Es liegt mit {{score}} von 100 Punkten vorne – {{count}} Punkt vor dem nächsten Angebot.",
+    "lead_other": "Es liegt mit {{score}} von 100 Punkten vorne – {{count}} Punkte vor dem nächsten Angebot.",
+    "strengths": "Es überzeugt mit {{list}}.",
+    "strength": {
+      "profit25": "dem höchsten Gewinn nach 25 Jahren",
+      "payback": "der schnellsten Amortisation",
+      "perKwpNoBattery": "dem günstigsten Preis pro kWp",
+      "gross": "dem niedrigsten Endpreis",
+      "autarky": "der höchsten Eigenversorgung",
+      "lcoe": "den niedrigsten Kosten pro kWh Solarstrom",
+      "wInstaller": "der längsten Montagegarantie",
+      "wInverter": "der längsten Wechselrichter-Garantie",
+      "wModule": "der längsten Modulgarantie"
+    },
+    "economic_zero": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten.",
+    "economic_one": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten – hat aber {{count}} Hinweis.",
+    "economic_other": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten – hat aber {{count}} Hinweise.",
+    "bestFlags": "Vor der Unterschrift klären: {{list}}.",
+    "other": "Achtung bei {{name}}: {{list}}."
+  },
+  "report": {
+    "open": "Bericht ansehen"
+  },
+  "expert": {
+    "showFormulas": "Annahmen und Formeln ansehen"
   }
 }

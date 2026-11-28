@@ -171,7 +171,8 @@
     "perKwpText": "Final price divided by system output. A battery raises the value.",
     "today": "Today",
     "yearShort": "Yr {{year}}",
-    "afterYears": "After {{year}} years"
+    "afterYears": "After {{year}} years",
+    "groupRating": "Rating"
   },
   "knowledge": {
     "title": "Knowledge & help",
@@ -370,7 +371,8 @@
     "complete": "Add details",
     "edit": "Edit",
     "delete": "Delete",
-    "deleteConfirm": "Really delete this offer?"
+    "deleteConfirm": "Really delete this offer?",
+    "expertTitle": "For experts"
   },
   "metrics": {
     "grossPrice": "Final price",
@@ -405,6 +407,141 @@
     "pricePerKwpNoBatteryInfo": "Removes the battery so you can compare the price of the solar system itself with offers without a battery.",
     "pricePerBatteryKwh": "Price per kWh of battery",
     "pricePerBatteryKwhInfo": "Battery price divided by its usable capacity. Larger batteries are usually cheaper per kWh.",
-    "estimatedBattery": "Battery price estimated because the offer doesn’t list it separately."
+    "estimatedBattery": "Battery price estimated because the offer doesn’t list it separately.",
+    "npv": "Net present value",
+    "npvInfo": "All future income and costs, discounted at {{rate}} a year, minus the purchase price. Positive means the system also beats an investment at this interest rate.",
+    "selfConsumptionRate": "Self-consumption rate",
+    "selfConsumptionRateInfo": "Share of the production you use yourself.",
+    "batteryLosses": "Battery losses",
+    "gridImport": "Still bought from the grid"
+  },
+  "score": {
+    "title": "Overall rating",
+    "outOf": "of 100",
+    "short": "{{score}}/100",
+    "ringLabel": "{{score}} of 100 points, {{band}}",
+    "band": {
+      "good": "Good",
+      "warn": "With reservations",
+      "bad": "Critical"
+    },
+    "bandText": {
+      "good": "– a well-rounded offer.",
+      "warn": "– a few points need clarifying.",
+      "bad": "– better not sign it like this."
+    },
+    "penaltyNote": "{{weighted}} points from the categories, minus {{penalty}} points for warnings.",
+    "category": {
+      "price": "Price/performance",
+      "economics": "Value for money",
+      "components": "Components",
+      "warranties": "Warranties",
+      "scope": "What’s included",
+      "fit": "Fit for your household"
+    }
+  },
+  "flags": {
+    "title": "Warnings",
+    "important": "Important",
+    "count_one": "{{count}} warning",
+    "count_other": "{{count}} warnings",
+    "sectionTitle": "What to look out for",
+    "sectionText_one": "One point should be clarified before you sign.",
+    "sectionText_other": "{{count}} points should be clarified before you sign.",
+    "none": "Nothing unusual found. Still go through the question list in Knowledge.",
+    "vatUnknown": {
+      "title": "VAT not stated",
+      "text": "The offer doesn’t say whether VAT is included. The real price could be up to 23 % higher.",
+      "short": "no information on VAT"
+    },
+    "expired": {
+      "title": "Offer expired",
+      "text": "The offer has expired. Ask for the price and availability to be confirmed again.",
+      "short": "an expired offer"
+    },
+    "claimedYieldTooHigh": {
+      "title": "Yield claim too high",
+      "text": "The installer assumes {{value}} kWh per kWp. More than {{max}} is hardly realistic in the Algarve – ask how the figure was calculated.",
+      "short": "a yield claim that is too high"
+    },
+    "priceAboveMarket": {
+      "title": "Price above the usual range",
+      "text": "Without the battery the system costs {{value}} per kWp – usual is up to about {{max}}. Ask what explains the price.",
+      "short": "a price above the market"
+    },
+    "priceBelowMarket": {
+      "title": "Unusually cheap",
+      "text": "Without the battery it’s {{value}} per kWp – usual is from about {{min}}. Check that installation, registration and accessories are really included.",
+      "short": "an unusually low price"
+    },
+    "downPaymentHigh": {
+      "title": "High down payment",
+      "text": "{{value}} is due up front – more than {{max}} is unusual. Better to pay as the work progresses.",
+      "short": "a high down payment"
+    },
+    "dgegMissing": {
+      "title": "DGEG registration not included",
+      "text": "Registering the system (comunicação prévia) is mandatory. Clarify whether the installer takes care of it.",
+      "short": "no DGEG registration"
+    },
+    "telecontagemMissing": {
+      "title": "Telecontagem not included",
+      "text": "From {{kw}} kW a meter with telecontagem is mandatory, and you pay for it. Ask whether it is included.",
+      "short": "no telecontagem"
+    },
+    "installerWarrantyMissing": {
+      "title": "No installation warranty stated",
+      "text": "How long is the installer itself liable for the installation? At least {{min}} years is usual.",
+      "short": "no installation warranty stated"
+    },
+    "installerWarrantyShort": {
+      "title": "Short installation warranty",
+      "text": "The installation warranty is under {{min}} years (stated: {{value}}).",
+      "short": "a short installation warranty"
+    },
+    "inverterWarrantyShort": {
+      "title": "Short inverter warranty",
+      "text": "The inverter has less than {{min}} years of warranty (stated: {{value}}). It is the part most likely to fail.",
+      "short": "a short inverter warranty"
+    },
+    "saltMistMissing": {
+      "title": "Salty air: certification missing",
+      "text": "You live close to the sea. The panels should be certified for salt mist (IEC 61701) – the offer says nothing about it.",
+      "short": "no salt-mist certification"
+    },
+    "batteryOversized": {
+      "title": "Battery probably too big",
+      "text": "{{value}} kWh usable – about {{useful}} kWh would make sense for your household. You pay for the rest without using it daily.",
+      "short": "an oversized battery"
+    }
+  },
+  "verdict": {
+    "label": "Ahead in the comparison",
+    "lead_zero": "It shares the top spot with {{score}} of 100 points.",
+    "lead_one": "It leads with {{score}} of 100 points – {{count}} point ahead of the next offer.",
+    "lead_other": "It leads with {{score}} of 100 points – {{count}} points ahead of the next offer.",
+    "strengths": "Its strengths: {{list}}.",
+    "strength": {
+      "profit25": "the highest profit after 25 years",
+      "payback": "the fastest payback",
+      "perKwpNoBattery": "the best price per kWp",
+      "gross": "the lowest final price",
+      "autarky": "the highest self-sufficiency",
+      "lcoe": "the lowest cost per kWh of solar power",
+      "wInstaller": "the longest installation warranty",
+      "wInverter": "the longest inverter warranty",
+      "wModule": "the longest panel warranty"
+    },
+    "economic_zero": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}).",
+    "economic_one": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}) – but has {{count}} warning.",
+    "economic_other": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}) – but has {{count}} warnings.",
+    "bestFlags": "Clarify before signing: {{list}}.",
+    "other": "Watch out with {{name}}: {{list}}."
+  },
+  "report": {
+    "open": "View report"
+  },
+  "expert": {
+    "showFormulas": "View assumptions and formulas"
   }
 }

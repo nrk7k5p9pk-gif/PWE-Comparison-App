@@ -49,7 +49,10 @@ describe('Vergleich', () => {
       '18.204 €',
       '9.900 € (bester Wert)',
     ]);
-    expect(screen.getByText('Über 25 Jahre am wirtschaftlichsten')).toBeInTheDocument();
+    const stage = screen.getByRole('region', { name: 'Exemplo Solar A' });
+    expect(within(stage).getByText('Vorne im Vergleich')).toBeInTheDocument();
+    expect(within(stage).getByText(/Rein rechnerisch bringt Exemplo Solar B/)).toBeInTheDocument();
+    expect(within(stage).getByText(/Achtung bei Exemplo Solar B:/)).toBeInTheDocument();
     expect(
       within(table).getByRole('row', { name: /Montage durch den Anbieter/ }),
     ).toHaveTextContent('1 Jahr');

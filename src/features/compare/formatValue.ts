@@ -25,6 +25,10 @@ export function formatValue(
       return f.percent(value);
     case 'years':
       return `${f.one(value)} ${t('units.years')}`;
+    case 'score':
+      return `${f.int(value)} / 100`;
+    case 'count':
+      return f.int(value);
     case 'yearsInt':
       return t('units.yearCount', { count: Math.round(value), value: f.int(value) });
   }

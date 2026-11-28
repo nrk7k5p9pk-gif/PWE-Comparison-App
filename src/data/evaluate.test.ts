@@ -100,3 +100,32 @@ describe('Unvollständige Angebote', () => {
     expect(c && scopeShare(c)).toBeCloseTo(8 / 9, 6);
   });
 });
+
+describe('Eigene Werte (Experten-Modus)', () => {
+  it('ohne eigene Werte gelten die Standardwerte', async () => {
+    const { mergeCalc } = await import('./evaluate');
+    expect(mergeCalc()).toEqual(DEFAULT_CALC_SETTINGS);
+  });
+
+  it('eigene Werte überschreiben nur, was geändert wurde', async () => {
+    const { mergeCalc, countOverrides, EMPTY_OVERRIDES } = await import('./evaluate');
+    const o = {
+      ...EMPTY_OVERRIDES,
+      assumptions: { specificYieldKwhPerKwp: 1500 },
+      shadingFactors: { light: 0.8 },
+      weights: { price: 40 },
+    };
+    const m = mergeCalc(o);
+    expect(m.assumptions.specificYieldKwhPerKwp).toBe(1500);
+    expect(m.assumptions.shadingFactors).toEqual({ none: 1, light: 0.8, heavy: 0.75 });
+    expect(m.weights.price).toBe(40);
+    expect(m.weights.economics).toBe(DEFAULT_SCORE_WEIGHTS.economics);
+    expect(countOverrides(o)).toBe(3);
+  });
+
+  it('zurückgesetzte Werte (undefined) fallen auf den Standard zurück', async () => {
+    const { mergeCalc, EMPTY_OVERRIDES } = await import('./evaluate');
+    const m = mergeCalc({ ...EMPTY_OVERRIDES, assumptions: { discountRate: undefined } });
+    expect(m.assumptions.discountRate).toBe(DEFAULT_CALC_SETTINGS.assumptions.discountRate);
+  });
+});

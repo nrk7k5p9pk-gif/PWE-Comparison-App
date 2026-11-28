@@ -1,14 +1,19 @@
-import { analyzeStoredOffer, offerSizeKwp } from '../../data/analysis';
+import { offerSizeKwp } from '../../data/analysis';
+import type { CalcSettings } from '../../data/evaluate';
+import { DEFAULT_CALC_SETTINGS, evaluateOffer, todayIso } from '../../data/evaluate';
 import type { HouseholdProfile, Offer } from '../../data/types';
-import type { Better, OfferAnalysis } from '../../engine';
+import type { Better, OfferAnalysis, RedFlag, ScoreResult } from '../../engine';
 import { bestIndices } from '../../engine';
 
 export interface CompareColumn {
   offer: Offer;
   analysis: OfferAnalysis | null;
+  flags: RedFlag[];
+  score: ScoreResult | null;
 }
 
-export type ValueFormat = 'eur' | 'kwh' | 'kwp' | 'percent' | 'years' | 'eurCents' | 'yearsInt';
+export type ValueFormat =
+  'eur' | 'kwh' | 'kwp' | 'percent' | 'years' | 'eurCents' | 'yearsInt' | 'score' | 'count';
 
 export interface CompareRowDef {
   key: string;
@@ -31,6 +36,26 @@ const a = (c: CompareColumn) => c.analysis;
 
 /** Zeilen des Vergleichs, nach Themen gruppiert (CLAUDE.md 4.4). */
 export const COMPARE_GROUPS: CompareGroupDef[] = [
+  {
+    key: 'rating',
+    titleKey: 'compare.groupRating',
+    rows: [
+      {
+        key: 'score',
+        labelKey: 'score.title',
+        format: 'score',
+        better: 'higher',
+        value: (c) => c.score?.total ?? null,
+      },
+      {
+        key: 'flags',
+        labelKey: 'flags.title',
+        format: 'count',
+        better: 'lower',
+        value: (c) => c.flags.length,
+      },
+    ],
+  },
   {
     key: 'price',
     titleKey: 'compare.groupPrice',
@@ -182,8 +207,13 @@ export interface CompareGroup {
   rows: CompareRow[];
 }
 
-export function buildColumns(offers: Offer[], profile: HouseholdProfile): CompareColumn[] {
-  return offers.map((offer) => ({ offer, analysis: analyzeStoredOffer(offer, profile) }));
+export function buildColumns(
+  offers: Offer[],
+  profile: HouseholdProfile,
+  settings: CalcSettings = DEFAULT_CALC_SETTINGS,
+  today: string = todayIso(),
+): CompareColumn[] {
+  return offers.map((offer) => ({ offer, ...evaluateOffer(offer, profile, settings, today) }));
 }
 
 export function buildGroups(columns: CompareColumn[]): CompareGroup[] {
@@ -221,6 +251,73 @@ export function findWinner(columns: CompareColumn[]): Winner | null {
     payback: columns[first.index]?.analysis?.economics.paybackYears ?? null,
     lead: second ? first.profit - second.profit : null,
     runnerUpIndex: second?.index ?? null,
+  };
+}
+
+/** Zeilen, die als Stärke des Gewinners genannt werden können – wichtigste zuerst. */
+const STRENGTH_ROWS = [
+  'profit25',
+  'payback',
+  'perKwpNoBattery',
+  'gross',
+  'autarky',
+  'lcoe',
+  'wInstaller',
+  'wInverter',
+  'wModule',
+] as const;
+export type StrengthKey = (typeof STRENGTH_ROWS)[number];
+
+export interface Verdict {
+  /** Bestes Angebot nach Gesamtbewertung. */
+  bestIndex: number;
+  score: number;
+  /** Abstand zum Zweitplatzierten in Punkten. */
+  gap: number | null;
+  /** Bis zu drei Zeilen, in denen das beste Angebot den Bestwert hat. */
+  strengths: StrengthKey[];
+  /** Am wirtschaftlichsten (Gewinn nach 25 Jahren), falls nicht das beste Angebot. */
+  economicIndex: number | null;
+  /** Wichtige Warnsignale des besten Angebots (vor der Unterschrift klären). */
+  bestFlags: RedFlag[];
+  /** Je anderes Angebot die wichtigsten Warnsignale (max. zwei). */
+  others: { index: number; flags: RedFlag[] }[];
+}
+
+/**
+ * Klartext-Fazit (CLAUDE.md 4.4) als Daten: wer vorne liegt, warum, und worauf man bei den
+ * anderen achten muss. Die Sätze baut die Oberfläche aus den Übersetzungen.
+ */
+export function buildVerdict(columns: CompareColumn[], groups: CompareGroup[]): Verdict | null {
+  const scored = columns
+    .map((c, index) => ({
+      index,
+      score: c.score?.total ?? null,
+      profit: c.analysis?.economics.profitAfter25YearsEur ?? -Infinity,
+    }))
+    .filter((r): r is { index: number; score: number; profit: number } => r.score !== null)
+    .sort((a, b) => b.score - a.score || b.profit - a.profit);
+  const [best, second] = scored;
+  if (!best || scored.length < 2) return null;
+
+  const rows = new Map(groups.flatMap((g) => g.rows).map((r) => [r.def.key, r]));
+  const strengths = STRENGTH_ROWS.filter((key) => rows.get(key)?.best.includes(best.index)).slice(
+    0,
+    3,
+  );
+
+  const economic = findWinner(columns);
+  const bestColumn = columns[best.index];
+  return {
+    bestIndex: best.index,
+    score: best.score,
+    gap: second ? best.score - second.score : null,
+    strengths,
+    economicIndex: economic && economic.index !== best.index ? economic.index : null,
+    bestFlags: bestColumn?.flags.filter((f) => f.severity === 'high') ?? [],
+    others: columns
+      .map((c, index) => ({ index, flags: c.flags.slice(0, 2) }))
+      .filter((o) => o.index !== best.index && o.flags.length > 0),
   };
 }
 

@@ -171,7 +171,8 @@
     "perKwpText": "Preço final a dividir pela potência do sistema. Uma bateria aumenta o valor.",
     "today": "Hoje",
     "yearShort": "Ano {{year}}",
-    "afterYears": "Ao fim de {{year}} anos"
+    "afterYears": "Ao fim de {{year}} anos",
+    "groupRating": "Avaliação"
   },
   "knowledge": {
     "title": "Guia e ajuda",
@@ -370,7 +371,8 @@
     "complete": "Completar dados",
     "edit": "Editar",
     "delete": "Apagar",
-    "deleteConfirm": "Apagar mesmo esta proposta?"
+    "deleteConfirm": "Apagar mesmo esta proposta?",
+    "expertTitle": "Para profissionais"
   },
   "metrics": {
     "grossPrice": "Preço final",
@@ -405,6 +407,141 @@
     "pricePerKwpNoBatteryInfo": "Retira a bateria para comparar o preço do sistema solar com propostas sem bateria.",
     "pricePerBatteryKwh": "Preço por kWh de bateria",
     "pricePerBatteryKwhInfo": "Preço da bateria a dividir pela capacidade útil. Baterias maiores costumam ser mais baratas por kWh.",
-    "estimatedBattery": "Preço da bateria estimado, porque a proposta não o indica em separado."
+    "estimatedBattery": "Preço da bateria estimado, porque a proposta não o indica em separado.",
+    "npv": "Valor atual líquido",
+    "npvInfo": "Todas as receitas e despesas futuras, atualizadas a {{rate}} por ano, menos o preço de compra. Positivo significa que compensa também face a uma aplicação a esta taxa.",
+    "selfConsumptionRate": "Taxa de autoconsumo",
+    "selfConsumptionRateInfo": "Parte da produção que consome.",
+    "batteryLosses": "Perdas da bateria",
+    "gridImport": "Ainda comprado à rede"
+  },
+  "score": {
+    "title": "Avaliação global",
+    "outOf": "de 100",
+    "short": "{{score}}/100",
+    "ringLabel": "{{score}} de 100 pontos, {{band}}",
+    "band": {
+      "good": "Boa",
+      "warn": "Com reservas",
+      "bad": "Crítica"
+    },
+    "bandText": {
+      "good": "– uma proposta equilibrada.",
+      "warn": "– alguns pontos devem ser esclarecidos.",
+      "bad": "– melhor não assinar assim."
+    },
+    "penaltyNote": "{{weighted}} pontos das categorias, menos {{penalty}} pontos por alertas.",
+    "category": {
+      "price": "Preço/qualidade",
+      "economics": "Rentabilidade",
+      "components": "Componentes",
+      "warranties": "Garantias",
+      "scope": "O que está incluído",
+      "fit": "Adequação à casa"
+    }
+  },
+  "flags": {
+    "title": "Alertas",
+    "important": "Importante",
+    "count_one": "{{count}} alerta",
+    "count_other": "{{count}} alertas",
+    "sectionTitle": "A que deve estar atento",
+    "sectionText_one": "Um ponto deve ser esclarecido antes de assinar.",
+    "sectionText_other": "{{count}} pontos devem ser esclarecidos antes de assinar.",
+    "none": "Nada de invulgar encontrado. Mesmo assim, percorra a lista de perguntas no Guia.",
+    "vatUnknown": {
+      "title": "IVA não indicado",
+      "text": "A proposta não diz se o IVA está incluído. O preço real pode ser até 23 % mais alto.",
+      "short": "nenhuma indicação sobre o IVA"
+    },
+    "expired": {
+      "title": "Proposta expirada",
+      "text": "A validade terminou. Peça para confirmarem de novo o preço e a disponibilidade.",
+      "short": "uma proposta expirada"
+    },
+    "claimedYieldTooHigh": {
+      "title": "Produção indicada demasiado alta",
+      "text": "O instalador conta com {{value}} kWh por kWp. Mais de {{max}} dificilmente é realista no Algarve – pergunte como foi calculado.",
+      "short": "uma produção indicada demasiado alta"
+    },
+    "priceAboveMarket": {
+      "title": "Preço acima do habitual",
+      "text": "Sem bateria, o sistema custa {{value}} por kWp – o habitual vai até cerca de {{max}}. Pergunte o que justifica o preço.",
+      "short": "um preço acima do mercado"
+    },
+    "priceBelowMarket": {
+      "title": "Invulgarmente barato",
+      "text": "Sem bateria são {{value}} por kWp – o habitual começa em cerca de {{min}}. Confirme que montagem, registo e acessórios estão mesmo incluídos.",
+      "short": "um preço invulgarmente baixo"
+    },
+    "downPaymentHigh": {
+      "title": "Sinal elevado",
+      "text": "Pedem {{value}} adiantado – mais de {{max}} não é habitual. Prefira pagar conforme o avanço da obra.",
+      "short": "um sinal elevado"
+    },
+    "dgegMissing": {
+      "title": "Registo na DGEG não incluído",
+      "text": "O registo do sistema (comunicação prévia) é obrigatório. Esclareça se o instalador trata disso.",
+      "short": "nenhum registo na DGEG"
+    },
+    "telecontagemMissing": {
+      "title": "Telecontagem não incluída",
+      "text": "A partir de {{kw}} kW é obrigatório um contador com telecontagem, pago por si. Pergunte se está incluído.",
+      "short": "nenhuma telecontagem"
+    },
+    "installerWarrantyMissing": {
+      "title": "Sem garantia de instalação indicada",
+      "text": "Por quanto tempo responde o instalador pela montagem? O habitual são pelo menos {{min}} anos.",
+      "short": "nenhuma garantia de instalação indicada"
+    },
+    "installerWarrantyShort": {
+      "title": "Garantia de instalação curta",
+      "text": "A garantia da montagem é inferior a {{min}} anos (indicado: {{value}}).",
+      "short": "uma garantia de instalação curta"
+    },
+    "inverterWarrantyShort": {
+      "title": "Garantia do inversor curta",
+      "text": "O inversor tem menos de {{min}} anos de garantia (indicado: {{value}}). É a peça com maior probabilidade de avaria.",
+      "short": "uma garantia do inversor curta"
+    },
+    "saltMistMissing": {
+      "title": "Ar salino: falta certificação",
+      "text": "Vive perto do mar. Os painéis devem ter certificação contra névoa salina (IEC 61701) – a proposta não diz nada.",
+      "short": "nenhuma certificação contra névoa salina"
+    },
+    "batteryOversized": {
+      "title": "Bateria provavelmente grande demais",
+      "text": "{{value}} kWh úteis – para a sua casa fariam sentido cerca de {{useful}} kWh. Paga o resto sem o usar diariamente.",
+      "short": "uma bateria grande demais"
+    }
+  },
+  "verdict": {
+    "label": "À frente na comparação",
+    "lead_zero": "Partilha o primeiro lugar com {{score}} de 100 pontos.",
+    "lead_one": "Está à frente com {{score}} de 100 pontos – {{count}} ponto acima da proposta seguinte.",
+    "lead_other": "Está à frente com {{score}} de 100 pontos – {{count}} pontos acima da proposta seguinte.",
+    "strengths": "Destaca-se por {{list}}.",
+    "strength": {
+      "profit25": "o maior ganho ao fim de 25 anos",
+      "payback": "o retorno mais rápido",
+      "perKwpNoBattery": "o melhor preço por kWp",
+      "gross": "o preço final mais baixo",
+      "autarky": "a maior autossuficiência",
+      "lcoe": "o custo mais baixo por kWh solar",
+      "wInstaller": "a garantia de instalação mais longa",
+      "wInverter": "a garantia do inversor mais longa",
+      "wModule": "a garantia dos painéis mais longa"
+    },
+    "economic_zero": "Só em números, {{name}} rende mais ao fim de 25 anos ({{profit}}).",
+    "economic_one": "Só em números, {{name}} rende mais ao fim de 25 anos ({{profit}}) – mas tem {{count}} alerta.",
+    "economic_other": "Só em números, {{name}} rende mais ao fim de 25 anos ({{profit}}) – mas tem {{count}} alertas.",
+    "bestFlags": "Esclareça antes de assinar: {{list}}.",
+    "other": "Atenção com {{name}}: {{list}}."
+  },
+  "report": {
+    "open": "Ver relatório"
+  },
+  "expert": {
+    "showFormulas": "Ver pressupostos e fórmulas"
   }
 }
