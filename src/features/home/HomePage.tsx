@@ -2,19 +2,12 @@ import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { hrefFor } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
-import { Card, PageHeader } from '../../components/Page';
-import {
-  ChevronRightIcon,
-  CompareIcon,
-  HouseholdIcon,
-  LockIcon,
-  OffersIcon,
-  SunIcon,
-} from '../../components/icons';
+import { ChevronRightIcon, LockIcon } from '../../components/icons';
 import { DEFAULT_VAT_RATE, toGrossPrice } from '../../engine';
 import { formatCurrency, formatPercent } from '../../lib/format';
-import { staggerContainer, staggerItem } from '../../lib/motion';
+import { DURATION, EASE_IOS, staggerContainer, staggerItem } from '../../lib/motion';
 import { useIntroActive } from '../intro/intro';
+import { SkyHero } from './SkyHero';
 
 // Beispiel aus docs/fachwissen-algarve.md, Abschnitt 1
 const VAT_EXAMPLE_NET = 14800;
@@ -22,87 +15,193 @@ const VAT_EXAMPLE_OTHER_GROSS = 17000;
 
 export function HomePage() {
   const { t } = useTranslation();
-  const language = useLanguage();
-  const gross = toGrossPrice(VAT_EXAMPLE_NET, 'excluded', DEFAULT_VAT_RATE);
-  // Karten erscheinen gestaffelt – beim Kaltstart erst, wenn das Intro ausblendet.
+  // Inhalte erscheinen gestaffelt – beim Kaltstart erst, wenn das Intro ausblendet.
   const introActive = useIntroActive();
-
-  const steps = [
-    {
-      route: 'profile',
-      title: t('home.step1Title'),
-      text: t('home.step1Text'),
-      Icon: HouseholdIcon,
-    },
-    { route: 'offers', title: t('home.step2Title'), text: t('home.step2Text'), Icon: OffersIcon },
-    { route: 'compare', title: t('home.step3Title'), text: t('home.step3Text'), Icon: CompareIcon },
-  ] as const;
 
   return (
     <motion.div
       variants={staggerContainer}
       initial="hidden"
       animate={introActive ? 'hidden' : 'show'}
+      className="tablet:gap-12 flex flex-col gap-9"
     >
-      <motion.span
-        variants={staggerItem}
-        className="bg-accent-soft text-accent-ink mb-4 inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase"
-      >
-        {t('app.preview')}
-      </motion.span>
       <motion.div variants={staggerItem}>
-        <PageHeader title={t('home.title')} description={t('home.intro')} />
-      </motion.div>
-
-      <motion.h2 variants={staggerItem} className="mb-3 text-xl font-semibold">
-        {t('home.stepsTitle')}
-      </motion.h2>
-      <motion.ol variants={staggerContainer} className="mb-8 grid gap-3 @2xl:grid-cols-3">
-        {steps.map((step, index) => (
-          <motion.li key={step.route} variants={staggerItem}>
+        <SkyHero>
+          <h1
+            id="hero-title"
+            className="headline tablet:text-[clamp(2.6rem,5.2cqi,3.6rem)] max-w-[14ch] text-[2.35rem] leading-[1.02] font-[680] [text-shadow:0_2px_24px_rgb(4_12_24/0.35)]"
+          >
+            {t('home.heroTitle')}
+          </h1>
+          <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed text-white/85 [hyphens:manual]">
+            {t('home.heroText')}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href={hrefFor(step.route)}
-              className="bg-surface border-line/60 hover:border-accent group press flex h-full min-h-11 items-start gap-3 rounded-2xl border p-4"
+              href={hrefFor('profile')}
+              className="press bg-sun inline-flex min-h-12 items-center rounded-full px-6 text-[15px] font-semibold text-[#0b1b2f] shadow-[0_10px_24px_-10px_rgb(255_179_71/0.9)] hover:brightness-105"
             >
-              <span className="bg-accent-soft text-accent-strong grid size-10 shrink-0 place-items-center rounded-xl">
-                <step.Icon />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">
-                  {index + 1}. {step.title}
-                </span>
-                <span className="text-ink-muted mt-0.5 block text-sm">{step.text}</span>
-              </span>
-              <ChevronRightIcon className="text-ink-muted ease-ios mt-2 size-5 shrink-0 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
+              {t('home.ctaHousehold')}
             </a>
-          </motion.li>
-        ))}
-      </motion.ol>
-
-      <motion.div variants={staggerItem}>
-        <Card className="mb-4">
-          <div className="flex items-start gap-3">
-            <SunIcon className="text-accent-strong mt-0.5 shrink-0" />
-            <div>
-              <h2 className="font-semibold">{t('home.vatTitle')}</h2>
-              <p className="mt-1 leading-relaxed" data-testid="vat-example">
-                {t('home.vatText', {
-                  net: formatCurrency(VAT_EXAMPLE_NET, language),
-                  rate: formatPercent(DEFAULT_VAT_RATE, language),
-                  gross: formatCurrency(gross, language),
-                  other: formatCurrency(VAT_EXAMPLE_OTHER_GROSS, language),
-                })}
-              </p>
-              <p className="text-ink-muted mt-2 text-sm">{t('home.vatHint')}</p>
-            </div>
+            <a
+              href={hrefFor('offers')}
+              className="press inline-flex min-h-12 items-center rounded-full bg-white/12 px-6 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
+            >
+              {t('home.ctaOffer')}
+            </a>
           </div>
-        </Card>
+        </SkyHero>
       </motion.div>
 
-      <motion.p variants={staggerItem} className="text-ink-muted flex items-center gap-2 text-sm">
+      <motion.section variants={staggerItem} aria-labelledby="steps-title">
+        <h2 id="steps-title" className="headline mb-4 text-[26px] font-[650]">
+          {t('home.stepsTitle')}
+        </h2>
+        <Steps />
+      </motion.section>
+
+      <motion.section variants={staggerItem} aria-labelledby="vat-title">
+        <VatExplainer />
+      </motion.section>
+
+      <motion.p
+        variants={staggerItem}
+        className="text-ink-muted tablet:hidden flex items-center gap-2 text-sm"
+      >
         <LockIcon className="size-4 shrink-0" />
         {t('home.privacy')}
       </motion.p>
     </motion.div>
+  );
+}
+
+function Steps() {
+  const { t } = useTranslation();
+  const steps = [
+    { route: 'profile', title: t('home.step1Title'), text: t('home.step1Text') },
+    { route: 'offers', title: t('home.step2Title'), text: t('home.step2Text') },
+    { route: 'compare', title: t('home.step3Title'), text: t('home.step3Text') },
+  ] as const;
+
+  return (
+    <ol className="bg-surface divide-line grid overflow-hidden rounded-[24px] shadow-[var(--shadow-card)] divide-y @3xl:grid-cols-3 @3xl:divide-x @3xl:divide-y-0 dark:ring-1 dark:ring-white/[0.06]">
+      {steps.map((step, index) => (
+        <li key={step.route} className="min-w-0">
+          <a
+            href={hrefFor(step.route)}
+            className="group hover:bg-surface-muted/60 ease-ios flex h-full gap-4 p-6 transition-colors duration-(--duration-base) @3xl:flex-col @3xl:gap-5 @3xl:p-7"
+          >
+            {/* Echte Reihenfolge – deshalb Nummern */}
+            <span
+              aria-hidden="true"
+              className="headline text-accent-strong w-8 shrink-0 text-[40px] leading-[0.9] font-[560] @3xl:text-[52px]"
+            >
+              {index + 1}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-[17px] font-semibold">{step.title}</span>
+              <span className="text-ink-muted mt-1 text-[15px] leading-relaxed">{step.text}</span>
+              <span className="text-accent-strong mt-4 inline-flex items-center gap-1 text-[15px] font-semibold @3xl:mt-auto @3xl:pt-5">
+                {t(`home.step${index + 1}Action` as const)}
+                <ChevronRightIcon className="ease-ios size-4 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Zeigt am Beispiel aus dem Fachwissen, warum Nettopreise täuschen. */
+function VatExplainer() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const gross = toGrossPrice(VAT_EXAMPLE_NET, 'excluded', DEFAULT_VAT_RATE);
+  const vat = gross - VAT_EXAMPLE_NET;
+  const max = Math.max(gross, VAT_EXAMPLE_OTHER_GROSS);
+  const fmt = (n: number) => formatCurrency(n, language);
+  const rate = formatPercent(DEFAULT_VAT_RATE, language);
+
+  const rows = [
+    {
+      label: t('home.vatOfferA'),
+      value: t('home.vatOfferAValue', { amount: fmt(VAT_EXAMPLE_OTHER_GROSS) }),
+      segments: [{ value: VAT_EXAMPLE_OTHER_GROSS, kind: 'price' as const }],
+      total: fmt(VAT_EXAMPLE_OTHER_GROSS),
+    },
+    {
+      label: t('home.vatOfferB'),
+      value: t('home.vatOfferBValue', { net: fmt(VAT_EXAMPLE_NET), rate }),
+      segments: [
+        { value: VAT_EXAMPLE_NET, kind: 'price' as const },
+        { value: vat, kind: 'vat' as const },
+      ],
+      total: fmt(gross),
+    },
+  ];
+
+  return (
+    <div className="bg-surface grid gap-8 rounded-[24px] p-6 shadow-[var(--shadow-card)] @3xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @3xl:gap-12 @3xl:p-9 dark:ring-1 dark:ring-white/[0.06]">
+      <div>
+        <h2 id="vat-title" className="headline text-[26px] leading-tight font-[650]">
+          {t('home.vatTitle')}
+        </h2>
+        <p className="mt-3 text-[16px] leading-relaxed" data-testid="vat-example">
+          {t('home.vatText', {
+            net: fmt(VAT_EXAMPLE_NET),
+            rate,
+            gross: fmt(gross),
+            other: fmt(VAT_EXAMPLE_OTHER_GROSS),
+          })}
+        </p>
+        <p className="text-ink-muted mt-3 text-[15px]">{t('home.vatHint')}</p>
+      </div>
+
+      <figure className="flex flex-col justify-center gap-6">
+        {rows.map((row, i) => (
+          <div key={row.label}>
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <span className="min-w-0">
+                <span className="block font-semibold">{row.label}</span>
+                <span className="text-ink-muted block text-[13.5px]">{row.value}</span>
+              </span>
+              <span className="headline text-[22px] font-[650] tabular-nums">{row.total}</span>
+            </div>
+            <div className="bg-surface-muted flex h-10 overflow-hidden rounded-[12px]">
+              {row.segments.map((seg, j) => (
+                <motion.div
+                  key={j}
+                  className={
+                    seg.kind === 'price'
+                      ? 'bg-navy dark:bg-sea h-full'
+                      : 'h-full bg-[repeating-linear-gradient(135deg,var(--sc-sun)_0_6px,color-mix(in_oklab,var(--sc-sun)_70%,white)_6px_12px)]'
+                  }
+                  style={{ width: `${(seg.value / max) * 100}%`, originX: 0 }}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.6 }}
+                  transition={{
+                    duration: DURATION.slow * 2,
+                    ease: EASE_IOS,
+                    delay: 0.1 + i * 0.12 + j * 0.35,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+        <figcaption className="text-ink-muted flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
+          <span className="inline-flex items-center gap-2">
+            <span className="bg-navy dark:bg-sea size-3 rounded-[4px]" />
+            {t('home.vatLegendPrice')}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="bg-sun size-3 rounded-[4px]" />
+            {t('home.vatLegendVat', { rate })}
+          </span>
+        </figcaption>
+      </figure>
+    </div>
   );
 }

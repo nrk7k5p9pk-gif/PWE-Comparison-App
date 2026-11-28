@@ -1,22 +1,48 @@
 import type { ReactNode } from 'react';
 
-export function PageHeader({ title, description }: { title: string; description?: string }) {
+export function PageHeader({
+  title,
+  description,
+  id,
+}: {
+  title: string;
+  description?: string;
+  id?: string;
+}) {
   return (
-    <header className="mb-8">
-      <h1 className="tablet:text-4xl text-3xl font-bold tracking-tight">{title}</h1>
+    <header className="tablet:mb-10 tablet:pt-2 mb-7">
+      <h1 id={id} className="headline tablet:text-[44px] text-[34px] leading-[1.05] font-[680]">
+        {title}
+      </h1>
       {description && (
-        <p className="text-ink-muted mt-2 text-[17px] leading-relaxed">{description}</p>
+        <p className="text-ink-muted mt-3 max-w-[60ch] text-[17px] leading-relaxed">
+          {description}
+        </p>
       )}
     </header>
   );
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** Ruhige Inhaltsfläche. `as` erlaubt semantische Elemente (section, article …). */
+export function Card({
+  children,
+  className = '',
+  as: Tag = 'section',
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: 'section' | 'div' | 'article';
+}) {
   return (
-    <section
-      className={`bg-surface border-line/60 rounded-2xl border p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] ${className}`}
+    <Tag
+      className={`bg-surface rounded-[22px] p-5 shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06] ${className}`}
     >
       {children}
-    </section>
+    </Tag>
   );
+}
+
+/** Schmale Spalte für Formular- und Textseiten (Hero-Seiten nutzen die volle Breite). */
+export function Narrow({ children }: { children: ReactNode }) {
+  return <div className="mx-auto w-full max-w-[760px]">{children}</div>;
 }

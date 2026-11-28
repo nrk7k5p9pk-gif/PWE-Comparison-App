@@ -2,7 +2,8 @@
   "app": {
     "name": "SolarCheck",
     "tagline": "Compare solar offers in the Algarve",
-    "preview": "Preview"
+    "preview": "Preview",
+    "region": "Algarve, Portugal"
   },
   "nav": {
     "label": "Main navigation",
@@ -14,15 +15,15 @@
     "settings": "Settings",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "privacyNote": "Your data stays on this device."
   },
   "common": {
     "comingSoon": "Coming soon",
-    "comingSoonText": "This section is being built and will be available in one of the next updates."
+    "comingSoonText": "This section is being built and will be available in one of the next updates.",
+    "backHome": "Back to overview"
   },
   "home": {
-    "title": "Welcome to SolarCheck",
-    "intro": "Compare offers for solar panels and batteries for your home in the Algarve – fair, clear and in plain language.",
     "stepsTitle": "How it works",
     "step1Title": "Describe your household",
     "step1Text": "Consumption, electricity price and roof – entered once.",
@@ -30,10 +31,29 @@
     "step2Text": "Price, components, warranties and scope of each offer.",
     "step3Title": "Compare",
     "step3Text": "Clear rating, key figures and warning signs side by side.",
-    "vatTitle": "Why VAT matters",
+    "vatTitle": "The lower price isn’t always cheaper",
     "vatText": "An offer of {{net}} plus {{rate}} VAT really costs {{gross}} – more than an offer of {{other}} including VAT.",
     "vatHint": "SolarCheck always compares gross prices (including VAT).",
-    "privacy": "Your data stays on this device. No account, no cloud."
+    "privacy": "Your data stays on this device. No account, no cloud.",
+    "heroTitle": "See which solar offer is really worth it.",
+    "heroText": "Enter your quotes and SolarCheck turns different prices, VAT, batteries and warranties into one fair comparison for your home in the Algarve.",
+    "ctaHousehold": "Describe your household",
+    "ctaOffer": "Add an offer",
+    "skyLabel": "Today’s path of the sun over Lagos",
+    "sunNow": "Right now in Lagos the sun is {{degrees}}° above the horizon.",
+    "sunBeforeRise": "Still dark in Lagos. The sun rises at {{time}}.",
+    "sunAfterSet": "The sun has set in Lagos. Tomorrow it starts all over again.",
+    "sunrise": "Sunrise {{time}}",
+    "sunset": "Sunset {{time}}",
+    "step1Action": "Start here",
+    "step2Action": "Add an offer",
+    "step3Action": "Open comparison",
+    "vatOfferA": "Offer A",
+    "vatOfferAValue": "{{amount}} including VAT",
+    "vatOfferB": "Offer B",
+    "vatOfferBValue": "{{net}} plus {{rate}} VAT",
+    "vatLegendPrice": "Price as quoted",
+    "vatLegendVat": "{{rate}} VAT added on top"
   },
   "profile": {
     "title": "Household",

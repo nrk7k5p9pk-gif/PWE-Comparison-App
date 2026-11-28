@@ -102,8 +102,14 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 
 ## 5. Design & UX
 
-- Ruhig, hochwertig, „Apple-like“: viel Weißraum, klare Typografie (System-Font-Stack), große Touch-Ziele (min. 44 px), sanfte Animationen
-- Farbwelt: warmes Sonnen-Gelb/Orange als Akzent, sonst neutral; Ampelfarben nur für Bewertungen; Dark Mode
+- Ruhig, hochwertig, „Apple-like“: viel Weißraum, klare Typografie, große Touch-Ziele (min. 44 px), sanfte Animationen
+- **Markenidentität „Algarve“ (verbindlich, seit v0.3.0):**
+  - **Logo:** Die Sonne geht über dem Atlantik auf; die obere Hälfte ist die volle Scheibe, die Spiegelung im Wasser ist in Solarzellen (3 × 4) geteilt. Eine Quelle für Icon, Logo und Intro: `src/brand/`. Im UI als `<BrandMark />` bzw. `<AppIcon />` (`src/components/Logo.tsx`).
+  - **Farben** (Tokens in `src/index.css`): Atlantik-Navy `navy` #0a1f38 als Markenfläche (Seitenleiste, Tab-Leiste, dunkle Balken), Sonne `sun` #ffb347 als Akzent (primäre Buttons, aktive Navigation), `accent-strong` #a8460c für Text in Akzentfarbe, `sea` #1f5f9a als zweite Datenfarbe, `coral` #e8455a sparsam. Hintergrund kühl-hell #f1f4f8, Text Navy-Schwarz #0b1b2f. Dark Mode: Atlantik bei Nacht (#06111d / #0d1d2f).
+  - **Schrift:** Überschriften in **Bricolage Grotesque** (selbst gehostet über `@fontsource-variable`, Klasse `headline`), Fließtext und Zahlen in der System-Schrift (SF Pro auf Apple-Geräten).
+  - **Flächen:** Inhaltsflächen mit Radius 22–24 px und dem Schatten `--shadow-card`; große Bühnen (Hero) 30 px mit `--shadow-lift`. Keine Kachel-Wüste: zusammengehörende Inhalte in einer Fläche mit Trennlinien statt vieler gleicher Karten.
+  - **Signatur-Element:** der Live-Sonnenbogen über Lagos auf der Startseite (`SkyHero`). Mutige Gestaltung nur dort – drumherum ruhig bleiben.
+- Ampelfarben nur für Bewertungen; Dark Mode
 - iPad-first-Layout mit Seitenleiste, auf dem Handy Tab-Leiste unten
 - Schritt-für-Schritt-Assistent für das erste Angebot; danach Dashboard
 - Jede Fachzahl hat ein ⓘ mit Erklärung in einfacher Sprache

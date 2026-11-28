@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Card, PageHeader } from '../../components/Page';
+import { Card, Narrow, PageHeader } from '../../components/Page';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { Switch } from '../../components/Switch';
 import { useSystemReducedMotion } from '../../app/usePreferences';
@@ -23,7 +23,7 @@ export function SettingsPage() {
   ];
 
   return (
-    <>
+    <Narrow>
       <PageHeader title={t('settings.title')} />
       <div className="flex flex-col gap-4">
         <Card>
@@ -63,6 +63,6 @@ export function SettingsPage() {
           </p>
         </Card>
       </div>
-    </>
+    </Narrow>
   );
 }
