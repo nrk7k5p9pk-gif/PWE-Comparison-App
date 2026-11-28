@@ -26,67 +26,86 @@ Im Repo: **Settings → Pages → Source: GitHub Actions**.
 > Nach jeder Phase erstellt Claude einen **Pull Request**. Öffne ihn auf GitHub und tippe auf **Merge pull request**. 1–3 Minuten später ist die Vorschau aktualisiert unter:
 > `https://nrk7k5p9pk-gif.github.io/PWE-Comparison-App/`
 
-### Phase 1 – Fundament
-```
-Lies CLAUDE.md vollständig und danach docs/fachwissen-algarve.md.
+### Erledigt ✅
+- **Phase 1 – Fundament** (Projekt, Rechen-Engine, Vorschau auf GitHub Pages)
+- **Phase 1.5 – Animationen** (Seitenübergänge, Start-Animation, Animations-Tokens)
+- **Design-Upgrade v0.3.0** (Logo, Farbwelt „Algarve“, Live-Sonnenbogen, neue Oberfläche)
 
-Setze dann Phase 1 aus CLAUDE.md um:
-- Projekt-Setup (Vite, React, TypeScript strict, Tailwind, ESLint, Prettier, Vitest, i18n EN/DE/PT, PWA)
-- src/engine/ mit den Rechenfunktionen aus Abschnitt 4.3 und src/engine/assumptions.ts mit allen Standardwerten aus dem Fachwissen (mit Quellenkommentar, Annahmen als TODO markiert)
-- Unit-Tests, darunter der IVA-Testfall aus dem Fachwissen (14.800 € zzgl. 23 % = 18.204 €)
-- GitHub-Actions-Workflow pages.yml für GitHub Pages (Repo-Name als base)
-- leere App-Hülle mit Navigation (iPad: Seitenleiste, Handy: Tab-Leiste) und Dark Mode
-
-Arbeite in kleinen Schritten, halte Tests und Build grün und erstelle am Ende einen Pull Request.
-Erkläre mir zum Schluss in einfachem Deutsch, was ich jetzt in der Vorschau sehen kann und was ich auf GitHub tun muss.
-```
-
-### Phase 1.5 – Animationen, Start-Animation & Premium-Look
-```
-Lies CLAUDE.md, besonders die Abschnitte 5.2 und 5.3.
-Setze das Motion-Design für alles um, was es schon gibt:
-- src/lib/motion.ts mit den Animations-Tokens
-- die Sonnen-Start-Animation (Intro) als inline SVG, mit nahtlosem Übergang vom statischen Startbild, Antippen zum Überspringen, hell/dunkel und prefers-reduced-motion
-- passendes apple-touch-startup-image für die PWA, das exakt der ersten Szene entspricht
-- Seitenübergänge, gleitende Markierung in Seitenleiste/Tab-Leiste, Press-Effekt auf Buttons, gestaffeltes Einblenden der Karten auf dem Startbildschirm
-- Schalter „Animationen reduzieren“ in den Einstellungen
-- neues App-Icon (Sonne + Modulraster) für PWA
-Prüfe die Animationen per Playwright-Screenshots bzw. Frames in den iPad-Testbreiten (hoch/quer) und am Handy, in hell und dunkel.
-Halte Tests und Build grün, erstelle einen Pull Request und erkläre mir, worauf ich in der Vorschau achten soll.
-```
+Das Design ist jetzt in `CLAUDE.md` festgeschrieben (Abschnitte 5 bis 5.4). Die Prompts unten verweisen darauf, damit jede neue Funktion genauso hochwertig aussieht wie die Startseite.
 
 ### Phase 2 – Kernfunktionen
 ```
-Lies CLAUDE.md und docs/fachwissen-algarve.md.
-Setze Phase 2 um: Haushaltsprofil (4.1), Angebot erfassen (4.2) mit Schnell- und Detail-Erfassung, Kennzahlen pro Angebot (4.3) und Vergleichsansicht (4.4) mit Tabelle (iPad) und wischbaren Karten (Handy) sowie Cashflow-Diagramm.
-Lege drei realistische Demo-Angebote an, die klar als Beispiel markiert sind. Eines davon soll ohne IVA angegeben sein, damit der IVA-Effekt sichtbar wird.
-Achte besonders auf eine einfache, schöne Bedienung: ein Schritt-für-Schritt-Assistent beim ersten Angebot und große Touch-Flächen.
-Tests und Build grün halten, am Ende Pull Request erstellen und mir erklären, was ich testen soll.
+Lies CLAUDE.md vollständig (besonders 4.1–4.4 und das Design in 5 bis 5.4) und docs/fachwissen-algarve.md.
+Sieh dir vorher die Startseite an (src/features/home/, src/components/) – das ist die Qualitäts- und Stil-Referenz.
+
+Setze Phase 2 um:
+- Haushaltsprofil (4.1) als ruhiges, gruppiertes Formular im Stil von 5.4 (Narrow-Spalte, gruppierte Felder mit Trennlinien, Einheiten im Feld, SegmentedControl/Switch statt Dropdowns wo möglich)
+- Angebot erfassen (4.2): Schnell-Erfassung und aufklappbare Detail-Erfassung. Beim ersten Angebot ein Schritt-für-Schritt-Assistent mit Sonnen-Punkt-Fortschritt, seitlich gleitenden Schritten und klaren Buttons
+- Angebotsliste: eine Fläche mit Trennlinien, je Zeile Anbieter, Bruttopreis groß, kWp, Speicher und €/kWp; leerer Zustand mit BrandMark und Button „Angebot hinzufügen“
+- Kennzahlen pro Angebot (4.3) mit großen Zahlen in der Display-Schrift, Count-up beim Erscheinen und ⓘ-Erklärungen
+- Vergleich (4.4): auf dem iPad Tabelle mit fixierter erster Spalte und hervorgehobenem Bestwert, auf dem Handy wischbare Karten; Cashflow-Diagramm (Linien wachsen von links) und €/kWp-Balken in den Markenfarben aus 5.4
+- Daten lokal speichern (IndexedDB)
+- drei realistische Demo-Angebote, klar als Beispiel markiert; eines ohne IVA, damit der IVA-Effekt sichtbar wird
+- die Schritte 1–3 auf der Startseite verlinken auf die echten Seiten; die „Kommt bald“-Platzhalter dieser Bereiche verschwinden
+
+Alle Texte in EN/DE/PT. Arbeite in kleinen Schritten, halte Tests, Lint und Build grün.
+Prüfe vor dem Pull Request mit Playwright-Screenshots (iPad quer/hoch, Split View, Handy – hell und dunkel) und vergleiche mit der Startseite; bessere nach, bis es aus einem Guss wirkt.
+Erstelle einen Pull Request und erkläre mir in einfachem Deutsch, was ich in der Vorschau ausprobieren soll.
 ```
 
 ### Phase 3 – Profi-Funktionen & Vertrauen
 ```
-Lies CLAUDE.md und docs/fachwissen-algarve.md.
-Setze Phase 3 um: Gesamtbewertung 0–100 mit einstellbaren Gewichten, Red Flags (4.5) als eigene Regeln mit Tests, Experten-Modus (alle Annahmen und Formeln sichtbar und editierbar), Wissen-Seiten (4.6) mit „Stand“-Datum und Quellenlinks, Fragenliste für Anbieter, Anbieterliste aus Abschnitt 11 in src/data/installers.ts mit dem Hinweis „Orientierung, keine Empfehlung“, JSON-Export und -Import sowie eine druckoptimierte Berichtsseite.
-Das Klartext-Fazit im Vergleich soll konkret begründen, welches Angebot vorne liegt und warum.
-Tests und Build grün halten, Pull Request erstellen, Zusammenfassung in einfachem Deutsch.
+Lies CLAUDE.md vollständig (besonders 4.4–4.7 und das Design in 5 bis 5.4) und docs/fachwissen-algarve.md.
+Referenz für Stil und Qualität: Startseite und die Seiten aus Phase 2.
+
+Setze Phase 3 um:
+- Gesamtbewertung 0–100 als Ring, der sich füllt (Farbe wandert von grau zur Ampelfarbe), Gewichte im Experten-Modus einstellbar; Ampel-Tokens --sc-good/--sc-warn/--sc-bad für hell und dunkel anlegen (Kontrast WCAG AA)
+- Gewinner-Fläche im Vergleich als Signatur-Element dieser Seite: bestes Angebot mit einmaligem warmem Sonnenschein („Sun-Burst“) und Klartext-Fazit, das konkret begründet, warum es vorne liegt und worauf man bei den anderen achten muss
+- Red Flags (4.5) als eigene Regeln mit Tests; Anzeige als ruhige Hinweise in Koralle mit einem einzigen sanften Pulse, kein Dauerblinken
+- Experten-Modus: alle Annahmen und Formeln sichtbar und editierbar, als gruppierte Liste im Stil der Einstellungen
+- Wissen-Seiten (4.6) mit „Stand“-Datum und Quellenlinks, gut lesbar (Narrow-Spalte, Zwischenüberschriften in der Display-Schrift), plus Fragenliste für Anbieter
+- Anbieterliste aus docs/fachwissen-algarve.md Abschnitt 11 in src/data/installers.ts mit dem Hinweis „Orientierung, keine Empfehlung“
+- JSON-Export und -Import sowie eine druckoptimierte Berichtsseite (sieht gedruckt/als PDF genauso hochwertig aus: Logo, Navy/Sonne, saubere Tabellen)
+
+Alle Texte in EN/DE/PT. Tests, Lint und Build grün halten.
+Vor dem Pull Request Playwright-Screenshots in allen Testbreiten, hell und dunkel, und mit der Startseite vergleichen.
+Pull Request erstellen und mir in einfachem Deutsch erklären, was neu ist.
 ```
 
 ### Phase 4 – iOS-App
 ```
-Lies CLAUDE.md.
-Setze Phase 4 um: Capacitor für iOS einrichten (Bundle-ID pt.solarcheck.algarve, Name SolarCheck), App-Icon und Splashscreen erzeugen, Safe Areas prüfen und einen GitHub-Actions-Workflow ios.yml anlegen (nur manuell auslösbar, macOS-Runner), der eine unsignierte SolarCheck.ipa baut und als Artefakt hochlädt, genau wie in Abschnitt 7 beschrieben.
+Lies CLAUDE.md (besonders Abschnitt 5.1, 5.2 und 7).
+Setze Phase 4 um:
+- Capacitor für iOS (Bundle-ID pt.solarcheck.algarve, Name SolarCheck), Universal-App für iPhone und iPad wie in Abschnitt 7
+- App-Icon aus src/brand/ (dasselbe Markenzeichen, keine neue Grafik)
+- natives Launch-Storyboard, das exakt die erste Szene der Start-Animation zeigt (Atlantik, aufgehende Sonne, hell/dunkel), danach nahtloser Übergang in die Web-Animation (@capacitor/splash-screen mit launchAutoHide: false)
+- Statusleiste passend zur Navy-Seitenleiste bzw. zum Hintergrund, Safe Areas geprüft
+- dezente Haptik (@capacitor/haptics) bei „Angebot gespeichert“, Schritt fertig und Fehlern
+- GitHub-Actions-Workflow ios.yml (nur manuell auslösbar, macOS-Runner), der eine unsignierte SolarCheck.ipa baut und als Artefakt hochlädt
+
 Ich habe keinen Mac und arbeite nur vom iPad aus. Erkläre mir danach Schritt für Schritt, wie ich den Workflow auf GitHub starte und die IPA herunterlade.
 Pull Request erstellen.
 ```
 
 ### Phase 5 – Feinschliff
 ```
-Lies CLAUDE.md.
-Phase 5: Geh die ganze App kritisch durch wie ein erfahrener UX-Designer und ein Solar-Fachmann.
-Verbessere Design, Texte (EN/DE/PT), Barrierefreiheit und Performance.
-Prüfe alle Berechnungen noch einmal gegen docs/fachwissen-algarve.md und liste mir alle Werte auf, die noch als Annahme oder TODO markiert sind.
+Lies CLAUDE.md vollständig, besonders 5 bis 5.4.
+Geh die ganze App kritisch durch wie das Lead-Designteam eines Studios, das für diese App 20.000 € bekommen hat, und zusätzlich wie ein Solar-Fachmann aus der Algarve:
+- Wirkt jeder Bildschirm wie aus einem Guss mit der Startseite? Abstände (4-px-Raster), Radien, Schatten, Typo-Skala, Farben, leere/Lade-/Fehlerzustände
+- Animationen: flüssig, unterbrechbar, nur transform/opacity, reduzierte Bewegung korrekt
+- Texte in EN/DE/PT: kurz, freundlich, keine abgeschnittenen Wörter
+- Barrierefreiheit (Kontraste, Screenreader-Labels, Tastatur/Trackpad) und Performance (Ladezeit, Bundle-Größe)
+- Berechnungen noch einmal gegen docs/fachwissen-algarve.md prüfen und mir alle Werte auflisten, die noch als Annahme oder TODO markiert sind
+Belege die Verbesserungen mit Vorher/Nachher-Screenshots in allen Testbreiten, hell und dunkel.
 Pull Request erstellen.
+```
+
+### Design-Check (jederzeit, wenn dir etwas nicht gefällt)
+```
+Lies CLAUDE.md, Abschnitte 5 bis 5.4.
+Mir gefällt <Seite/Bereich> optisch noch nicht: <was dich stört, gern mit Screenshot>.
+Mach es auf das Niveau der Startseite: gleiche Bausteine, Farben, Schrift und Flächen, ein klarer Blickfang, sonst ruhig.
+Prüfe mit Playwright-Screenshots (iPad quer/hoch, Split View, Handy – hell und dunkel) und erstelle einen Pull Request.
 ```
 
 ### Wenn etwas schiefgeht

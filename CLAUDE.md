@@ -135,7 +135,7 @@ Ziel: Die App soll sich anfühlen wie ein hochwertiges Apple-Produkt. Animatione
 **Bibliothek:** `motion` (Motion for React, früher Framer Motion) für Seitenübergänge, Layout-Animationen und Gesten. Begründung: Spring-Physik, `AnimatePresence`, Shared-Layout-Animationen und Gesten wären mit reinem CSS sehr aufwendig. Einfache Effekte (Hover, Press, Ladeschimmer) bleiben in CSS/Tailwind. Diagramme nutzen die eingebauten Recharts-Animationen.
 
 **Start-Animation (Intro):**
-- Kurze, elegante Sonnen-Animation beim **Kaltstart** (einmal pro Sitzung, nicht bei jedem Seitenwechsel): Eine Sonne geht über einem stilisierten Horizont bzw. einer Dachlinie auf, die Strahlen drehen sich sanft und laden dabei ein Solarmodul-Raster „auf“ (Zellen leuchten nacheinander warm auf). Danach geht die Szene fließend in das App-Logo über und blendet in den Startbildschirm.
+- Kurze, elegante Sonnen-Animation beim **Kaltstart** (einmal pro Sitzung, nicht bei jedem Seitenwechsel): Die Sonne steigt aus dem Atlantik, ihre Spiegelung ist in Solarzellen geteilt, die Strahlen drehen sich sanft ein und die Zellen leuchten Reihe für Reihe warm auf. Danach erscheint die App-Kachel um das Zeichen herum und blendet in den Startbildschirm. (Umgesetzt in `src/brand/intro.ts` – nicht neu erfinden.)
 - Komplett als **inline SVG + Motion/CSS**, keine Videos, kein Lottie und keine großen Assets. Ziel unter 15 KB.
 - Dauer insgesamt **1,2–1,8 s**. Antippen überspringt sofort. Die App lädt im Hintergrund weiter; das Intro darf den Start nie verzögern.
 - **Nahtloser Übergang:** Das statische Startbild (PWA `apple-touch-startup-image` bzw. das native Launch-Storyboard in iOS) zeigt **exakt die erste Szene** der Animation, also gleicher Hintergrund, gleiche Sonnenposition. In Capacitor `@capacitor/splash-screen` mit `launchAutoHide: false` verwenden und erst nach dem ersten Render ausblenden, damit kein Blitzen oder Springen entsteht.
@@ -169,13 +169,58 @@ Ziel: Die App soll sich anfühlen wie ein hochwertiges Apple-Produkt. Animatione
 - Schnelles Wiederholen (Tab hin und her) darf nicht ruckeln oder sich stauen (Animationen unterbrechbar)
 
 ### 5.3 Premium-Qualität – Checkliste
-- Eigenes, konsistentes Icon-Set (SVG, gleiche Strichstärke), eigenes App-Icon: Sonne + Modulraster, modern und flach, in hell und dunkel getestet
+- Eigenes, konsistentes Icon-Set (SVG 24 × 24, Strichstärke 1,8, runde Enden – wie in `src/components/icons.tsx`), App-Icon = Markenzeichen aus `src/brand/`
 - Klare Typo-Skala (z. B. Large Title / Title / Headline / Body / Caption wie iOS), tabellarische Ziffern (`font-variant-numeric: tabular-nums`) für alle Zahlen
 - Jeder Bildschirm hat einen durchdachten leeren Zustand, Lade- und Fehlerzustand
 - Texte freundlich, kurz und ohne Fachchinesisch; Fachbegriffe immer mit ⓘ erklärt
 - Keine „Lorem ipsum“- oder Platzhalter-Texte in der Vorschau
 - Pixel-Details: einheitliche Abstände (4-px-Raster), Radien, Schatten; keine abgeschnittenen Texte in DE/PT (längere Wörter)
 - Vor jedem Pull Request: Screenshots in hell/dunkel und in den Testbreiten aus 5.1 prüfen
+
+### 5.4 Design-Muster für neue Bildschirme (Pflicht für alle Phasen)
+Referenz für Qualität und Stil ist die **Startseite** (`src/features/home/`). Jeder neue Bildschirm muss sich anfühlen, als käme er aus demselben Designstudio.
+
+**Bausteine wiederverwenden, nicht neu erfinden:** `PageHeader`, `Card`, `Narrow` (`src/components/Page.tsx`), `BrandMark`, `AppIcon` (`Logo.tsx`), `SegmentedControl`, `Switch`, Icons aus `icons.tsx`, Animations-Varianten aus `src/lib/motion.ts`. Neue wiederverwendbare Bausteine (Eingabefeld, Stepper, Sheet, Kennzahl, Ring, Tooltip …) kommen nach `src/components/` und folgen denselben Tokens.
+
+**Seitenaufbau**
+- Formular- und Textseiten in `Narrow` (max. 760 px); Vergleich und Dashboards nutzen die volle Breite (max. 1080 px).
+- Seitentitel immer über `PageHeader` (Bricolage, `headline`). Abschnittstitel `headline` 22–26 px, Fließtext System-Schrift 15–17 px.
+- Zusammengehörendes in **einer** Fläche mit Trennlinien (`divide-line`), wie die Schrittfolge auf der Startseite – im Stil gruppierter iOS-Listen. Keine Raster aus vielen gleich aussehenden Karten.
+- Pro Hauptseite höchstens **ein** auffälliges Signatur-Element (z. B. im Vergleich die Gewinner-Fläche mit Sonnenschein). Der Live-Sonnenbogen bleibt der Startseite vorbehalten.
+
+**Buttons & Links**
+- Primär: `bg-sun`, Text Navy `#0b1b2f`, `rounded-full`, min. 48 px hoch, leichter warmer Schatten (wie „Haushalt beschreiben“).
+- Sekundär auf hellen Flächen: Navy gefüllt, weißer Text (wie „Zur Übersicht“). Auf dunklen/farbigen Flächen: Glas-Stil `bg-white/12` + `ring-white/30`.
+- Tertiär: Text in `accent-strong` mit `ChevronRightIcon`, kein „→“ im Text.
+- Alle mit `press`-Effekt; Beschriftung sagt genau, was passiert („Angebot speichern“, nicht „Absenden“) – derselbe Begriff im ganzen Ablauf.
+
+**Formulare**
+- Gruppierte Felder in einer `Card` mit Trennlinien; Label oben, Hilfetext darunter in `ink-muted`; Einheiten (€, kWh, kWp, %) rechts im Feld in `ink-muted`.
+- Felder: 48 px hoch, Radius 14 px, Hintergrund `surface-muted`, Fokus-Ring in `accent`. Zahlenfelder mit `inputmode="decimal"` und Formatierung nach Sprache.
+- Auswahl mit wenigen Optionen als `SegmentedControl`, Ja/Nein als `Switch`, Checklisten als Liste mit großen Zeilen und Häkchen in `sun`.
+- Assistent (Wizard): Fortschritt als dünne Linie mit einem **Sonnen-Punkt**, der weiterwandert (Bezug zum Sonnenbogen); Schritte gleiten seitlich; „Weiter“ primär, „Zurück“ tertiär.
+
+**Zahlen & Kennzahlen**
+- Große Zahlen in `headline` mit `tabular-nums`, Einheit kleiner in `ink-muted` daneben; Erklärung per ⓘ (Popover im `Card`-Stil).
+- Bester Wert in Tabellen: dezente `accent-soft`-Fläche + Text `accent-ink`, keine knalligen Farben.
+
+**Diagramme (Recharts)**
+- Farben nur aus den Tokens: Hauptreihe `navy` (Dark Mode `sea`), zweite Reihe `sea`, Ersparnis/Positives/IVA-Anteil `sun`, Warnungen `coral`. Keine Recharts-Standardfarben.
+- Dünne Rasterlinien in `line`, Achsenbeschriftung 12–13 px `ink-muted`, Balken mit abgerundeten Enden, Tooltip im `Card`-Stil.
+- Reihen im Vergleich (bis 5 Angebote): Navy, Sea, Sonne, Koralle, Grau – Reihenfolge fest, Legende immer sichtbar.
+
+**Ampel/Bewertung**
+- Eigene Tokens anlegen (`--sc-good`, `--sc-warn`, `--sc-bad`, jeweils hell/dunkel, Kontrast WCAG AA geprüft). Bewertungsring 0–100 im Stil des Logos: Ring füllt sich, Mitte große Zahl in `headline`.
+
+**Leere Zustände, Laden, Fehler**
+- Leer: `BrandMark` bzw. kleine Solar-Illustration + ein Satz + ein klarer Button (Muster: `ComingSoon`).
+- Laden: Skeleton mit warmem Schimmer. Fehler: sagt, was passiert ist und wie man es behebt – ohne Entschuldigung.
+
+**Texte**
+- Satzanfang groß, keine GROSSBUCHSTABEN-Labels, keine „A · B · C“-Ketten, keine Füllwörter. Du-Form im Deutschen, Sie-Form im Portugiesischen (wie bisher).
+
+**Prüfen vor jedem Pull Request**
+- Playwright-Screenshots: iPad quer 1180×820, iPad hoch 820×1180, Split View 500 breit, Handy 393 breit – jeweils hell **und** dunkel. Neben die Startseite legen: Wirkt es wie aus einem Guss? Wenn nicht, nachbessern.
 
 ## 6. Projektstruktur (Ziel)
 
