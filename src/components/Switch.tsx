@@ -14,13 +14,13 @@ interface SwitchProps {
 export function Switch({ label, description, checked, disabled = false, onChange }: SwitchProps) {
   const id = useId();
   return (
-    <div className="flex items-start gap-4">
+    <div className={`flex gap-4 ${description ? 'items-start' : 'items-center'}`}>
       <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="font-semibold">
+        <label htmlFor={id} className="text-[15px] font-semibold">
           {label}
         </label>
         {description && (
-          <p id={`${id}-desc`} className="text-ink-muted mt-1 text-sm">
+          <p id={`${id}-desc`} className="text-ink-muted mt-1 text-[13.5px] leading-snug">
             {description}
           </p>
         )}

@@ -1,0 +1,119 @@
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { defaultProfile, newId, normalizeOffer } from '../data/defaults';
+import { DEMO_IDS, demoOffers } from '../data/demoOffers';
+import type { HouseholdProfile, Offer } from '../data/types';
+import { createIdbStorage } from './idbStorage';
+
+/** Höchstens so viele Angebote stehen im Vergleich nebeneinander (CLAUDE.md 4.4). */
+export const MAX_COMPARE = 5;
+
+interface DataState {
+  profile: HouseholdProfile;
+  offers: Offer[];
+  /** IDs der Angebote im Vergleich; `null` = automatisch die ersten fünf. */
+  compareIds: string[] | null;
+  /** true, sobald die Daten aus IndexedDB geladen sind. */
+  hydrated: boolean;
+
+  updateProfile: (patch: Partial<HouseholdProfile>) => void;
+  saveOffer: (offer: Offer) => void;
+  deleteOffer: (id: string) => void;
+  /** Kopie eines Angebots (z. B. eines Beispiels zum Bearbeiten); gibt die neue ID zurück. */
+  duplicateOffer: (id: string) => string | null;
+  loadDemoOffers: () => void;
+  removeDemoOffers: () => void;
+  setCompareIds: (ids: string[] | null) => void;
+}
+
+export const DATA_STORAGE_KEY = 'solarcheck-data';
+
+export const useData = create<DataState>()(
+  persist(
+    (set, get) => ({
+      profile: defaultProfile(),
+      offers: [],
+      compareIds: null,
+      hydrated: false,
+
+      updateProfile: (patch) =>
+        set((s) => ({
+          profile: { ...s.profile, ...patch, updatedAt: new Date().toISOString() },
+        })),
+
+      saveOffer: (offer) =>
+        set((s) => {
+          const stamped = { ...offer, updatedAt: new Date().toISOString() };
+          const exists = s.offers.some((o) => o.id === offer.id);
+          return {
+            offers: exists
+              ? s.offers.map((o) => (o.id === offer.id ? stamped : o))
+              : [...s.offers, stamped],
+          };
+        }),
+
+      deleteOffer: (id) =>
+        set((s) => ({
+          offers: s.offers.filter((o) => o.id !== id),
+          compareIds: s.compareIds?.filter((c) => c !== id) ?? null,
+        })),
+
+      duplicateOffer: (id) => {
+        const source = get().offers.find((o) => o.id === id);
+        if (!source) return null;
+        const now = new Date().toISOString();
+        const copy = {
+          ...structuredClone(source),
+          id: newId(),
+          isDemo: false,
+          createdAt: now,
+          updatedAt: now,
+        };
+        set((s) => ({ offers: [...s.offers, copy] }));
+        return copy.id;
+      },
+
+      loadDemoOffers: () =>
+        set((s) => {
+          const existing = new Set(s.offers.map((o) => o.id));
+          return { offers: [...s.offers, ...demoOffers().filter((d) => !existing.has(d.id))] };
+        }),
+
+      removeDemoOffers: () =>
+        set((s) => {
+          const demo = new Set<string>(DEMO_IDS);
+          return {
+            offers: s.offers.filter((o) => !o.isDemo),
+            compareIds: s.compareIds?.filter((c) => !demo.has(c)) ?? null,
+          };
+        }),
+
+      setCompareIds: (compareIds) => set({ compareIds }),
+    }),
+    {
+      name: DATA_STORAGE_KEY,
+      version: 1,
+      storage: createJSONStorage(createIdbStorage),
+      partialize: ({ profile, offers, compareIds }) => ({ profile, offers, compareIds }),
+      // Fehlende Felder (neuere App-Version) mit Standardwerten auffüllen.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<DataState>;
+        return {
+          ...current,
+          ...p,
+          profile: { ...defaultProfile(), ...p.profile },
+          offers: (p.offers ?? []).map(normalizeOffer),
+        };
+      },
+      // Mikrotask: beim synchronen Laden (Speicher im Arbeitsspeicher) existiert useData sonst noch nicht.
+      onRehydrateStorage: () => () => queueMicrotask(() => useData.setState({ hydrated: true })),
+    },
+  ),
+);
+
+/** Ausgewählte Angebote für den Vergleich (max. 5, in Listenreihenfolge). */
+export function selectCompareOffers(offers: Offer[], compareIds: string[] | null): Offer[] {
+  if (compareIds === null) return offers.slice(0, MAX_COMPARE);
+  const chosen = new Set(compareIds);
+  return offers.filter((o) => chosen.has(o.id)).slice(0, MAX_COMPARE);
+}

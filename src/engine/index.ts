@@ -5,4 +5,6 @@ export * from './production';
 export * from './selfConsumption';
 export * from './economics';
 export * from './analyzeOffer';
+export * from './consumption';
+export * from './compare';
 export { roundToCents } from './math';

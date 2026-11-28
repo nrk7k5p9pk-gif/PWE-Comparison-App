@@ -36,3 +36,47 @@ export function formatDate(isoDate: string, language: Language): string {
     date,
   );
 }
+
+/** Dezimaltrennzeichen der Sprache („,“ für de/pt, „.“ für en). */
+export function decimalSeparator(language: Language): string {
+  return (
+    new Intl.NumberFormat(LOCALES[language]).formatToParts(1.5).find((p) => p.type === 'decimal')
+      ?.value ?? '.'
+  );
+}
+
+/**
+ * Liest eine Zahl, wie Menschen sie eintippen: „17.000“ oder „17 000“ (de/pt), „17,000“ (en),
+ * „0,21“ (de/pt) oder „0.21“ (en). Toleriert auch den jeweils anderen Dezimalpunkt, solange er
+ * nicht wie eine Tausendergruppe aussieht. Leer oder ungültig → `null`.
+ */
+export function parseNumber(text: string, language: Language): number | null {
+  let s = text.replace(/[\s€%]/g, '');
+  if (s === '' || s === '-') return null;
+  const dec = decimalSeparator(language);
+  const group = dec === ',' ? '.' : ',';
+  if (s.includes(dec)) {
+    s = s.split(group).join('').replace(dec, '.');
+  } else if (s.includes(group)) {
+    // Nur das „andere“ Zeichen: Tausendergruppe, wenn genau 3 Ziffern folgen – sonst Dezimalzeichen.
+    const groupsOk = s
+      .split(group)
+      .slice(1)
+      .every((part) => part.length === 3);
+    s = groupsOk ? s.split(group).join('') : s.replace(group, '.');
+  }
+  if (!/^-?\d*\.?\d+$|^-?\d+\.?$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** Zahl für ein Eingabefeld (mit Tausendertrennung, ohne Einheit). */
+export function formatInputNumber(
+  value: number,
+  language: Language,
+  maxFractionDigits = 2,
+): string {
+  return new Intl.NumberFormat(LOCALES[language], {
+    maximumFractionDigits: maxFractionDigits,
+  }).format(value);
+}

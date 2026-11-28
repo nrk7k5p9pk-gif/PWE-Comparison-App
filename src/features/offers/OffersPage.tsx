@@ -1,10 +1,67 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ComingSoon } from '../../components/ComingSoon';
-import { OffersIcon } from '../../components/icons';
+import type { PageProps } from '../../App';
+import { hrefFor } from '../../app/routes';
+import { Button } from '../../components/Button';
+import { Narrow, PageHeader } from '../../components/Page';
+import { SkeletonRows } from '../../components/Skeleton';
+import { emptyOffer } from '../../data/defaults';
+import { useData } from '../../store/data';
+import { OfferDetail } from './OfferDetail';
+import { OfferForm } from './OfferForm';
+import { OfferList } from './OfferList';
+import { OfferWizard } from './OfferWizard';
 
-export function OffersPage() {
+/**
+ * Angebote:
+ * #/offers             Liste
+ * #/offers/new         Assistent (erstes eigenes Angebot) bzw. Formular
+ * #/offers/<id>        Kennzahlen
+ * #/offers/<id>/edit   Bearbeiten
+ */
+export function OffersPage({ params }: PageProps) {
+  const [first, second] = params;
+  if (!first) return <OfferList />;
+  if (first === 'new') return <NewOffer />;
+  return <ExistingOffer id={first} edit={second === 'edit'} />;
+}
+
+function NewOffer() {
+  const hydrated = useData((s) => s.hydrated);
+  const hasOwnOffers = useData((s) => s.offers.some((o) => !o.isDemo));
+  // Ein frisches Angebot pro Besuch der Seite
+  const [draft] = useState(() => emptyOffer());
+  if (!hydrated) return <Loading />;
+  return hasOwnOffers ? <OfferForm initial={draft} mode="new" /> : <OfferWizard initial={draft} />;
+}
+
+function ExistingOffer({ id, edit }: { id: string; edit: boolean }) {
+  const hydrated = useData((s) => s.hydrated);
+  const offer = useData((s) => s.offers.find((o) => o.id === id));
+  if (!hydrated) return <Loading />;
+  if (!offer) return <NotFound />;
+  return edit ? <OfferForm initial={offer} mode="edit" /> : <OfferDetail offer={offer} />;
+}
+
+function Loading() {
   const { t } = useTranslation();
   return (
-    <ComingSoon title={t('offers.title')} description={t('offers.description')} Icon={OffersIcon} />
+    <Narrow>
+      <div className="shimmer mb-10 h-11 w-2/3 rounded-full" />
+      <SkeletonRows label={t('common.loading')} rows={4} />
+    </Narrow>
+  );
+}
+
+/** Fehler: sagt, was passiert ist und wie es weitergeht – ohne Entschuldigung. */
+function NotFound() {
+  const { t } = useTranslation();
+  return (
+    <Narrow>
+      <PageHeader title={t('offer.notFoundTitle')} description={t('offer.notFoundText')} />
+      <Button variant="secondary" href={hrefFor('offers')}>
+        {t('offer.toList')}
+      </Button>
+    </Narrow>
   );
 }

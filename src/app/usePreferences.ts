@@ -33,6 +33,13 @@ export function isReducedMotionAtBoot(): boolean {
   return useSettings.getState().reduceMotion || window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
+/** Ob gerade der Dunkelmodus aktiv ist (Einstellung oder System). */
+export function useIsDark(): boolean {
+  const theme = useSettings((s) => s.theme);
+  const systemDark = useMediaQuery('(prefers-color-scheme: dark)');
+  return theme === 'dark' || (theme === 'system' && systemDark);
+}
+
 /** Wendet Sprache und Hell/Dunkel-Modus auf das Dokument an. */
 export function useApplyPreferences(): void {
   const language = useLanguage();

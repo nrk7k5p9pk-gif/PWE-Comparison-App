@@ -2,6 +2,32 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.4.0] – 2026-11-28 · Phase 2: Kernfunktionen
+
+### Neu
+
+- **Haushaltsprofil (4.1):** Verbrauch (auch aus dem Monatsbetrag schätzbar), Tagesanteil mit
+  Voreinstellungen, Strompreis und Tarif, Preis für Überschuss, Dach (Ausrichtung, Neigung,
+  Schatten, Küstennähe) und Pläne. Speichert automatisch; Zusammenfassung der Stromkosten.
+- **Angebote erfassen (4.2):** Assistent für das erste Angebot (Sonnen-Punkt-Fortschritt,
+  seitlich gleitende Schritte) und danach ein Formular mit Schnell-Erfassung und aufklappbaren
+  Details: Zahlung, Module, Wechselrichter, Speicher, Leistungsumfang als Checkliste, Garantien,
+  Ertragsangabe, Notizen, Foto/PDF als Anhang (bleibt im Gerät).
+- **Angebotsliste:** eine Fläche mit Trennlinien, Endpreis inkl. IVA, kWp, Speicher und €/kWp;
+  leerer Zustand und Ladeschimmer.
+- **Kennzahlen pro Angebot (4.3):** Endpreis, €/kWp, Amortisation, Gewinn nach 20/25 Jahren,
+  Produktion, Eigenverbrauch, Einspeisung, Eigenversorgung, Kosten pro kWh Solarstrom – mit
+  Count-up und ⓘ-Erklärungen in einfacher Sprache.
+- **Vergleich (4.4):** Gewinner-Fläche, Tabelle mit fixierter erster Spalte und hervorgehobenem
+  Bestwert (iPad), wischbare Karten (Handy), Gewinn über 25 Jahre als Liniendiagramm und
+  Preis pro kWp als Balken in den Markenfarben; Auswahl von 2–5 Angeboten.
+- **Drei Beispiel-Angebote** (erfunden, deutlich markiert); eines netto, damit der IVA-Effekt
+  sichtbar wird.
+- **Lokale Speicherung** in IndexedDB; nichts verlässt das Gerät.
+- Startseite: Schritte zeigen den Fortschritt und führen direkt zur passenden Seite.
+- Neue Bausteine: Button, Formularfelder mit Einheit, ⓘ-Erklärung, Schieberegler,
+  Checkliste, aufklappbare Abschnitte, Kennzahl mit Count-up, Sonnen-Fortschritt, Skeleton.
+
 ## [0.3.0] – 2026-11-28 · Design-Upgrade: Markenidentität „Algarve“
 
 ### Neu
