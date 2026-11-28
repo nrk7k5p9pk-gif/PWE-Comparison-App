@@ -52,7 +52,7 @@ export function useApplyPreferences(): void {
     root.style.colorScheme = dark ? 'dark' : 'light';
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#000000' : '#f5f5f7');
+      ?.setAttribute('content', dark ? '#06111d' : '#f1f4f8');
   }, [dark]);
 
   useEffect(() => {

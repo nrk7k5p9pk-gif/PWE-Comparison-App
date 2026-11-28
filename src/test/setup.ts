@@ -21,6 +21,18 @@ if (!window.matchMedia) {
     }) as MediaQueryList;
 }
 
+// jsdom kennt weder ResizeObserver noch IntersectionObserver – leere Attrappen genügen.
+class NoopObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+window.ResizeObserver ??= NoopObserver as unknown as typeof ResizeObserver;
+window.IntersectionObserver ??= NoopObserver as unknown as typeof IntersectionObserver;
+
 // jsdom implementiert scrollTo nicht.
 window.scrollTo = () => undefined;
 

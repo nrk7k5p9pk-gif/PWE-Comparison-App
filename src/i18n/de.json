@@ -2,7 +2,8 @@
   "app": {
     "name": "SolarCheck",
     "tagline": "Solarangebote in der Algarve vergleichen",
-    "preview": "Vorschau"
+    "preview": "Vorschau",
+    "region": "Algarve, Portugal"
   },
   "nav": {
     "label": "Hauptnavigation",
@@ -14,15 +15,15 @@
     "settings": "Einstellungen",
     "collapseSidebar": "Seitenleiste einklappen",
     "expandSidebar": "Seitenleiste ausklappen",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "privacyNote": "Deine Daten bleiben auf diesem Gerät."
   },
   "common": {
     "comingSoon": "Kommt bald",
-    "comingSoonText": "Dieser Bereich wird gerade gebaut und ist in einem der nächsten Updates verfügbar."
+    "comingSoonText": "Dieser Bereich wird gerade gebaut und ist in einem der nächsten Updates verfügbar.",
+    "backHome": "Zur Übersicht"
   },
   "home": {
-    "title": "Willkommen bei SolarCheck",
-    "intro": "Vergleiche Angebote für Solaranlagen und Speicher für dein Haus in der Algarve – fair, übersichtlich und in einfachen Worten.",
     "stepsTitle": "So funktioniert’s",
     "step1Title": "Haushalt beschreiben",
     "step1Text": "Verbrauch, Strompreis und Dach – einmal eingeben.",
@@ -30,10 +31,29 @@
     "step2Text": "Preis, Komponenten, Garantien und Leistungsumfang jedes Angebots.",
     "step3Title": "Vergleichen",
     "step3Text": "Klare Bewertung, Kennzahlen und Warnsignale nebeneinander.",
-    "vatTitle": "Warum die IVA wichtig ist",
+    "vatTitle": "Der niedrigere Preis ist nicht immer günstiger",
     "vatText": "Ein Angebot über {{net}} zzgl. {{rate}} IVA kostet in Wahrheit {{gross}} – mehr als ein Angebot über {{other}} inkl. IVA.",
     "vatHint": "SolarCheck vergleicht immer Bruttopreise (inkl. IVA).",
-    "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, keine Cloud."
+    "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, keine Cloud.",
+    "heroTitle": "Erkenne, welches Solarangebot sich wirklich lohnt.",
+    "heroText": "Trag deine Angebote ein – SolarCheck macht aus unterschiedlichen Preisen, IVA, Speichern und Garantien einen fairen Vergleich für dein Haus in der Algarve.",
+    "ctaHousehold": "Haushalt beschreiben",
+    "ctaOffer": "Angebot hinzufügen",
+    "skyLabel": "Der heutige Sonnenbogen über Lagos",
+    "sunNow": "Gerade steht die Sonne in Lagos {{degrees}}° über dem Horizont.",
+    "sunBeforeRise": "In Lagos ist es noch dunkel. Die Sonne geht um {{time}} auf.",
+    "sunAfterSet": "In Lagos ist die Sonne untergegangen. Morgen geht’s von vorn los.",
+    "sunrise": "Aufgang {{time}}",
+    "sunset": "Untergang {{time}}",
+    "step1Action": "Hier starten",
+    "step2Action": "Angebot hinzufügen",
+    "step3Action": "Vergleich öffnen",
+    "vatOfferA": "Angebot A",
+    "vatOfferAValue": "{{amount}} inkl. IVA",
+    "vatOfferB": "Angebot B",
+    "vatOfferBValue": "{{net}} zzgl. {{rate}} IVA",
+    "vatLegendPrice": "Preis laut Angebot",
+    "vatLegendVat": "{{rate}} IVA obendrauf"
   },
   "profile": {
     "title": "Haushalt",

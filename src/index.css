@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Display-Schrift, selbst gehostet (kein Drittserver), nur für Überschriften */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
 
 /* Dark Mode über die Klasse .dark am <html>-Element (gesteuert in den Einstellungen) */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -12,10 +14,13 @@
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
-  /* System-Schriften, keine externen Fonts */
+  /* Fließtext: System-Schrift (SF Pro auf Apple-Geräten). Überschriften: Bricolage Grotesque. */
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI',
+    Roboto, sans-serif;
 
   /* Farbtokens; Werte wechseln im Dark Mode (siehe unten) */
   --color-canvas: var(--sc-canvas);
@@ -28,6 +33,16 @@
   --color-accent-strong: var(--sc-accent-strong);
   --color-accent-soft: var(--sc-accent-soft);
   --color-accent-ink: var(--sc-accent-ink);
+  --color-navy: var(--sc-navy);
+  --color-navy-deep: var(--sc-navy-deep);
+  --color-sea: var(--sc-sea);
+  --color-coral: var(--sc-coral);
+  --color-sun: var(--sc-sun);
+
+  --shadow-card:
+    0 1px 0 rgb(11 27 47 / 0.04), 0 1px 2px rgb(11 27 47 / 0.05),
+    0 12px 32px -16px rgb(11 27 47 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 27 47 / 0.06), 0 24px 48px -20px rgb(11 27 47 / 0.32);
 }
 
 :root {
@@ -35,30 +50,43 @@
   --duration-base: 250ms;
   --duration-slow: 400ms;
 
-  --sc-canvas: #f5f5f7;
+  /* Farbwelt „Algarve“: Atlantik-Blau als Marke, Sonne als Akzent */
+  --sc-canvas: #f1f4f8;
   --sc-surface: #ffffff;
-  --sc-surface-muted: #ececf0;
-  --sc-ink: #1d1d1f;
-  --sc-ink-muted: #5f5f66; /* 6,0:1 auf Weiß */
-  --sc-line: #dcdce1;
-  --sc-accent: #f59e0b; /* Sonnen-Gelb/Orange (Flächen, Icons) */
-  --sc-accent-strong: #b45309; /* Text in Akzentfarbe, 5,0:1 auf Weiß */
-  --sc-accent-soft: #fef3c7;
-  --sc-accent-ink: #78350f; /* Text auf accent-soft, 8,9:1 */
+  --sc-surface-muted: #e9eef4;
+  --sc-ink: #0b1b2f;
+  --sc-ink-muted: #526178; /* 6,3:1 auf Weiß */
+  --sc-line: #dce3ec;
+  --sc-accent: #ff9f43; /* Sonne (Flächen, Icons) */
+  --sc-accent-strong: #a8460c; /* Text in Akzentfarbe, 5,9:1 auf Weiß */
+  --sc-accent-soft: #fff1de;
+  --sc-accent-ink: #7a3006; /* Text auf accent-soft, 8,4:1 */
+  --sc-navy: #0a1f38; /* Seitenleiste, Marke */
+  --sc-navy-deep: #06142a;
+  --sc-sea: #1f5f9a; /* zweite Datenfarbe */
+  --sc-coral: #e8455a;
+  --sc-sun: #ffb347;
   color-scheme: light;
 }
 
 .dark {
-  --sc-canvas: #000000;
-  --sc-surface: #1c1c1e;
-  --sc-surface-muted: #2c2c2e;
-  --sc-ink: #f5f5f7;
-  --sc-ink-muted: #a1a1a8; /* 7,4:1 auf #1c1c1e */
-  --sc-line: #38383c;
-  --sc-accent: #fbbf24;
-  --sc-accent-strong: #fbbf24;
-  --sc-accent-soft: #3a2a0a;
-  --sc-accent-ink: #fde68a;
+  --sc-canvas: #06111d;
+  --sc-surface: #0d1d2f;
+  --sc-surface-muted: #15293f;
+  --sc-ink: #edf2f8;
+  --sc-ink-muted: #95a7bd; /* 6,9:1 auf Fläche */
+  --sc-line: #1d3450;
+  --sc-accent: #ffb347;
+  --sc-accent-strong: #ffb347;
+  --sc-accent-soft: #2b1d0c;
+  --sc-accent-ink: #ffd9a0;
+  --sc-navy: #081a30;
+  --sc-navy-deep: #040d1a;
+  --sc-sea: #5b9bd5;
+  --sc-coral: #ff6b7a;
+  --sc-sun: #ffb347;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-lift: 0 24px 48px -20px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
@@ -74,6 +102,12 @@
     overflow-wrap: break-word;
     hyphens: auto; /* lange deutsche Wörter sauber trennen */
     font-variant-numeric: tabular-nums; /* Ziffern gleich breit (Tabellen, Kennzahlen) */
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   /* Deutliche Fokus-Ringe für Hardware-Tastatur und Trackpad */
@@ -101,5 +135,29 @@
   }
   [data-reduce-motion] &:active {
     transform: none;
+  }
+}
+
+/* Überschriften in der Display-Schrift: eng gesetzt, optisch kräftig */
+@utility headline {
+  font-family: var(--font-display);
+  font-feature-settings: 'ss01';
+  letter-spacing: -0.025em;
+  hyphens: manual; /* große Überschriften nicht automatisch trennen */
+}
+
+/* Feines Korn für große Farbflächen (Himmel, Seitenleiste) – rein dekorativ */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

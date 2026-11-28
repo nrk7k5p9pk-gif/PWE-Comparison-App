@@ -27,7 +27,9 @@ async function navigate(hash: string) {
 describe('App-Hülle', () => {
   it('zeigt die Übersicht mit dem IVA-Beispiel', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Welcome to SolarCheck' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'See which solar offer is really worth it.' }),
+    ).toBeVisible();
     expect(n(screen.getByTestId('vat-example').textContent)).toContain('€14,800 plus 23% VAT');
     expect(n(screen.getByTestId('vat-example').textContent)).toContain('€18,204');
   });

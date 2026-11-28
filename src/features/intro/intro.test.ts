@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SPLASH_ID, SPLASH_SKIP_CLASS, introMarkup } from '../../brand/intro';
+import { INTRO_REVEAL_AT_MS, SPLASH_ID, SPLASH_SKIP_CLASS, introMarkup } from '../../brand/intro';
 import { DURATION_MS } from '../../lib/motion';
 import { INTRO_SESSION_KEY, isIntroActive, startIntro } from './intro';
 
@@ -29,7 +29,7 @@ describe('Start-Animation (Steuerung)', () => {
 
   it('gibt die App frei, sobald das Intro ausblendet', () => {
     startIntro({ reduced: false });
-    vi.advanceTimersByTime(1400);
+    vi.advanceTimersByTime(INTRO_REVEAL_AT_MS.full);
     expect(isIntroActive()).toBe(false);
     expect(splash()).not.toBeNull();
   });

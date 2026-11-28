@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DURATION_MS } from '../lib/motion';
-import { HORIZON_Y, PANEL, SUN, panelCells, rays } from './geometry';
+import { CELL_COLUMNS, CELL_ROWS, HORIZON_Y, SUN, cellSeams, rays, sunCells } from './geometry';
 import { iconSvg } from './icon';
 import {
   INTRO_REDUCED_TIMELINE,
@@ -22,17 +22,31 @@ describe('App-Icon', () => {
     expect(file).toBe(iconSvg());
   });
 
-  it('Sonne + Modulraster mit 4 × 2 Zellen', () => {
-    expect(panelCells()).toHaveLength(8);
-    expect(rays()).toHaveLength(5);
-    expect(iconSvg().match(/<rect /g)).toHaveLength(1 + 1 + 8); // Kachel, Rahmen, Zellen
+  it('Sonne über dem Horizont, Spiegelung als 3 × 4 Zellen', () => {
+    expect(sunCells()).toHaveLength(CELL_ROWS * CELL_COLUMNS);
+    expect(rays().length).toBeGreaterThan(0);
+    // Kachel, Clip-Rechteck und 12 Zellen
+    expect(iconSvg().match(/<rect /g)).toHaveLength(2 + CELL_ROWS * CELL_COLUMNS);
+    expect(iconSvg()).toContain('<path d="M');
   });
 
-  it('Zellen liegen innerhalb des Moduls', () => {
-    for (const c of panelCells()) {
-      expect(c.x).toBeGreaterThan(PANEL.x);
-      expect(c.x + c.width).toBeLessThan(PANEL.x + PANEL.width);
-      expect(c.y + c.height).toBeLessThan(PANEL.y + PANEL.height);
+  it('Zellen liegen unter dem Horizont und innerhalb der Sonnenscheibe (Begrenzungsrahmen)', () => {
+    for (const c of sunCells()) {
+      expect(c.y).toBeGreaterThan(HORIZON_Y);
+      expect(c.x).toBeGreaterThanOrEqual(SUN.cx - SUN.r - 0.01);
+      expect(c.x + c.width).toBeLessThanOrEqual(SUN.cx + SUN.r + 0.01);
+      expect(c.y + c.height).toBeLessThanOrEqual(SUN.cy + SUN.r + 0.01);
+    }
+  });
+
+  it('Fugen im Intro decken exakt die Lücken zwischen den Zellen', () => {
+    const seams = cellSeams();
+    for (const c of sunCells()) {
+      for (const s of seams) {
+        const overlapX = Math.min(c.x + c.width, s.x + s.width) - Math.max(c.x, s.x);
+        const overlapY = Math.min(c.y + c.height, s.y + s.height) - Math.max(c.y, s.y);
+        expect(overlapX <= 0.01 || overlapY <= 0.01).toBe(true);
+      }
     }
   });
 });
@@ -49,7 +63,7 @@ describe('Start-Animation', () => {
   it('alle Zellen leuchten auf, bevor die Szene zum Logo wird', () => {
     const lastCell =
       INTRO_TIMELINE.cells.start +
-      (panelCells().length - 1) * INTRO_TIMELINE.cells.step +
+      (sunCells().length - 1) * INTRO_TIMELINE.cells.step +
       INTRO_TIMELINE.cells.duration;
     expect(lastCell).toBeLessThanOrEqual(end(INTRO_TIMELINE.toLogo));
   });

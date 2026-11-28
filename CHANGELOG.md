@@ -2,6 +2,31 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.3.0] – 2026-11-28 · Design-Upgrade: Markenidentität „Algarve“
+
+### Neu
+
+- **Neues Logo und App-Icon:** Die Sonne geht über dem Atlantik auf, ihre Spiegelung im Wasser ist
+  in Solarzellen geteilt – auf einer Kachel in Atlantik-Blau. Icon, Logo und Startbilder neu erzeugt.
+- **Neue Start-Animation:** Die Sonne steigt aus dem Meer, Strahlen drehen sich ein, die Zellen der
+  Spiegelung leuchten Reihe für Reihe auf, dann erscheint die App-Kachel um das Zeichen herum.
+- **Live-Sonnenbogen auf der Startseite:** Der heutige Lauf der Sonne über Lagos, berechnet aus dem
+  echten Sonnenstand (`src/lib/sun.ts`, mit Tests). Himmel je nach Tageszeit (Nacht mit Sternen,
+  Dämmerung, tiefe Sonne, Tag), Klippen von Ponta da Piedade, Spiegelung als Zellen, Auf- und
+  Untergangszeiten. Beim Öffnen wandert die Sonne vom Aufgang bis zu ihrem aktuellen Stand.
+- **IVA-Vergleich als Grafik:** Zwei Balken zeigen, warum 14.800 € zzgl. IVA teurer sind als
+  17.000 € inkl. IVA.
+- **Display-Schrift** Bricolage Grotesque für Überschriften (selbst gehostet, offline verfügbar).
+
+### Geändert
+
+- Seitenleiste in Atlantik-Navy mit leuchtender Sonnen-Markierung; Tab-Leiste auf dem Handy als
+  schwebende Navy-Leiste.
+- Farbwelt, Flächen, Schatten und Abstände überarbeitet (hell und dunkel).
+- „So funktioniert’s“ als zusammenhängende Schrittfolge statt drei gleicher Karten.
+- Platzhalter-Seiten mit Logo-Illustration und „Zur Übersicht“.
+- Einstellungen und Platzhalter in einer schmaleren, ruhigeren Spalte.
+
 ## [0.2.0] – 2026-11-28 · Phase 1.5: Animationen, Start-Animation & Premium-Look
 
 ### Neu
