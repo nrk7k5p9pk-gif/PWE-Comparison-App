@@ -1,13 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { Card, PageHeader } from '../../components/Page';
 import { SegmentedControl } from '../../components/SegmentedControl';
+import { Switch } from '../../components/Switch';
+import { useSystemReducedMotion } from '../../app/usePreferences';
 import { LANGUAGES } from '../../i18n/languages';
 import type { LanguagePreference, ThemePreference } from '../../store/settings';
 import { useSettings } from '../../store/settings';
 
 export function SettingsPage() {
   const { t } = useTranslation();
-  const { language, theme, setLanguage, setTheme } = useSettings();
+  const { language, theme, reduceMotion, setLanguage, setTheme, setReduceMotion } = useSettings();
+  const systemReducedMotion = useSystemReducedMotion();
 
   const languageOptions: { value: LanguagePreference; label: string }[] = [
     { value: 'system', label: t('settings.languageSystem') },
@@ -37,6 +40,19 @@ export function SettingsPage() {
             value={theme}
             options={themeOptions}
             onChange={setTheme}
+          />
+        </Card>
+        <Card>
+          <Switch
+            label={t('settings.reduceMotion')}
+            description={
+              systemReducedMotion
+                ? t('settings.reduceMotionSystem')
+                : t('settings.reduceMotionHint')
+            }
+            checked={reduceMotion || systemReducedMotion}
+            disabled={systemReducedMotion}
+            onChange={setReduceMotion}
           />
         </Card>
         <Card>

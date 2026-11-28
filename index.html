@@ -15,18 +15,25 @@
     <meta name="apple-mobile-web-app-title" content="SolarCheck" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>SolarCheck</title>
     <script>
-      // Dark Mode vor dem ersten Zeichnen setzen (kein weißes Aufblitzen).
+      // Vor dem ersten Zeichnen: Dark Mode setzen und Intro auslassen, wenn es in dieser
+      // Sitzung schon lief (kein Aufblitzen).
       (function () {
+        var root = document.documentElement;
         try {
           var stored = JSON.parse(localStorage.getItem('solarcheck-settings') || '{}');
           var theme = (stored.state && stored.state.theme) || 'system';
           var dark =
             theme === 'dark' ||
             (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('dark');
+          if (dark) root.classList.add('dark');
+        } catch (e) {}
+        try {
+          if (sessionStorage.getItem('solarcheck-intro-played'))
+            root.classList.add('sc-intro-skip');
         } catch (e) {}
       })();
     </script>

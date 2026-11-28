@@ -63,7 +63,10 @@
     "themeDark": "Escuro",
     "about": "Sobre",
     "version": "Versão {{version}}",
-    "privacy": "Todos os dados são guardados apenas neste dispositivo. Só saem do dispositivo se os exportar."
+    "privacy": "Todos os dados são guardados apenas neste dispositivo. Só saem do dispositivo se os exportar.",
+    "reduceMotion": "Reduzir animações",
+    "reduceMotionHint": "Menos movimento – o conteúdo aparece apenas com uma transição suave. A animação inicial é encurtada.",
+    "reduceMotionSystem": "O seu dispositivo está definido para reduzir o movimento, por isso as animações já estão reduzidas."
   },
   "languages": {
     "en": "English",

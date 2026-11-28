@@ -63,7 +63,10 @@
     "themeDark": "Dark",
     "about": "About",
     "version": "Version {{version}}",
-    "privacy": "All data is stored only on this device. It only leaves the device if you export it."
+    "privacy": "All data is stored only on this device. It only leaves the device if you export it.",
+    "reduceMotion": "Reduce animations",
+    "reduceMotionHint": "Fewer movements – content simply fades in. The start animation is shortened.",
+    "reduceMotionSystem": "Your device is set to reduce motion, so animations are already reduced."
   },
   "languages": {
     "en": "English",

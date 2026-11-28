@@ -8,7 +8,12 @@ import { useSettings } from './store/settings';
 const n = (s: string | null) => (s ?? '').replace(/\s/g, ' ');
 
 beforeEach(() => {
-  useSettings.setState({ language: 'en', theme: 'system', sidebarCollapsed: false });
+  useSettings.setState({
+    language: 'en',
+    theme: 'system',
+    sidebarCollapsed: false,
+    reduceMotion: false,
+  });
   initI18n('en');
 });
 
@@ -66,6 +71,27 @@ describe('App-Hülle', () => {
     expect(document.documentElement).toHaveClass('dark');
     await user.click(screen.getByRole('radio', { name: 'Light' }));
     expect(document.documentElement).not.toHaveClass('dark');
+  });
+
+  it('Schalter „Animationen reduzieren“', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await navigate('#/settings');
+    const toggle = screen.getByRole('switch', { name: 'Reduce animations' });
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-checked', 'true');
+    expect(useSettings.getState().reduceMotion).toBe(true);
+    expect(document.documentElement).toHaveAttribute('data-reduce-motion');
+    await user.click(toggle);
+    expect(document.documentElement).not.toHaveAttribute('data-reduce-motion');
+  });
+
+  it('markiert in der Navigation genau einen Eintrag als aktiv', () => {
+    render(<App />);
+    for (const nav of screen.getAllByRole('navigation', { name: 'Main navigation' })) {
+      expect(within(nav).getAllByRole('link', { current: 'page' })).toHaveLength(1);
+    }
   });
 
   it('zeigt auf der Wissensseite das Stand-Datum', async () => {
