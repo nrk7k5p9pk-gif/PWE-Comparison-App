@@ -1,0 +1,168 @@
+# SolarCheck Algarve – Projekt-Brief für Claude Code
+
+> Diese Datei liest Claude Code automatisch zu Beginn jeder Sitzung.
+> Fachwissen (Preise, Regeln, Anbieter, Quellen) steht in `docs/fachwissen-algarve.md`. **Lies diese Datei, bevor du Berechnungen, Texte oder Anbieterdaten anfasst.**
+
+## 1. Ziel
+
+Eine App, mit der Hausbesitzer in der **Algarve (Portugal)** Angebote für Photovoltaik-Anlagen (mit/ohne Batteriespeicher) **fair und nachvollziehbar vergleichen** können.
+
+Das Kernproblem: Angebote sind unterschiedlich aufgebaut (mit/ohne IVA, verschiedene Größen, Speicher, Marken, Garantien, Leistungsumfang). Ein Gesamtpreis wie 17.000 € vs. 14.800 € sagt allein nichts. Die App macht Angebote vergleichbar, rechnet Wirtschaftlichkeit für den konkreten Haushalt aus und zeigt Warnsignale.
+
+**Zwei Zielgruppen in einer App:**
+- **Laie:** Erfasst Angebote schnell, bekommt eine klare Ampel-Bewertung und eine verständliche Empfehlung in einfachen Worten.
+- **Profi:** Schaltet den „Experten-Modus“ ein und sieht alle Kennzahlen, Annahmen und Formeln – alles editierbar und transparent.
+
+## 2. Plattform-Strategie (wichtig, nicht ändern ohne Rückfrage)
+
+1. **Web-App (PWA)** ist die Basis: React + Vite + TypeScript. Läuft im Browser, installierbar auf iPad/iPhone über „Zum Home-Bildschirm“, funktioniert offline.
+2. **Vorschau:** Jeder Push auf `main` deployt automatisch auf **GitHub Pages**. Der Nutzer testet dort auf iPad/Handy. Es gibt keinen lokalen Rechner im Workflow.
+3. **iOS-App:** Dieselbe Web-App wird mit **Capacitor** in eine native iOS-Hülle verpackt. Ein GitHub-Actions-Workflow auf einem **macOS-Runner** baut daraus eine **unsignierte `.ipa`**, die als Workflow-Artefakt heruntergeladen und per Sideloadly/SideStore (mit Apple-ID) auf das iPad geladen wird.
+4. Android ist später möglich (Capacitor), aber nicht Teil der ersten Phasen.
+
+## 3. Tech-Stack
+
+- React 18+ mit TypeScript (strict), Vite
+- Tailwind CSS; Komponenten selbst gebaut oder shadcn/ui-Stil (Radix-Primitives) – keine schweren UI-Frameworks
+- Diagramme: Recharts
+- State: Zustand (oder React Context, wenn ausreichend)
+- Speicherung: lokal im Gerät (IndexedDB via `idb-keyval` oder Dexie). **Kein Backend, keine Konten, keine Cloud** in Phase 1–3. Daten verlassen das Gerät nur durch Export.
+- PWA: `vite-plugin-pwa` (Offline-Cache, Manifest, Icons)
+- Mehrsprachigkeit: `i18next` / `react-i18next` mit **Englisch (Standard), Deutsch, Portugiesisch**. Keine fest im Code stehenden UI-Texte.
+- Tests: Vitest für die gesamte Rechen-Logik (Pflicht), React Testing Library für kritische Formulare
+- Linting/Format: ESLint + Prettier
+- iOS: Capacitor (aktuelle stabile Version), `@capacitor/ios`
+
+Die Rechen-Logik liegt komplett in `src/engine/` als **reine Funktionen ohne UI-Abhängigkeit**, damit sie testbar und später wiederverwendbar ist.
+
+## 4. Funktionen
+
+### 4.1 Haushaltsprofil (einmal ausfüllen, für alle Angebote gültig)
+- Jahresverbrauch in kWh (Hilfe: „steht auf der Stromrechnung“; alternativ aus Monatsbetrag schätzen)
+- Strompreis €/kWh inkl. Steuern, Tariftyp (simples / bi-horário / tri-horário)
+- Anteil Tagverbrauch (Schieberegler mit Voreinstellungen: „tagsüber meist weg“, „Homeoffice“, „Pool/Klimaanlage“)
+- Dach: Ausrichtung (S, SO/SW, O/W, flach), Neigung, Verschattung (keine/leicht/stark), Küstennähe (< 1 km zum Meer ja/nein)
+- Pläne: E-Auto, Wärmepumpe, Pool, Klimaanlage (beeinflusst Empfehlung zur Speichergröße)
+- Einspeisevergütung €/kWh (Voreinstellung aus Fachwissen, editierbar)
+
+### 4.2 Angebot erfassen
+Schnell-Erfassung (Pflichtfelder) und Detail-Erfassung (aufklappbar):
+- Anbieter (Auswahl aus Anbieterliste `src/data/installers.ts` oder frei), Angebotsdatum, gültig bis
+- **Preis + Schalter „inkl. IVA / zzgl. IVA“** und IVA-Satz (Standard 23 %, editierbar). Die App rechnet intern immer mit **Brutto**.
+- Anzahlung in % und Zahlungsplan
+- Module: Marke, Modell, Leistung pro Modul (W), Anzahl → kWp automatisch berechnen; Typ (mono, bifazial, Glas-Glas)
+- Wechselrichter: Marke, Modell, kW, Hybrid ja/nein, ein-/dreiphasig, Optimierer/Mikrowechselrichter
+- Speicher: Marke, Modell, **nutzbare** Kapazität kWh, Notstrom/Backup ja/nein
+- Leistungsumfang als Checkliste: Montage/Unterkonstruktion, Gerüst/Sicherheit, Verkabelung, Zählerschrank-Anpassung, DGEG-Anmeldung (comunicação prévia), Telecontagem/Zähler, Monitoring-App, Entsorgung/Transport, Reinigung/Wartung, Wallbox
+- Garantien: Modul-Produktgarantie (Jahre), Leistungsgarantie (Jahre + % am Ende), Wechselrichter (Jahre), Speicher (Jahre und/oder Zyklen/Restkapazität), **Montagegarantie des Installateurs** (Jahre)
+- Vom Anbieter angegebene Jahresproduktion (kWh) – wird gegen Realismus geprüft
+- Installationszeitraum, Notizen, Foto/PDF des Angebots anhängen (lokal gespeichert)
+
+### 4.3 Kennzahlen pro Angebot (Engine)
+- €/kWp brutto (gesamt und abzüglich Speicheranteil, wenn Speicherpreis bekannt oder geschätzt)
+- €/kWh nutzbarer Speicher
+- Erwartete Jahresproduktion = kWp × spezifischer Ertrag × Ausrichtungs-/Verschattungsfaktor (Werte aus Fachwissen)
+- Eigenverbrauch direkt, Eigenverbrauch über Speicher, Einspeisung, Autarkiegrad
+- Jährliche Ersparnis, Einspeiseerlös, Amortisationszeit, Gewinn/Verlust über 20 und 25 Jahre, Stromgestehungskosten (LCOE)
+- Annahmen (alle editierbar, mit Standardwerten aus dem Fachwissen): Modul-Degradation/Jahr, Strompreissteigerung/Jahr, Speicher-Wirkungsgrad, Wartungskosten/Jahr, Wechselrichter-Tausch nach X Jahren, Diskontsatz
+
+**Eigenverbrauchsmodell (bewusst einfach und transparent, im Experten-Modus erklärt):**
+- Direkt: `min(Produktion × Gleichzeitigkeitsfaktor, Verbrauch × Tagesanteil)`
+- Speicher: `min(nutzbare_kWh × Wirkungsgrad × Vollzyklen_pro_Jahr, Überschuss, Nachtverbrauch)`
+- Rest = Einspeisung. Alle Faktoren als benannte Konstanten in `src/engine/assumptions.ts` mit Quellenkommentar.
+
+### 4.4 Vergleich
+- Nebeneinander-Ansicht (2–5 Angebote), auf dem iPad als Tabelle, auf dem Handy als wischbare Karten
+- Bester Wert pro Zeile hervorgehoben
+- Diagramme: kumulierter Cashflow über 25 Jahre (Linie pro Angebot), Kosten pro kWp (Balken)
+- **Gesamtbewertung 0–100** aus gewichteten Kategorien: Preis/Leistung, Wirtschaftlichkeit, Komponentenqualität, Garantien, Leistungsumfang, Passung zum Haushalt. Gewichte im Experten-Modus einstellbar.
+- Klartext-Fazit: „Angebot B ist am wirtschaftlichsten, weil … Achtung bei Angebot A: …“
+
+### 4.5 Warnsignale (Red Flags) – Regeln in `src/engine/redFlags.ts`
+Beispiele (Schwellen aus dem Fachwissen, editierbar):
+- Preis ohne Angabe, ob IVA enthalten ist
+- €/kWp deutlich über/unter dem Marktkorridor
+- Angegebene Produktion > realistischer Ertrag (z. B. > 1.850 kWh/kWp)
+- Speicher zu groß für den Überschuss bzw. Nachtverbrauch (bezahlte, ungenutzte Kapazität)
+- Anzahlung > 30 %
+- DGEG-Anmeldung bzw. Zähler/Telecontagem nicht im Leistungsumfang
+- Keine oder kurze Montagegarantie (< 2 Jahre), Wechselrichter-Garantie < 10 Jahre
+- Küstennähe, aber keine Salznebel-Zertifizierung der Module (IEC 61701) angegeben
+- Angebot abgelaufen
+
+### 4.6 Wissen & Hilfe
+- Kurze, verständliche Infoseiten: IVA, Anmeldung (DGEG), Einspeisung/Verkauf von Überschuss, Förderungen, Speicher ja/nein, Algarve-Besonderheiten (Saharastaub, Salzluft)
+- Jede Seite mit **„Stand: <Datum>“** und Quellenlinks aus dem Fachwissen. Niemals Rechts- oder Steuerberatung versprechen – Hinweis „Bitte beim Anbieter/Steuerberater bestätigen“.
+- Fragenliste „Was sollte ich den Anbieter fragen?“ (exportierbar)
+
+### 4.7 Daten & Export
+- Alles lokal; Export/Import als JSON (Backup, Übertragung auf anderes Gerät)
+- Vergleichsbericht als PDF bzw. druckoptimierte Seite (Teilen-Menü von iOS nutzen)
+- Beispieldaten („Demo-Angebote“) zum Ausprobieren, klar als Beispiel markiert
+
+## 5. Design & UX
+
+- Ruhig, hochwertig, „Apple-like“: viel Weißraum, klare Typografie (System-Font-Stack), große Touch-Ziele (min. 44 px), sanfte Animationen
+- Farbwelt: warmes Sonnen-Gelb/Orange als Akzent, sonst neutral; Ampelfarben nur für Bewertungen; Dark Mode
+- iPad-first-Layout mit Seitenleiste, auf dem Handy Tab-Leiste unten
+- Schritt-für-Schritt-Assistent für das erste Angebot; danach Dashboard
+- Jede Fachzahl hat ein ⓘ mit Erklärung in einfacher Sprache
+- Barrierefreiheit: Kontraste WCAG AA, Labels für Screenreader, Safe Areas (Notch) beachten
+- Zahlenformat nach Sprache (z. B. `17.000 €` auf Deutsch, `€17,000` auf Englisch)
+
+## 6. Projektstruktur (Ziel)
+
+```
+src/
+  engine/        # reine Rechen-Logik + Tests (*.test.ts)
+  data/          # installers.ts, components.ts (Marken-Stufen), defaults.ts
+  features/      # profile/, offers/, compare/, knowledge/, settings/
+  components/    # wiederverwendbare UI
+  i18n/          # en.json, de.json, pt.json
+  store/
+docs/
+  fachwissen-algarve.md
+.github/workflows/
+  pages.yml      # Web-Vorschau auf GitHub Pages
+  ios.yml        # unsignierte IPA bauen
+```
+
+## 7. Build & Deploy
+
+### GitHub Pages (Vorschau)
+- Workflow `pages.yml`: bei Push auf `main` → `npm ci`, `npm test`, `npm run build` → Deploy via `actions/deploy-pages`.
+- `vite.config.ts`: `base` auf den Repo-Namen setzen (`/PWE-Comparison-App/`).
+- Hash-Routing oder 404-Fallback, damit Unterseiten auf Pages funktionieren.
+
+### iOS (unsignierte IPA)
+- Workflow `ios.yml`: nur manuell auslösbar (`workflow_dispatch`), weil macOS-Minuten teuer sind.
+- Ablauf: `npm ci` → `npm run build` → `npx cap sync ios` → `xcodebuild` (Release, generic iOS device) mit `CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""` → `.app` in `Payload/` legen → zu `SolarCheck.ipa` zippen → `actions/upload-artifact`.
+- Bundle-ID: `pt.solarcheck.algarve` (änderbar). App-Name: „SolarCheck“.
+- App-Icon und Splashscreen generieren (`@capacitor/assets`).
+- Der Ordner `ios/` wird eingecheckt.
+
+## 8. Arbeitsregeln für Claude
+
+- Der Nutzer arbeitet **nur über Claude Code im Browser/iPad** und hat keinen lokalen Rechner im Workflow. Alles muss über GitHub (Actions, Pages) laufen.
+- Arbeite in **kleinen, abgeschlossenen Schritten**. Nach jedem Schritt: Tests grün, Build grün, kurze Zusammenfassung in einfachem Deutsch, was der Nutzer jetzt in der Vorschau ausprobieren kann.
+- Der Nutzer ist **kein Programmierer**: Erkläre Schritte ohne Fachjargon; wenn er etwas in GitHub klicken muss, beschreibe es Schritt für Schritt (iPad-Ansicht).
+- Fachliche Zahlen **nie erfinden**: Nur Werte aus `docs/fachwissen-algarve.md` verwenden. Wenn etwas fehlt, als Annahme kennzeichnen und im Code mit `// TODO: Quelle prüfen` markieren.
+- Rechen-Logik immer mit Tests absichern (Beispielrechnung aus dem Fachwissen als Test-Fall).
+- Keine Tracking-Skripte, keine externen Schriftarten von Drittservern, keine Analyse-Tools.
+- Abhängigkeiten sparsam halten; vor neuen großen Paketen kurz begründen.
+- Wenn eine Anforderung unklar oder widersprüchlich ist: nachfragen statt raten.
+
+## 9. Phasen
+
+1. **Fundament:** Projekt-Setup, Engine mit Tests, Pages-Deploy, leere App mit Navigation und i18n.
+2. **Kern:** Haushaltsprofil, Angebot erfassen, Kennzahlen, Vergleich, Demo-Daten.
+3. **Profi & Vertrauen:** Bewertung, Red Flags, Experten-Modus, Wissen-Seiten, Export/Import, PDF-Bericht.
+4. **iOS:** Capacitor, Icons, `ios.yml`, IPA-Artefakt, Installationsanleitung.
+5. **Feinschliff:** Design-Politur, Barrierefreiheit, Performance, Tests auf iPad und iPhone.
+
+## 10. Definition of Done (für jede Phase)
+
+- `npm test` und `npm run build` laufen fehlerfrei, ESLint ohne Fehler
+- Vorschau auf GitHub Pages aktualisiert und auf iPad-Breite und Handy-Breite geprüft
+- Alle neuen UI-Texte in EN, DE, PT vorhanden
+- Kurze Änderungsnotiz in `CHANGELOG.md`
