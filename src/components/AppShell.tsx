@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NavItem } from '../app/navigation';
 import { MAIN_NAV, SETTINGS_NAV } from '../app/navigation';
-import type { Route } from '../app/routes';
-import { ROUTES, hrefFor } from '../app/routes';
+import type { AppLocation, Route } from '../app/routes';
+import { hrefFor, navigationDirection } from '../app/routes';
 import { PAGE_SHIFT_PX, SPRING_UI, pageVariants } from '../lib/motion';
 import { BREAKPOINTS, useMediaQuery } from '../lib/useMediaQuery';
 import { useSettings } from '../store/settings';
@@ -13,7 +13,7 @@ import { AppIcon } from './Logo';
 import { LockIcon, SidebarIcon } from './icons';
 
 interface AppShellProps {
-  route: Route;
+  location: AppLocation;
   children: ReactNode;
 }
 
@@ -22,20 +22,21 @@ interface AppShellProps {
  * < 700 px Tab-Leiste unten · 700–1100 px einklappbare Seitenleiste · > 1100 px feste Seitenleiste.
  * Die Seitenleiste ist die „Marken-Fläche“ in Atlantik-Blau, der Inhalt bleibt hell und ruhig.
  */
-export function AppShell({ route, children }: AppShellProps) {
+export function AppShell({ location, children }: AppShellProps) {
+  const { route } = location;
   const { t } = useTranslation();
   const isTablet = useMediaQuery(`(min-width: ${BREAKPOINTS.tablet}px)`);
 
-  // Richtung des Seitenwechsels (+1 = weiter rechts in der Navigation, −1 = zurück).
-  const [nav, setNav] = useState({ route, direction: 0 });
-  if (nav.route !== route) {
-    setNav({ route, direction: Math.sign(ROUTES.indexOf(route) - ROUTES.indexOf(nav.route)) });
+  // Richtung des Seitenwechsels (+1 = weiter rechts in der Navigation bzw. tiefer, −1 = zurück).
+  const [nav, setNav] = useState({ location, direction: 0 });
+  if (nav.location.path !== location.path) {
+    setNav({ location, direction: navigationDirection(nav.location, location) });
   }
   const shift = (nav.direction || 1) * (isTablet ? PAGE_SHIFT_PX.tablet : PAGE_SHIFT_PX.phone);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [route]);
+  }, [location.path]);
 
   return (
     <div className="tablet:flex min-h-dvh">
@@ -61,7 +62,7 @@ export function AppShell({ route, children }: AppShellProps) {
             {/* popLayout: alte Seite blendet aus, neue gleitet sofort herein – unterbrechbar, kein Stau */}
             <AnimatePresence mode="popLayout" initial={false} custom={shift}>
               <motion.div
-                key={route}
+                key={location.path}
                 custom={shift}
                 variants={pageVariants}
                 initial="enter"
