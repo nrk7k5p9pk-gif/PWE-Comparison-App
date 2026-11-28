@@ -11,7 +11,9 @@ import { offerGrossPrice, offerPricePerKwp, offerSizeKwp } from '../../data/anal
 import type { Offer } from '../../data/types';
 import { formatCurrency, formatInputNumber, formatPercent } from '../../lib/format';
 import { staggerContainer, staggerItem } from '../../lib/motion';
-import { useData } from '../../store/data';
+import { evaluateOffer } from '../../data/evaluate';
+import { useCalcSettings, useData } from '../../store/data';
+import { useMemo } from 'react';
 
 export function DemoBadge() {
   const { t } = useTranslation();
@@ -103,6 +105,12 @@ export function OfferList() {
 function OfferRow({ offer }: { offer: Offer }) {
   const { t } = useTranslation();
   const language = useLanguage();
+  const profile = useData((s) => s.profile);
+  const settings = useCalcSettings();
+  const { score, flags } = useMemo(
+    () => evaluateOffer(offer, profile, settings),
+    [offer, profile, settings],
+  );
   const gross = offerGrossPrice(offer);
   const kwp = offerSizeKwp(offer);
   const perKwp = offerPricePerKwp(offer);
@@ -151,6 +159,25 @@ function OfferRow({ offer }: { offer: Offer }) {
               : t('offer.noBattery')}
           </dd>
         </div>
+        {score && (
+          <div className="flex items-center gap-1.5">
+            <dt className="sr-only">{t('score.title')}</dt>
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${
+                score.band === 'good' ? 'bg-good' : score.band === 'warn' ? 'bg-warn' : 'bg-bad'
+              }`}
+            />
+            <dd className="tabular-nums">{t('score.short', { score: score.total })}</dd>
+          </div>
+        )}
+        {flags.length > 0 && (
+          <div className="flex items-center gap-1.5">
+            <dt className="sr-only">{t('flags.title')}</dt>
+            <span aria-hidden="true" className="bg-coral size-2 rounded-full" />
+            <dd>{t('flags.count', { count: flags.length })}</dd>
+          </div>
+        )}
         {perKwp !== null && (
           <div>
             <dt className="sr-only">{t('metrics.pricePerKwp')}</dt>

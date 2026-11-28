@@ -12,10 +12,13 @@ interface SettingsState {
   sidebarCollapsed: boolean;
   /** Schalter „Animationen reduzieren“ (zusätzlich zur Systemeinstellung). */
   reduceMotion: boolean;
+  /** Experten-Modus: alle Annahmen, Formeln und Detailkennzahlen sichtbar und editierbar. */
+  expertMode: boolean;
   setLanguage: (language: LanguagePreference) => void;
   setTheme: (theme: ThemePreference) => void;
   toggleSidebar: () => void;
   setReduceMotion: (reduceMotion: boolean) => void;
+  setExpertMode: (expertMode: boolean) => void;
 }
 
 /** Schlüssel im lokalen Speicher – auch vom Inline-Skript in index.html gelesen (Theme ohne Flackern). */
@@ -32,19 +35,23 @@ export const useSettings = create<SettingsState>()(
       theme: 'system',
       sidebarCollapsed: false,
       reduceMotion: false,
+      expertMode: false,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setReduceMotion: (reduceMotion) => set({ reduceMotion }),
+      setExpertMode: (expertMode) => set({ expertMode }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ language, theme, sidebarCollapsed }) => ({
+      partialize: ({ language, theme, sidebarCollapsed, reduceMotion, expertMode }) => ({
         language,
         theme,
         sidebarCollapsed,
+        reduceMotion,
+        expertMode,
       }),
     },
   ),

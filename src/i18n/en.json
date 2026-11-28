@@ -171,13 +171,234 @@
     "perKwpText": "Final price divided by system output. A battery raises the value.",
     "today": "Today",
     "yearShort": "Yr {{year}}",
-    "afterYears": "After {{year}} years"
+    "afterYears": "After {{year}} years",
+    "groupRating": "Rating"
   },
   "knowledge": {
-    "title": "Knowledge & help",
-    "description": "Short explanations about VAT, registration, selling surplus power, subsidies, batteries and Algarve specifics.",
+    "title": "Knowledge and help",
+    "description": "Short explanations about solar systems in the Algarve – with sources.",
     "asOf": "As of: {{date}}",
-    "disclaimer": "General information only, not legal or tax advice. Please confirm with the installer or a tax advisor."
+    "disclaimer": "General information only, not legal or tax advice. Please confirm with the installer or a tax advisor.",
+    "topicsTitle": "Topics",
+    "helpersTitle": "Helpers",
+    "sources": "Sources",
+    "back": "All topics",
+    "topics": {
+      "vat": {
+        "title": "IVA – Portuguese VAT",
+        "summary": "Why net and gross prices differ so much.",
+        "sections": [
+          {
+            "title": "What applies today?",
+            "text": [
+              "Since 1 July 2025 the standard rate of 23 % applies again on the mainland – including the Algarve – to the supply and installation of solar systems.",
+              "From July 2022 to June 2025 a temporary 6 % applied. That’s why friends or older offers often still mention lower prices."
+            ]
+          },
+          {
+            "title": "Net or gross?",
+            "text": [
+              "Many offers show prices without VAT. An offer of €14,800 plus 23 % really costs €18,204 – more than an offer of €17,000 including VAT.",
+              "SolarCheck therefore always calculates with the final price including VAT. If the offer doesn’t say, the app shows a warning."
+            ]
+          },
+          {
+            "title": "Will VAT come down again?",
+            "text": [
+              "In the 2026 budget, all proposals for lower VAT on solar systems were rejected. The 2027 draft budget is before parliament – whether anything changes is open."
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "title": "Registration with the DGEG",
+        "summary": "Which system needs which registration.",
+        "sections": [
+          {
+            "title": "What is required?",
+            "text": [
+              "The legal basis is Decreto-Lei 15/2022 as amended by Decreto-Lei 130/2026.",
+              "Typical home systems of 3 to 15 kWp need a prior notification, the “comunicação prévia”, on the DGEG portal."
+            ]
+          },
+          {
+            "title": "The limits at a glance",
+            "text": ["The 800 W limit has applied since 28 August 2026; before that it was 700 W."],
+            "points": [
+              "Up to 800 W without feed-in: no registration",
+              "Up to 800 W with feed-in: comunicação prévia",
+              "Over 800 W up to 30 kW: comunicação prévia",
+              "Over 30 kW up to 1 MW: registo prévio and certificado de exploração",
+              "Over 1 MW: production and operating licence"
+            ]
+          },
+          {
+            "title": "What does that mean for your offer?",
+            "text": [
+              "A good offer includes the registration. If it is missing from what’s included, SolarCheck shows a warning. The grid operator on the mainland is E-REDES."
+            ]
+          }
+        ]
+      },
+      "surplus": {
+        "title": "Selling surplus power",
+        "summary": "Why power you use yourself is worth more than power you sell.",
+        "sections": [
+          {
+            "title": "No net metering",
+            "text": [
+              "In Portugal, surplus power is not offset against your own consumption. It is sold at a freely negotiated price – fixed or linked to the wholesale price (OMIE).",
+              "That’s why every kWh you use yourself is worth much more than one you sell."
+            ]
+          },
+          {
+            "title": "What is paid?",
+            "text": [
+              "SolarCheck calculates with €0.03 per kWh. You can change the value in your household."
+            ],
+            "points": [
+              "Goldenergy: fixed €0.03 per kWh for systems up to 10 kW, only for its own electricity customers",
+              "DECO community: fixed about €0.035 to €0.039, linked to the wholesale price about €0.005 to €0.009 per kWh"
+            ]
+          },
+          {
+            "title": "Obligations",
+            "text": [
+              "Under Lei 29/2026, ERSE is to provide a free comparison tool for buyers. You can keep your electricity supplier and sell the surplus to another one."
+            ],
+            "points": [
+              "The meter must measure in both directions; the grid operator pays for it.",
+              "From 4 kW, telecontagem is mandatory; you pay for it.",
+              "An activity must be registered with the tax office (início de atividade).",
+              "Income from surplus up to €1,000 a year is exempt from IRS; the VAT and registration obligations remain."
+            ]
+          }
+        ]
+      },
+      "subsidies": {
+        "title": "Subsidies",
+        "summary": "What is currently available – and what isn’t.",
+        "sections": [
+          {
+            "title": "No open subsidy at the moment",
+            "text": [
+              "The “Edifícios + Sustentáveis” programme has ended; no new phase has been announced.",
+              "The second phase of E-Lar is closed to new applications.",
+              "A new voucher programme for solar systems with batteries was announced in January 2026. In July 2026 a start this year was described as unlikely."
+            ]
+          },
+          {
+            "title": "Taxes",
+            "text": ["There is no IRS tax deduction for solar systems."]
+          },
+          {
+            "title": "In SolarCheck",
+            "text": [
+              "Subsidies are not included. Calculate with the full price – if something does come along, all the better."
+            ]
+          }
+        ]
+      },
+      "battery": {
+        "title": "Battery: yes or no?",
+        "summary": "When a battery pays off and how big it should be.",
+        "sections": [
+          {
+            "title": "What a battery does",
+            "text": [
+              "A battery saves solar power from the day for the evening. You use more of your own power and buy less from the grid.",
+              "About 10 % is lost when charging and discharging."
+            ]
+          },
+          {
+            "title": "What it costs",
+            "text": [
+              "A battery adds about €2,000 to €4,000 to the price of a system. List prices of one product range: €4,180 for 5 kWh, €6,410 for 10 kWh and €8,828 for 15 kWh – small batteries cost more per kWh."
+            ]
+          },
+          {
+            "title": "The right size",
+            "text": [
+              "A battery only pays off up to the size of your typical daily surplus or night consumption. If it is bigger, you pay for capacity that never gets charged.",
+              "What matters is the usable capacity, not the nominal one. SolarCheck checks every offer and shows a warning if the battery is too big."
+            ]
+          }
+        ]
+      },
+      "algarve": {
+        "title": "Algarve specifics",
+        "summary": "Sun, Saharan dust, salty air and wind.",
+        "sections": [
+          {
+            "title": "Plenty of sun",
+            "text": [
+              "The Algarve has more than 3,000 hours of sunshine a year. About 1,400 to 1,700 kWh per kWp a year is realistic; SolarCheck uses 1,600 kWh for south-facing roofs.",
+              "Heat lowers the yield slightly. How much is shown by the temperature coefficient in the panel’s data sheet."
+            ]
+          },
+          {
+            "title": "Saharan dust",
+            "text": [
+              "Dust from the Sahara can settle on the panels. Regular cleaning is part of it – ask whether cleaning or maintenance is included and what it costs."
+            ]
+          },
+          {
+            "title": "Salty air on the coast",
+            "text": [
+              "If you live less than 1 km from the sea, the panels should be certified for salt mist (IEC 61701). The mounting system should be corrosion-resistant, for example stainless steel or anodised aluminium."
+            ]
+          },
+          {
+            "title": "Wind",
+            "text": ["In exposed locations, ask about the structural design and fixings."]
+          }
+        ]
+      }
+    },
+    "questions": {
+      "title": "Questions for the installer",
+      "summary": "Twelve questions to ask before you sign.",
+      "intro": "Take the list to the meeting or send it to the installer beforehand.",
+      "share": "Share questions",
+      "copy": "Copy",
+      "copied": "Copied",
+      "print": "Print",
+      "shareTitle": "Questions for the solar installer",
+      "items": [
+        "Does the price include 23 % VAT?",
+        "Which panels, which inverter, which battery – exact model and usable kWh?",
+        "What is the expected annual production in kWh, and how was it calculated (direction, shade)?",
+        "Are DGEG registration, meter or telecontagem and the meter cabinet adaptation included?",
+        "Which warranties are there (product, performance, inverter, battery), and how long do you yourselves guarantee the installation?",
+        "Who takes care of a fault, and how quickly?",
+        "How high is the down payment, and when is the rest due?",
+        "Are cleaning or maintenance included, and what do they cost?",
+        "Do the panels have salt-mist certification (IEC 61701), and what is the mounting system made of?",
+        "Do you help with selling the surplus (buyers, registering with the tax office)?",
+        "Does the battery work as backup power during an outage?",
+        "Is a monitoring app included?"
+      ]
+    },
+    "installers": {
+      "title": "Installers in the Algarve",
+      "summary": "A starting list – for orientation, not a recommendation.",
+      "disclaimer": "For orientation, not a recommendation. The list is not complete; check the details before using them. You can enter any installer freely when adding an offer.",
+      "area": "Area",
+      "website": "Website",
+      "nationalTitle": "Nationwide",
+      "nationalText": "Usually combined with their own electricity contract: {{list}}. Broker platform: {{broker}}.",
+      "notes": {
+        "sevenSkills": "Free site visit and quote.",
+        "tecnisul": "Homes and businesses, own teams.",
+        "voltaicos": "Panels, batteries, carports, wallboxes, off-grid; speaks DE, EN, NL, FR and PT.",
+        "visky": "33 years in the Algarve; solar, heat pumps, air-con.",
+        "solarAlgarve": "Batteries available.",
+        "solartec": "Batteries available.",
+        "sunlift": "Mostly smaller systems.",
+        "algarveSeasons": "Installation and service.",
+        "dsClimaservice": "Mainly air-con and heat pumps, also solar."
+      }
+    }
   },
   "settings": {
     "title": "Settings",
@@ -215,7 +436,10 @@
     "cycles": "cycles",
     "perKwh": "per kWh",
     "yearCount_one": "{{value}} year",
-    "yearCount_other": "{{value}} years"
+    "yearCount_other": "{{value}} years",
+    "percentPerYear": "%/year",
+    "eurPerYear": "€/year",
+    "perYear": "/year"
   },
   "wizard": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -370,7 +594,8 @@
     "complete": "Add details",
     "edit": "Edit",
     "delete": "Delete",
-    "deleteConfirm": "Really delete this offer?"
+    "deleteConfirm": "Really delete this offer?",
+    "expertTitle": "For experts"
   },
   "metrics": {
     "grossPrice": "Final price",
@@ -405,6 +630,270 @@
     "pricePerKwpNoBatteryInfo": "Removes the battery so you can compare the price of the solar system itself with offers without a battery.",
     "pricePerBatteryKwh": "Price per kWh of battery",
     "pricePerBatteryKwhInfo": "Battery price divided by its usable capacity. Larger batteries are usually cheaper per kWh.",
-    "estimatedBattery": "Battery price estimated because the offer doesn’t list it separately."
+    "estimatedBattery": "Battery price estimated because the offer doesn’t list it separately.",
+    "npv": "Net present value",
+    "npvInfo": "All future income and costs, discounted at {{rate}} a year, minus the purchase price. Positive means the system also beats an investment at this interest rate.",
+    "selfConsumptionRate": "Self-consumption rate",
+    "selfConsumptionRateInfo": "Share of the production you use yourself.",
+    "batteryLosses": "Battery losses",
+    "gridImport": "Still bought from the grid"
+  },
+  "score": {
+    "title": "Overall rating",
+    "outOf": "of 100",
+    "short": "{{score}}/100",
+    "ringLabel": "{{score}} of 100 points, {{band}}",
+    "band": {
+      "good": "Good",
+      "warn": "With reservations",
+      "bad": "Critical"
+    },
+    "bandText": {
+      "good": "– a well-rounded offer.",
+      "warn": "– a few points need clarifying.",
+      "bad": "– better not sign it like this."
+    },
+    "penaltyNote": "{{weighted}} points from the categories, minus {{penalty}} points for warnings.",
+    "category": {
+      "price": "Price/performance",
+      "economics": "Value for money",
+      "components": "Components",
+      "warranties": "Warranties",
+      "scope": "What’s included",
+      "fit": "Fit for your household"
+    }
+  },
+  "flags": {
+    "title": "Warnings",
+    "important": "Important",
+    "count_one": "{{count}} warning",
+    "count_other": "{{count}} warnings",
+    "sectionTitle": "What to look out for",
+    "sectionText_one": "One point should be clarified before you sign.",
+    "sectionText_other": "{{count}} points should be clarified before you sign.",
+    "none": "Nothing unusual found. Still go through the question list in Knowledge.",
+    "vatUnknown": {
+      "title": "VAT not stated",
+      "text": "The offer doesn’t say whether VAT is included. The real price could be up to 23 % higher.",
+      "short": "no information on VAT"
+    },
+    "expired": {
+      "title": "Offer expired",
+      "text": "The offer has expired. Ask for the price and availability to be confirmed again.",
+      "short": "an expired offer"
+    },
+    "claimedYieldTooHigh": {
+      "title": "Yield claim too high",
+      "text": "The installer assumes {{value}} kWh per kWp. More than {{max}} is hardly realistic in the Algarve – ask how the figure was calculated.",
+      "short": "a yield claim that is too high"
+    },
+    "priceAboveMarket": {
+      "title": "Price above the usual range",
+      "text": "Without the battery the system costs {{value}} per kWp – usual is up to about {{max}}. Ask what explains the price.",
+      "short": "a price above the market"
+    },
+    "priceBelowMarket": {
+      "title": "Unusually cheap",
+      "text": "Without the battery it’s {{value}} per kWp – usual is from about {{min}}. Check that installation, registration and accessories are really included.",
+      "short": "an unusually low price"
+    },
+    "downPaymentHigh": {
+      "title": "High down payment",
+      "text": "{{value}} is due up front – more than {{max}} is unusual. Better to pay as the work progresses.",
+      "short": "a high down payment"
+    },
+    "dgegMissing": {
+      "title": "DGEG registration not included",
+      "text": "Registering the system (comunicação prévia) is mandatory. Clarify whether the installer takes care of it.",
+      "short": "no DGEG registration"
+    },
+    "telecontagemMissing": {
+      "title": "Telecontagem not included",
+      "text": "From {{kw}} kW a meter with telecontagem is mandatory, and you pay for it. Ask whether it is included.",
+      "short": "no telecontagem"
+    },
+    "installerWarrantyMissing": {
+      "title": "No installation warranty stated",
+      "text": "How long is the installer itself liable for the installation? At least {{min}} years is usual.",
+      "short": "no installation warranty stated"
+    },
+    "installerWarrantyShort": {
+      "title": "Short installation warranty",
+      "text": "The installation warranty is under {{min}} years (stated: {{value}}).",
+      "short": "a short installation warranty"
+    },
+    "inverterWarrantyShort": {
+      "title": "Short inverter warranty",
+      "text": "The inverter has less than {{min}} years of warranty (stated: {{value}}). It is the part most likely to fail.",
+      "short": "a short inverter warranty"
+    },
+    "saltMistMissing": {
+      "title": "Salty air: certification missing",
+      "text": "You live close to the sea. The panels should be certified for salt mist (IEC 61701) – the offer says nothing about it.",
+      "short": "no salt-mist certification"
+    },
+    "batteryOversized": {
+      "title": "Battery probably too big",
+      "text": "{{value}} kWh usable – about {{useful}} kWh would make sense for your household. You pay for the rest without using it daily.",
+      "short": "an oversized battery"
+    }
+  },
+  "verdict": {
+    "label": "Ahead in the comparison",
+    "lead_zero": "It shares the top spot with {{score}} of 100 points.",
+    "lead_one": "It leads with {{score}} of 100 points – {{count}} point ahead of the next offer.",
+    "lead_other": "It leads with {{score}} of 100 points – {{count}} points ahead of the next offer.",
+    "strengths": "Its strengths: {{list}}.",
+    "strength": {
+      "profit25": "the highest profit after 25 years",
+      "payback": "the fastest payback",
+      "perKwpNoBattery": "the best price per kWp",
+      "gross": "the lowest final price",
+      "autarky": "the highest self-sufficiency",
+      "lcoe": "the lowest cost per kWh of solar power",
+      "wInstaller": "the longest installation warranty",
+      "wInverter": "the longest inverter warranty",
+      "wModule": "the longest panel warranty"
+    },
+    "economic_zero": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}).",
+    "economic_one": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}) – but has {{count}} warning.",
+    "economic_other": "On numbers alone, {{name}} earns the most after 25 years ({{profit}}) – but has {{count}} warnings.",
+    "bestFlags": "Clarify before signing: {{list}}.",
+    "other": "Watch out with {{name}}: {{list}}."
+  },
+  "report": {
+    "open": "View report",
+    "title": "Comparison of your solar offers",
+    "print": "Print or save as PDF",
+    "created": "Created on {{date}}",
+    "household": "Household: {{consumption}} kWh a year, electricity price {{price}} per kWh, {{share}} during the day.",
+    "empty": "The report needs at least one offer in the comparison.",
+    "flagsTitle": "Warnings per offer",
+    "noFlags": "Nothing unusual.",
+    "assumptionsTitle": "Basis of the calculation",
+    "assumptions": "Yield {{yield}} kWh per kWp facing south, electricity price increase {{increase}} a year, surplus {{feedIn}} per kWh, {{years}} years considered, no subsidies."
+  },
+  "expert": {
+    "showFormulas": "View assumptions and formulas",
+    "switch": "Expert mode",
+    "switchHint": "Shows all assumptions and formulas plus additional figures. Every value can be changed.",
+    "title": "Assumptions and formulas",
+    "description": "All values SolarCheck calculates with. Changes apply to every offer straight away.",
+    "ownValues_one": "{{count}} custom value",
+    "ownValues_other": "{{count}} custom values",
+    "allDefault": "All values are at their defaults.",
+    "resetAll": "Reset everything to defaults",
+    "reset": "Reset",
+    "default": "Default: {{value}}",
+    "assumption": "Assumption",
+    "fromKnowledge": "Research",
+    "section": {
+      "yield": "Yield",
+      "selfConsumption": "Self-consumption and battery",
+      "economics": "Value for money",
+      "flags": "Thresholds for warnings",
+      "weights": "Rating weights"
+    },
+    "field": {
+      "specificYield": "Yield facing south",
+      "orientation": {
+        "south": "Factor south",
+        "southeastSouthwest": "Factor south-east or south-west",
+        "eastWest": "Factor east and west",
+        "flat": "Factor flat roof"
+      },
+      "shading": {
+        "light": "Factor a little shade",
+        "heavy": "Factor a lot of shade"
+      },
+      "degradation": "Panel output loss",
+      "simultaneity": "Simultaneity",
+      "batteryEfficiency": "Battery efficiency",
+      "cycles": "Battery full cycles",
+      "priceIncrease": "Electricity price increase",
+      "maintenance": "Maintenance and cleaning",
+      "inverterYear": "Inverter replaced after",
+      "inverterCost": "Inverter replacement cost",
+      "discountRate": "Discount rate",
+      "years": "Period considered",
+      "marketMin": "Market range from",
+      "marketMax": "Market range up to",
+      "yieldMax": "Yield claim at most",
+      "downPaymentMax": "Down payment at most",
+      "installerMin": "Installation warranty at least",
+      "inverterMin": "Inverter warranty at least",
+      "telecontagem": "Telecontagem from",
+      "batteryTolerance": "Battery margin"
+    },
+    "weightsText": "How much each category counts in the overall rating. The values are converted to 100 %.",
+    "weightShare": "Share: {{share}}",
+    "formulasTitle": "Formulas",
+    "formulasText": "How SolarCheck calculates – deliberately simple so every step stays clear.",
+    "formula": {
+      "production": {
+        "title": "Expected production",
+        "formula": "Production = kWp × yield × direction factor × shade factor",
+        "text": "From the second year on, production falls each year by the panel output loss."
+      },
+      "direct": {
+        "title": "Used directly",
+        "formula": "Direct = minimum(production × simultaneity; consumption × daytime share)",
+        "text": "Only part of the solar power is produced exactly when the house needs electricity."
+      },
+      "battery": {
+        "title": "Used via the battery",
+        "formula": "Battery = minimum(usable kWh × efficiency × full cycles; surplus × efficiency; night consumption)",
+        "text": "The battery can’t deliver more than it can charge, than is left over or than is needed at night."
+      },
+      "feedIn": {
+        "title": "Sold to the grid",
+        "formula": "Feed-in = production − direct − charged into the battery",
+        "text": "Whatever is left is sold at the price for surplus power."
+      },
+      "savings": {
+        "title": "Savings per year",
+        "formula": "Savings = (direct + battery) × electricity price + feed-in × surplus price − maintenance",
+        "text": "The electricity price rises every year by the assumed increase."
+      },
+      "payback": {
+        "title": "Payback and profit",
+        "formula": "Profit after n years = sum of savings − purchase price − inverter replacement",
+        "text": "Payback is the moment the profit turns positive for the first time."
+      },
+      "lcoe": {
+        "title": "Cost per kWh of solar power",
+        "formula": "Cost per kWh = discounted costs ÷ discounted production",
+        "text": "Costs are purchase price, maintenance and inverter replacement, each converted to today’s value with the discount rate."
+      },
+      "batterySize": {
+        "title": "Sensible battery size",
+        "formula": "Sensible = minimum(surplus; night consumption) ÷ 365",
+        "text": "A battery only pays off up to the size of the typical daily surplus or night consumption. If it exceeds that by more than the margin, a warning appears."
+      },
+      "score": {
+        "title": "Overall rating",
+        "formula": "Rating = weighted average of the categories − 6 per important warning − 3 per other warning",
+        "text": "Price: lower end of the market range 100, upper end 50 points. Value for money: payback up to 6 years 100, from 20 years 0 points. Components: known brand 100, other 60, not stated 30. Warranties: measured against the guide values. What’s included: share of items included (without wallbox). Fit: self-sufficiency and self-consumption, minus an allowance for an oversized battery."
+      }
+    }
+  },
+  "backup": {
+    "title": "Back up and transfer data",
+    "text": "Save your household, offers, attachments and custom values as a file – for example to move them to another device.",
+    "export": "Export data",
+    "import": "Import data",
+    "replace": "Replace data",
+    "exported": "The backup has been created.",
+    "imported_one": "Import complete: {{count}} offer.",
+    "imported_other": "Import complete: {{count}} offers.",
+    "confirm_one": "The file contains {{count}} offer. It replaces your household and all {{current}} offers on this device.",
+    "confirm_other": "The file contains {{count}} offers. It replaces your household and all {{current}} offers on this device.",
+    "error": {
+      "invalidJson": "The file can’t be read. Choose a backup exported from SolarCheck.",
+      "wrongFormat": "This isn’t a SolarCheck backup. Choose a file created with “Export data”.",
+      "newerVersion": "The backup comes from a newer app version. Update SolarCheck and try again.",
+      "invalidData": "The backup is incomplete. Export the data on the other device again.",
+      "exportFailed": "The backup couldn’t be created. Please try again."
+    }
   }
 }

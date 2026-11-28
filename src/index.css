@@ -38,6 +38,11 @@
   --color-sea: var(--sc-sea);
   --color-coral: var(--sc-coral);
   --color-sun: var(--sc-sun);
+  /* Ampel – nur für Bewertungen */
+  --color-good: var(--sc-good);
+  --color-warn: var(--sc-warn);
+  --color-bad: var(--sc-bad);
+  --color-neutral: var(--sc-neutral);
 
   --shadow-card:
     0 1px 0 rgb(11 27 47 / 0.04), 0 1px 2px rgb(11 27 47 / 0.05),
@@ -66,6 +71,15 @@
   --sc-sea: #1f5f9a; /* zweite Datenfarbe */
   --sc-coral: #e8455a;
   --sc-sun: #ffb347;
+  /* Ampel (WCAG AA ≥ 4,5:1 auf surface und canvas – per Test geprüft) */
+  --sc-good: #1b7340;
+  --sc-warn: #8f5300;
+  --sc-bad: #c0283e;
+  --sc-neutral: #a3afbf; /* grauer Ring vor dem Füllen (dekorativ) */
+  /* Ampel auf dunklen Markenflächen (Navy) – in beiden Modi gleich */
+  --sc-good-on-dark: #4cc38a;
+  --sc-warn-on-dark: #f2b84b;
+  --sc-bad-on-dark: #ff7a87;
   color-scheme: light;
 }
 
@@ -85,6 +99,10 @@
   --sc-sea: #5b9bd5;
   --sc-coral: #ff6b7a;
   --sc-sun: #ffb347;
+  --sc-good: #4cc38a;
+  --sc-warn: #f2b84b;
+  --sc-bad: #ff7a87;
+  --sc-neutral: #3a5170;
   --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
   --shadow-lift: 0 24px 48px -20px rgb(0 0 0 / 0.6);
   color-scheme: dark;
@@ -242,5 +260,58 @@
 @keyframes sc-shimmer {
   to {
     transform: translateX(100%);
+  }
+}
+
+/* Drucken / PDF (Bericht, Fragenliste): A4, exakte Farben, immer die helle Fassung */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  :root,
+  .dark {
+    --sc-canvas: #f1f4f8;
+    --sc-surface: #ffffff;
+    --sc-surface-muted: #e9eef4;
+    --sc-ink: #0b1b2f;
+    --sc-ink-muted: #526178;
+    --sc-line: #dce3ec;
+    --sc-accent: #ff9f43;
+    --sc-accent-strong: #a8460c;
+    --sc-accent-soft: #fff1de;
+    --sc-accent-ink: #7a3006;
+    --sc-navy: #0a1f38;
+    --sc-navy-deep: #06142a;
+    --sc-sea: #1f5f9a;
+    --sc-coral: #e8455a;
+    --sc-sun: #ffb347;
+    --sc-good: #1b7340;
+    --sc-warn: #8f5300;
+    --sc-bad: #c0283e;
+    --sc-neutral: #a3afbf;
+    --sc-good-on-dark: #4cc38a;
+    --sc-warn-on-dark: #f2b84b;
+    --sc-bad-on-dark: #ff7a87;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* Die Startlogik setzt color-scheme direkt am <html> – im Druck immer hell (auch der Seitenrand). */
+  html {
+    color-scheme: light !important;
+  }
+  /* Körnung wird im PDF als Bild gerastert – im Druck weglassen (kleinere Datei, ruhigeres Bild). */
+  .grain::after {
+    display: none !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #sc-splash {
+    display: none !important;
   }
 }

@@ -171,13 +171,234 @@
     "perKwpText": "Endpreis geteilt durch die Leistung der Anlage. Ein Speicher hebt den Wert an.",
     "today": "Heute",
     "yearShort": "J. {{year}}",
-    "afterYears": "Nach {{year}} Jahren"
+    "afterYears": "Nach {{year}} Jahren",
+    "groupRating": "Bewertung"
   },
   "knowledge": {
-    "title": "Wissen & Hilfe",
-    "description": "Kurze Erklärungen zu IVA, Anmeldung, Verkauf von Überschuss, Förderungen, Speichern und Besonderheiten der Algarve.",
+    "title": "Wissen und Hilfe",
+    "description": "Kurze Erklärungen rund um Solaranlagen in der Algarve – mit Quellen.",
     "asOf": "Stand: {{date}}",
-    "disclaimer": "Allgemeine Informationen, keine Rechts- oder Steuerberatung. Bitte beim Anbieter bzw. Steuerberater bestätigen."
+    "disclaimer": "Allgemeine Informationen, keine Rechts- oder Steuerberatung. Bitte beim Anbieter bzw. Steuerberater bestätigen.",
+    "topicsTitle": "Themen",
+    "helpersTitle": "Hilfen",
+    "sources": "Quellen",
+    "back": "Alle Themen",
+    "topics": {
+      "vat": {
+        "title": "IVA – die Mehrwertsteuer",
+        "summary": "Warum Netto- und Bruttopreise so verschieden sind.",
+        "sections": [
+          {
+            "title": "Was gilt heute?",
+            "text": [
+              "Seit dem 1. Juli 2025 gilt auf dem Festland – also auch in der Algarve – für Lieferung und Montage von Solaranlagen wieder der normale Satz von 23 %.",
+              "Von Juli 2022 bis Juni 2025 galten vorübergehend 6 %. Deshalb erzählen Bekannte oder ältere Angebote oft noch von niedrigeren Preisen."
+            ]
+          },
+          {
+            "title": "Netto oder brutto?",
+            "text": [
+              "Viele Angebote nennen Preise ohne IVA. Ein Angebot über 14.800 € zzgl. 23 % kostet in Wahrheit 18.204 € – mehr als ein Angebot über 17.000 € inklusive IVA.",
+              "SolarCheck rechnet deshalb immer mit dem Endpreis inklusive IVA. Fehlt im Angebot die Angabe, zeigt die App einen Hinweis."
+            ]
+          },
+          {
+            "title": "Wird die IVA wieder gesenkt?",
+            "text": [
+              "Im Haushalt 2026 wurden alle Anträge auf eine niedrigere IVA für Solaranlagen abgelehnt. Der Entwurf für 2027 liegt dem Parlament vor – ob sich etwas ändert, ist offen."
+            ]
+          }
+        ]
+      },
+      "registration": {
+        "title": "Anmeldung bei der DGEG",
+        "summary": "Welche Anlage wie angemeldet werden muss.",
+        "sections": [
+          {
+            "title": "Was ist nötig?",
+            "text": [
+              "Rechtsgrundlage ist das Decreto-Lei 15/2022 in der Fassung des Decreto-Lei 130/2026.",
+              "Typische Hausanlagen mit 3 bis 15 kWp brauchen eine Voranmeldung, die „comunicação prévia“, im Portal der DGEG."
+            ]
+          },
+          {
+            "title": "Die Grenzen im Überblick",
+            "text": ["Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."],
+            "points": [
+              "Bis 800 W ohne Einspeisung: keine Anmeldung",
+              "Bis 800 W mit Einspeisung: comunicação prévia",
+              "Über 800 W bis 30 kW: comunicação prévia",
+              "Über 30 kW bis 1 MW: registo prévio und certificado de exploração",
+              "Über 1 MW: Produktions- und Betriebslizenz"
+            ]
+          },
+          {
+            "title": "Was heißt das für dein Angebot?",
+            "text": [
+              "Ein gutes Angebot enthält die Anmeldung. Fehlt sie im Leistungsumfang, zeigt SolarCheck einen Hinweis. Netzbetreiber auf dem Festland ist E-REDES."
+            ]
+          }
+        ]
+      },
+      "surplus": {
+        "title": "Überschuss verkaufen",
+        "summary": "Warum selbst genutzter Strom mehr wert ist als verkaufter.",
+        "sections": [
+          {
+            "title": "Kein Net-Metering",
+            "text": [
+              "In Portugal wird Überschuss nicht mit dem eigenen Verbrauch verrechnet. Er wird zu einem frei verhandelten Preis verkauft – fest oder an den Großhandelspreis (OMIE) gekoppelt.",
+              "Deshalb ist jede kWh, die du selbst nutzt, viel mehr wert als eine verkaufte."
+            ]
+          },
+          {
+            "title": "Was wird gezahlt?",
+            "text": [
+              "SolarCheck rechnet mit 0,03 € pro kWh. Den Wert kannst du im Haushalt ändern."
+            ],
+            "points": [
+              "Goldenergy: fest 0,03 € pro kWh für Anlagen bis 10 kW, nur für eigene Stromkunden",
+              "DECO-Community: fest etwa 0,035 bis 0,039 €, an den Großhandel gekoppelt etwa 0,005 bis 0,009 € pro kWh"
+            ]
+          },
+          {
+            "title": "Pflichten",
+            "text": [
+              "Laut Lei 29/2026 soll die ERSE ein kostenloses Vergleichstool für Aufkäufer bereitstellen. Du kannst deinen Stromanbieter behalten und den Überschuss an einen anderen verkaufen."
+            ],
+            "points": [
+              "Der Zähler muss in beide Richtungen messen; die Kosten trägt der Netzbetreiber.",
+              "Ab 4 kW ist Telecontagem Pflicht; die Kosten trägst du.",
+              "Beim Finanzamt muss eine Tätigkeit angemeldet werden (início de atividade).",
+              "Einkünfte aus Überschuss bis 1.000 € im Jahr sind von der IRS befreit; die Pflichten zu IVA und Anmeldung bleiben."
+            ]
+          }
+        ]
+      },
+      "subsidies": {
+        "title": "Förderungen",
+        "summary": "Was es aktuell gibt – und was nicht.",
+        "sections": [
+          {
+            "title": "Aktuell keine offene Förderung",
+            "text": [
+              "Das Programm „Edifícios + Sustentáveis“ ist beendet, eine neue Phase ist nicht angekündigt.",
+              "Die zweite Phase von E-Lar ist für neue Anträge geschlossen.",
+              "Ein neues Gutschein-Programm für Solaranlagen mit Speicher wurde im Januar 2026 angekündigt. Im Juli 2026 hieß es, ein Start in diesem Jahr sei unwahrscheinlich."
+            ]
+          },
+          {
+            "title": "Steuern",
+            "text": ["Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."]
+          },
+          {
+            "title": "In SolarCheck",
+            "text": [
+              "Förderungen werden nicht eingerechnet. Rechne mit dem vollen Preis – kommt doch etwas dazu, umso besser."
+            ]
+          }
+        ]
+      },
+      "battery": {
+        "title": "Speicher: ja oder nein?",
+        "summary": "Wann sich ein Batteriespeicher lohnt und wie groß er sein sollte.",
+        "sections": [
+          {
+            "title": "Was ein Speicher bringt",
+            "text": [
+              "Ein Speicher hebt Solarstrom vom Tag für den Abend auf. So nutzt du mehr eigenen Strom und kaufst weniger aus dem Netz.",
+              "Rund 10 % gehen beim Laden und Entladen verloren."
+            ]
+          },
+          {
+            "title": "Was er kostet",
+            "text": [
+              "Ein Speicher erhöht den Preis einer Anlage um etwa 2.000 bis 4.000 €. Listenpreise einer Produktreihe: 4.180 € für 5 kWh, 6.410 € für 10 kWh und 8.828 € für 15 kWh – kleine Speicher sind pro kWh teurer."
+            ]
+          },
+          {
+            "title": "Die richtige Größe",
+            "text": [
+              "Ein Speicher lohnt sich nur bis zur Größe deines typischen täglichen Überschusses bzw. Nachtverbrauchs. Ist er größer, bezahlst du Kapazität, die nie geladen wird.",
+              "Entscheidend ist die nutzbare Kapazität, nicht die Nennkapazität. SolarCheck rechnet für jedes Angebot nach und zeigt einen Hinweis, wenn der Speicher zu groß ist."
+            ]
+          }
+        ]
+      },
+      "algarve": {
+        "title": "Besonderheiten der Algarve",
+        "summary": "Sonne, Saharastaub, Salzluft und Wind.",
+        "sections": [
+          {
+            "title": "Viel Sonne",
+            "text": [
+              "Die Algarve hat über 3.000 Sonnenstunden im Jahr. Realistisch sind etwa 1.400 bis 1.700 kWh pro kWp und Jahr; SolarCheck rechnet bei Südausrichtung mit 1.600 kWh.",
+              "Hitze senkt den Ertrag leicht. Wie stark, verrät der Temperaturkoeffizient im Datenblatt der Module."
+            ]
+          },
+          {
+            "title": "Saharastaub",
+            "text": [
+              "Staub aus der Sahara kann sich auf den Modulen ablagern. Regelmäßiges Reinigen gehört dazu – frag, ob Reinigung oder Wartung enthalten ist und was sie kostet."
+            ]
+          },
+          {
+            "title": "Salzluft an der Küste",
+            "text": [
+              "Wohnst du weniger als 1 km vom Meer entfernt, sollten die Module für Salznebel zertifiziert sein (IEC 61701). Die Unterkonstruktion sollte korrosionsfest sein, etwa aus Edelstahl oder eloxiertem Aluminium."
+            ]
+          },
+          {
+            "title": "Wind",
+            "text": ["In exponierten Lagen nach Statik und Befestigung fragen."]
+          }
+        ]
+      }
+    },
+    "questions": {
+      "title": "Fragen an den Anbieter",
+      "summary": "Zwölf Fragen, die du vor der Unterschrift stellen solltest.",
+      "intro": "Nimm die Liste mit ins Gespräch oder schick sie dem Anbieter vorab.",
+      "share": "Fragen teilen",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "print": "Drucken",
+      "shareTitle": "Fragen an den Solar-Anbieter",
+      "items": [
+        "Ist der Preis inklusive 23 % IVA?",
+        "Welche Module, welcher Wechselrichter, welcher Speicher – genaues Modell und nutzbare kWh?",
+        "Wie hoch ist die erwartete Jahresproduktion in kWh, und wie wurde sie berechnet (Ausrichtung, Schatten)?",
+        "Sind DGEG-Anmeldung, Zähler bzw. Telecontagem und die Anpassung des Zählerschranks enthalten?",
+        "Welche Garantien gibt es (Produkt, Leistung, Wechselrichter, Speicher), und wie lange garantiert ihr selbst auf die Montage?",
+        "Wer kümmert sich bei einem Defekt, und wie schnell?",
+        "Wie hoch ist die Anzahlung, und wann wird der Rest fällig?",
+        "Sind Reinigung oder Wartung enthalten, und was kosten sie?",
+        "Haben die Module eine Salznebel-Zertifizierung (IEC 61701), und woraus ist die Unterkonstruktion?",
+        "Helft ihr beim Verkauf des Überschusses (Aufkäufer, Anmeldung beim Finanzamt)?",
+        "Funktioniert der Speicher als Notstrom bei Stromausfall?",
+        "Ist eine Monitoring-App enthalten?"
+      ]
+    },
+    "installers": {
+      "title": "Anbieter in der Algarve",
+      "summary": "Eine Startliste – Orientierung, keine Empfehlung.",
+      "disclaimer": "Orientierung, keine Empfehlung. Die Liste ist nicht vollständig; prüf die Angaben vor der Nutzung. Beim Erfassen kannst du jeden Anbieter frei eintragen.",
+      "area": "Gebiet",
+      "website": "Webseite",
+      "nationalTitle": "Landesweit",
+      "nationalText": "Meist mit eigenem Stromvertrag kombiniert: {{list}}. Vermittlungsplattform: {{broker}}.",
+      "notes": {
+        "sevenSkills": "Kostenlose Besichtigung und Angebot.",
+        "tecnisul": "Wohnhäuser und Firmen, eigene Teams.",
+        "voltaicos": "Module, Speicher, Carports, Wallbox, Inselanlagen; spricht DE, EN, NL, FR und PT.",
+        "visky": "Seit 33 Jahren in der Algarve; Solar, Wärmepumpen, Klima.",
+        "solarAlgarve": "Speicher im Angebot.",
+        "solartec": "Speicher im Angebot.",
+        "sunlift": "Eher kleinere Anlagen.",
+        "algarveSeasons": "Installation und Service.",
+        "dsClimaservice": "Vor allem Klima und Wärmepumpen, auch Solar."
+      }
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -215,7 +436,10 @@
     "cycles": "Zyklen",
     "perKwh": "pro kWh",
     "yearCount_one": "{{value}} Jahr",
-    "yearCount_other": "{{value}} Jahre"
+    "yearCount_other": "{{value}} Jahre",
+    "percentPerYear": "%/Jahr",
+    "eurPerYear": "€/Jahr",
+    "perYear": "/Jahr"
   },
   "wizard": {
     "stepOf": "Schritt {{step}} von {{total}}",
@@ -370,7 +594,8 @@
     "complete": "Angaben ergänzen",
     "edit": "Bearbeiten",
     "delete": "Löschen",
-    "deleteConfirm": "Angebot wirklich löschen?"
+    "deleteConfirm": "Angebot wirklich löschen?",
+    "expertTitle": "Für Profis"
   },
   "metrics": {
     "grossPrice": "Endpreis",
@@ -405,6 +630,270 @@
     "pricePerKwpNoBatteryInfo": "Zieht den Speicher ab, damit du den Preis der Solaranlage selbst mit Angeboten ohne Speicher vergleichen kannst.",
     "pricePerBatteryKwh": "Preis pro kWh Speicher",
     "pricePerBatteryKwhInfo": "Speicherpreis geteilt durch die nutzbare Kapazität. Große Speicher sind pro kWh meist günstiger.",
-    "estimatedBattery": "Speicherpreis geschätzt, weil das Angebot ihn nicht einzeln nennt."
+    "estimatedBattery": "Speicherpreis geschätzt, weil das Angebot ihn nicht einzeln nennt.",
+    "npv": "Kapitalwert",
+    "npvInfo": "Alle künftigen Ein- und Ausgaben, abgezinst mit {{rate}} pro Jahr, minus Kaufpreis. Positiv heißt: Die Anlage lohnt sich auch im Vergleich zu einer Geldanlage mit diesem Zins.",
+    "selfConsumptionRate": "Eigenverbrauchsquote",
+    "selfConsumptionRateInfo": "Anteil der Produktion, den du selbst nutzt.",
+    "batteryLosses": "Speicherverluste",
+    "gridImport": "Weiterhin aus dem Netz"
+  },
+  "score": {
+    "title": "Gesamtbewertung",
+    "outOf": "von 100",
+    "short": "{{score}}/100",
+    "ringLabel": "{{score}} von 100 Punkten, {{band}}",
+    "band": {
+      "good": "Gut",
+      "warn": "Mit Einschränkungen",
+      "bad": "Kritisch"
+    },
+    "bandText": {
+      "good": "– ein stimmiges Angebot.",
+      "warn": "– einige Punkte solltest du klären.",
+      "bad": "– so besser nicht unterschreiben."
+    },
+    "penaltyNote": "{{weighted}} Punkte aus den Kategorien, abzüglich {{penalty}} Punkten für Hinweise.",
+    "category": {
+      "price": "Preis/Leistung",
+      "economics": "Wirtschaftlichkeit",
+      "components": "Komponenten",
+      "warranties": "Garantien",
+      "scope": "Leistungsumfang",
+      "fit": "Passung zum Haushalt"
+    }
+  },
+  "flags": {
+    "title": "Hinweise",
+    "important": "Wichtig",
+    "count_one": "{{count}} Hinweis",
+    "count_other": "{{count}} Hinweise",
+    "sectionTitle": "Worauf du achten solltest",
+    "sectionText_one": "Einen Punkt solltest du vor der Unterschrift klären.",
+    "sectionText_other": "{{count}} Punkte solltest du vor der Unterschrift klären.",
+    "none": "Keine Auffälligkeiten gefunden. Geh trotzdem die Fragenliste im Bereich Wissen durch.",
+    "vatUnknown": {
+      "title": "IVA nicht angegeben",
+      "text": "Aus dem Angebot geht nicht hervor, ob die IVA enthalten ist. Der echte Preis kann bis zu 23 % höher sein.",
+      "short": "keine Angabe zur IVA"
+    },
+    "expired": {
+      "title": "Angebot abgelaufen",
+      "text": "Die Gültigkeit ist abgelaufen. Lass dir Preis und Lieferbarkeit neu bestätigen.",
+      "short": "ein abgelaufenes Angebot"
+    },
+    "claimedYieldTooHigh": {
+      "title": "Ertragsangabe zu hoch",
+      "text": "Der Anbieter rechnet mit {{value}} kWh pro kWp. Mehr als {{max}} sind in der Algarve kaum realistisch – frag, wie die Zahl berechnet wurde.",
+      "short": "eine zu hohe Ertragsangabe"
+    },
+    "priceAboveMarket": {
+      "title": "Preis über dem Üblichen",
+      "text": "Ohne Speicher kostet die Anlage {{value}} pro kWp – üblich sind bis etwa {{max}}. Frag, was den Preis erklärt.",
+      "short": "ein Preis über dem Markt"
+    },
+    "priceBelowMarket": {
+      "title": "Auffällig günstig",
+      "text": "Ohne Speicher sind es {{value}} pro kWp – üblich sind ab etwa {{min}}. Prüf, ob Montage, Anmeldung und Zubehör wirklich enthalten sind.",
+      "short": "ein auffällig niedriger Preis"
+    },
+    "downPaymentHigh": {
+      "title": "Hohe Anzahlung",
+      "text": "Verlangt werden {{value}} vorab – mehr als {{max}} ist unüblich. Zahl besser nach Baufortschritt.",
+      "short": "eine hohe Anzahlung"
+    },
+    "dgegMissing": {
+      "title": "DGEG-Anmeldung nicht enthalten",
+      "text": "Die Anmeldung der Anlage (comunicação prévia) ist Pflicht. Klär, ob der Anbieter sie übernimmt.",
+      "short": "keine DGEG-Anmeldung"
+    },
+    "telecontagemMissing": {
+      "title": "Telecontagem nicht enthalten",
+      "text": "Ab {{kw}} kW ist ein Zähler mit Telecontagem Pflicht, die Kosten trägst du. Frag, ob er im Preis enthalten ist.",
+      "short": "keine Telecontagem"
+    },
+    "installerWarrantyMissing": {
+      "title": "Keine Montagegarantie angegeben",
+      "text": "Wie lange haftet der Anbieter selbst für die Montage? Üblich sind mindestens {{min}} Jahre.",
+      "short": "keine Angabe zur Montagegarantie"
+    },
+    "installerWarrantyShort": {
+      "title": "Kurze Montagegarantie",
+      "text": "Die Garantie auf die Montage liegt unter {{min}} Jahren (angegeben: {{value}}).",
+      "short": "eine kurze Montagegarantie"
+    },
+    "inverterWarrantyShort": {
+      "title": "Kurze Wechselrichter-Garantie",
+      "text": "Für den Wechselrichter gibt es weniger als {{min}} Jahre Garantie (angegeben: {{value}}). Er ist das Teil, das am ehesten ausfällt.",
+      "short": "eine kurze Wechselrichter-Garantie"
+    },
+    "saltMistMissing": {
+      "title": "Salzluft: Zertifizierung fehlt",
+      "text": "Du wohnst nah am Meer. Die Module sollten für Salznebel zertifiziert sein (IEC 61701) – im Angebot steht dazu nichts.",
+      "short": "keine Salznebel-Zertifizierung"
+    },
+    "batteryOversized": {
+      "title": "Speicher wohl zu groß",
+      "text": "{{value}} kWh nutzbar – für deinen Haushalt sinnvoll wären etwa {{useful}} kWh. Den Rest bezahlst du, ohne ihn täglich zu nutzen.",
+      "short": "einen zu großen Speicher"
+    }
+  },
+  "verdict": {
+    "label": "Vorne im Vergleich",
+    "lead_zero": "Es liegt mit {{score}} von 100 Punkten gleichauf an der Spitze.",
+    "lead_one": "Es liegt mit {{score}} von 100 Punkten vorne – {{count}} Punkt vor dem nächsten Angebot.",
+    "lead_other": "Es liegt mit {{score}} von 100 Punkten vorne – {{count}} Punkte vor dem nächsten Angebot.",
+    "strengths": "Es überzeugt mit {{list}}.",
+    "strength": {
+      "profit25": "dem höchsten Gewinn nach 25 Jahren",
+      "payback": "der schnellsten Amortisation",
+      "perKwpNoBattery": "dem günstigsten Preis pro kWp",
+      "gross": "dem niedrigsten Endpreis",
+      "autarky": "der höchsten Eigenversorgung",
+      "lcoe": "den niedrigsten Kosten pro kWh Solarstrom",
+      "wInstaller": "der längsten Montagegarantie",
+      "wInverter": "der längsten Wechselrichter-Garantie",
+      "wModule": "der längsten Modulgarantie"
+    },
+    "economic_zero": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten.",
+    "economic_one": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten – hat aber {{count}} Hinweis.",
+    "economic_other": "Rein rechnerisch bringt {{name}} mit {{profit}} nach 25 Jahren am meisten – hat aber {{count}} Hinweise.",
+    "bestFlags": "Vor der Unterschrift klären: {{list}}.",
+    "other": "Achtung bei {{name}}: {{list}}."
+  },
+  "report": {
+    "open": "Bericht ansehen",
+    "title": "Vergleich deiner Solarangebote",
+    "print": "Drucken oder als PDF sichern",
+    "created": "Erstellt am {{date}}",
+    "household": "Haushalt: {{consumption}} kWh im Jahr, Strompreis {{price}} pro kWh, {{share}} tagsüber.",
+    "empty": "Für den Bericht braucht es mindestens ein Angebot im Vergleich.",
+    "flagsTitle": "Hinweise je Angebot",
+    "noFlags": "Keine Auffälligkeiten.",
+    "assumptionsTitle": "Grundlagen der Rechnung",
+    "assumptions": "Ertrag {{yield}} kWh pro kWp bei Südausrichtung, Strompreissteigerung {{increase}} pro Jahr, Überschuss {{feedIn}} pro kWh, Betrachtung über {{years}} Jahre, ohne Förderungen."
+  },
+  "expert": {
+    "showFormulas": "Annahmen und Formeln ansehen",
+    "switch": "Experten-Modus",
+    "switchHint": "Zeigt alle Annahmen und Formeln und weitere Kennzahlen. Alle Werte sind änderbar.",
+    "title": "Annahmen und Formeln",
+    "description": "Alle Werte, mit denen SolarCheck rechnet. Änderungen wirken sofort auf alle Angebote.",
+    "ownValues_one": "{{count}} eigener Wert",
+    "ownValues_other": "{{count}} eigene Werte",
+    "allDefault": "Alle Werte entsprechen dem Standard.",
+    "resetAll": "Alle auf Standard zurücksetzen",
+    "reset": "Zurücksetzen",
+    "default": "Standard: {{value}}",
+    "assumption": "Annahme",
+    "fromKnowledge": "Fachwissen",
+    "section": {
+      "yield": "Ertrag",
+      "selfConsumption": "Eigenverbrauch und Speicher",
+      "economics": "Wirtschaftlichkeit",
+      "flags": "Schwellen für Hinweise",
+      "weights": "Gewichtung der Bewertung"
+    },
+    "field": {
+      "specificYield": "Ertrag bei Südausrichtung",
+      "orientation": {
+        "south": "Faktor Süden",
+        "southeastSouthwest": "Faktor Südost oder Südwest",
+        "eastWest": "Faktor Osten und Westen",
+        "flat": "Faktor Flachdach"
+      },
+      "shading": {
+        "light": "Faktor etwas Schatten",
+        "heavy": "Faktor viel Schatten"
+      },
+      "degradation": "Leistungsverlust der Module",
+      "simultaneity": "Gleichzeitigkeit",
+      "batteryEfficiency": "Wirkungsgrad des Speichers",
+      "cycles": "Vollzyklen des Speichers",
+      "priceIncrease": "Strompreissteigerung",
+      "maintenance": "Wartung und Reinigung",
+      "inverterYear": "Wechselrichter-Tausch nach",
+      "inverterCost": "Kosten Wechselrichter-Tausch",
+      "discountRate": "Abzinsung",
+      "years": "Betrachtungszeitraum",
+      "marketMin": "Marktkorridor ab",
+      "marketMax": "Marktkorridor bis",
+      "yieldMax": "Ertragsangabe höchstens",
+      "downPaymentMax": "Anzahlung höchstens",
+      "installerMin": "Montagegarantie mindestens",
+      "inverterMin": "Wechselrichter-Garantie mindestens",
+      "telecontagem": "Telecontagem ab",
+      "batteryTolerance": "Speicher-Spielraum"
+    },
+    "weightsText": "Wie stark jede Kategorie in die Gesamtbewertung eingeht. Die Werte werden auf 100 % umgerechnet.",
+    "weightShare": "Anteil: {{share}}",
+    "formulasTitle": "Formeln",
+    "formulasText": "So rechnet SolarCheck – bewusst einfach, damit jeder Schritt nachvollziehbar bleibt.",
+    "formula": {
+      "production": {
+        "title": "Erwartete Produktion",
+        "formula": "Produktion = kWp × Ertrag × Ausrichtungsfaktor × Schattenfaktor",
+        "text": "Ab dem zweiten Jahr sinkt die Produktion jedes Jahr um den Leistungsverlust der Module."
+      },
+      "direct": {
+        "title": "Direkt selbst genutzt",
+        "formula": "Direkt = Minimum(Produktion × Gleichzeitigkeit; Verbrauch × Tagesanteil)",
+        "text": "Nur ein Teil des Solarstroms fällt genau dann an, wenn im Haus Strom gebraucht wird."
+      },
+      "battery": {
+        "title": "Über den Speicher genutzt",
+        "formula": "Speicher = Minimum(nutzbare kWh × Wirkungsgrad × Vollzyklen; Überschuss × Wirkungsgrad; Nachtverbrauch)",
+        "text": "Der Speicher kann nicht mehr abgeben, als er laden kann, als übrig ist oder als nachts gebraucht wird."
+      },
+      "feedIn": {
+        "title": "Ins Netz verkauft",
+        "formula": "Einspeisung = Produktion − Direkt − in den Speicher geladen",
+        "text": "Alles, was übrig bleibt, wird zum Preis für Überschuss verkauft."
+      },
+      "savings": {
+        "title": "Ersparnis pro Jahr",
+        "formula": "Ersparnis = (Direkt + Speicher) × Strompreis + Einspeisung × Preis für Überschuss − Wartung",
+        "text": "Der Strompreis steigt jedes Jahr um die angenommene Steigerung."
+      },
+      "payback": {
+        "title": "Amortisation und Gewinn",
+        "formula": "Gewinn nach n Jahren = Summe der Ersparnisse − Kaufpreis − Wechselrichter-Tausch",
+        "text": "Die Amortisation ist der Zeitpunkt, an dem der Gewinn zum ersten Mal positiv wird."
+      },
+      "lcoe": {
+        "title": "Kosten pro kWh Solarstrom",
+        "formula": "Kosten pro kWh = abgezinste Kosten ÷ abgezinste Produktion",
+        "text": "Kosten sind Kaufpreis, Wartung und Wechselrichter-Tausch, jeweils mit der Abzinsung auf heute umgerechnet."
+      },
+      "batterySize": {
+        "title": "Sinnvolle Speichergröße",
+        "formula": "Sinnvoll = Minimum(Überschuss; Nachtverbrauch) ÷ 365",
+        "text": "Ein Speicher lohnt sich nur bis zur Größe des typischen täglichen Überschusses bzw. Nachtverbrauchs. Liegt er mehr als den Spielraum darüber, gibt es einen Hinweis."
+      },
+      "score": {
+        "title": "Gesamtbewertung",
+        "formula": "Bewertung = gewichteter Durchschnitt der Kategorien − 6 je wichtigem Hinweis − 3 je weiterem Hinweis",
+        "text": "Preis: Korridor-Untergrenze 100, -Obergrenze 50 Punkte. Wirtschaftlichkeit: Amortisation bis 6 Jahre 100, ab 20 Jahren 0 Punkte. Komponenten: bekannte Marke 100, andere 60, ohne Angabe 30. Garantien: an den Richtwerten gemessen. Leistungsumfang: Anteil der enthaltenen Punkte (ohne Wallbox). Passung: Eigenversorgung und Eigenverbrauch, Abzug bei zu großem Speicher."
+      }
+    }
+  },
+  "backup": {
+    "title": "Daten sichern und übertragen",
+    "text": "Haushalt, Angebote, Anhänge und eigene Werte als Datei sichern – zum Beispiel, um sie auf ein anderes Gerät zu übertragen.",
+    "export": "Daten exportieren",
+    "import": "Daten importieren",
+    "replace": "Daten ersetzen",
+    "exported": "Die Sicherung wurde erstellt.",
+    "imported_one": "Import abgeschlossen: {{count}} Angebot.",
+    "imported_other": "Import abgeschlossen: {{count}} Angebote.",
+    "confirm_one": "Die Datei enthält {{count}} Angebot. Sie ersetzt deinen Haushalt und alle {{current}} Angebote auf diesem Gerät.",
+    "confirm_other": "Die Datei enthält {{count}} Angebote. Sie ersetzt deinen Haushalt und alle {{current}} Angebote auf diesem Gerät.",
+    "error": {
+      "invalidJson": "Die Datei lässt sich nicht lesen. Wähl eine Sicherung, die mit SolarCheck exportiert wurde.",
+      "wrongFormat": "Das ist keine SolarCheck-Sicherung. Wähl eine Datei, die mit „Daten exportieren“ erstellt wurde.",
+      "newerVersion": "Die Sicherung stammt aus einer neueren App-Version. Aktualisiere SolarCheck und versuch es erneut.",
+      "invalidData": "Die Sicherung ist unvollständig. Exportier die Daten auf dem anderen Gerät noch einmal.",
+      "exportFailed": "Die Sicherung konnte nicht erstellt werden. Versuch es noch einmal."
+    }
   }
 }

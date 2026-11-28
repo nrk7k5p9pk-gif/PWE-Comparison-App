@@ -2,6 +2,34 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.5.0] – 2026-11-28 · Phase 3: Profi-Funktionen & Vertrauen
+
+### Neu
+
+- **Gesamtbewertung 0–100 (4.4):** sechs Kategorien (Preis/Leistung, Wirtschaftlichkeit,
+  Komponenten, Garantien, Leistungsumfang, Passung), gewichteter Durchschnitt, Abzug je
+  Warnsignal. Als Ring, der sich füllt; die Farbe wandert von Grau zur Ampel. Ampel-Tokens
+  `--sc-good/-warn/-bad` für hell und dunkel, Kontrast WCAG AA per Test geprüft.
+- **Warnsignale (4.5):** 13 Regeln in `src/engine/redFlags.ts` mit Tests (IVA unklar, abgelaufen,
+  Ertragsangabe zu hoch, Preis außerhalb des Marktkorridors, hohe Anzahlung, DGEG/Telecontagem
+  fehlen, kurze Garantien, Salzluft ohne IEC 61701, zu großer Speicher). Ruhige Hinweise in
+  Koralle mit einem einzigen sanften Pulse.
+- **Vergleich:** Gewinner-Fläche mit einmaligem Sun-Burst und Klartext-Fazit – warum ein Angebot
+  vorne liegt, ob ein anderes rein rechnerisch mehr bringt und worauf man bei den anderen achten
+  muss. Bewertung und Hinweise auch in Tabelle, Karten und Angebotsliste.
+- **Experten-Modus:** alle Annahmen, Schwellen und Gewichte sichtbar und editierbar (mit
+  Standardwert, Herkunft „Fachwissen“/„Annahme“ und Zurücksetzen) sowie alle Formeln in einfacher
+  Sprache; zusätzliche Kennzahlen (Kapitalwert, Eigenverbrauchsquote …).
+- **Wissen & Hilfe (4.6):** sechs Themen mit Stand-Datum und Quellenlinks, Fragenliste für
+  Anbieter (teilen, kopieren, drucken), Anbieter in der Algarve („Orientierung, keine Empfehlung“).
+- **Daten (4.7):** JSON-Export und -Import inklusive Anhängen; druckoptimierter Vergleichsbericht
+  (A4, Logo, Navy/Sonne, saubere Tabellen, gedruckt immer hell).
+- Vollständige Anbieterliste in `src/data/installers.ts`, bekannte Marken in `src/data/components.ts`.
+
+### Behoben
+
+- Der Schalter „Animationen reduzieren“ wurde nach einem Neustart nicht mehr gespeichert.
+
 ## [0.4.0] – 2026-11-28 · Phase 2: Kernfunktionen
 
 ### Neu

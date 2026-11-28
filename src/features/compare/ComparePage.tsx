@@ -4,23 +4,33 @@ import { useTranslation } from 'react-i18next';
 import { hrefFor } from '../../app/routes';
 import { Button } from '../../components/Button';
 import { BrandMark } from '../../components/Logo';
+import { FlagDot } from '../../components/RedFlagList';
+import { ScoreRing } from '../../components/ScoreRing';
 import { PageHeader } from '../../components/Page';
 import { SkeletonRows } from '../../components/Skeleton';
 import { CheckIcon, PlusIcon } from '../../components/icons';
 import { BREAKPOINTS, useMediaQuery } from '../../lib/useMediaQuery';
 import { DURATION, EASE_IOS, staggerContainer, staggerItem } from '../../lib/motion';
 import { useFormatters } from '../../lib/useFormatters';
-import { MAX_COMPARE, selectCompareOffers, useData } from '../../store/data';
+import { MAX_COMPARE, selectCompareOffers, useCalcSettings, useData } from '../../store/data';
 import { DemoBadge } from '../offers/OfferList';
-import type { CompareColumn, CompareGroup } from './compareModel';
+import type { CompareColumn, CompareGroup, Verdict } from './compareModel';
 import { formatValue } from './formatValue';
-import { buildColumns, buildGroups, findWinner } from './compareModel';
+import { useVerdictText } from './useVerdictText';
+import { ReportPage } from './ReportPage';
+import type { PageProps } from '../../App';
+import { buildColumns, buildGroups, buildVerdict } from './compareModel';
 
 // Diagramme (Recharts) erst laden, wenn der Vergleich geöffnet wird – hält den App-Start schlank.
 const CompareCharts = lazy(() => import('./CompareCharts'));
 
-/** Vergleich (CLAUDE.md 4.4): Tabelle auf dem iPad, wischbare Karten auf dem Handy. */
-export function ComparePage() {
+/** Vergleich (CLAUDE.md 4.4) bzw. Bericht (#/compare/report). */
+export function ComparePage({ params }: PageProps) {
+  return params[0] === 'report' ? <ReportPage /> : <CompareOverview />;
+}
+
+/** Tabelle auf dem iPad, wischbare Karten auf dem Handy. */
+function CompareOverview() {
   const { t } = useTranslation();
   const hydrated = useData((s) => s.hydrated);
   const offers = useData((s) => s.offers);
@@ -29,9 +39,13 @@ export function ComparePage() {
   const isTablet = useMediaQuery(`(min-width: ${BREAKPOINTS.tablet}px)`);
 
   const selected = useMemo(() => selectCompareOffers(offers, compareIds), [offers, compareIds]);
-  const columns = useMemo(() => buildColumns(selected, profile), [selected, profile]);
+  const settings = useCalcSettings();
+  const columns = useMemo(
+    () => buildColumns(selected, profile, settings),
+    [selected, profile, settings],
+  );
   const groups = useMemo(() => buildGroups(columns), [columns]);
-  const winner = useMemo(() => findWinner(columns), [columns]);
+  const verdict = useMemo(() => buildVerdict(columns, groups), [columns, groups]);
 
   return (
     <div>
@@ -52,9 +66,9 @@ export function ComparePage() {
               <Selection />
             </motion.div>
           )}
-          {winner && (
-            <motion.div variants={staggerItem}>
-              <WinnerStage columns={columns} winnerIndex={winner.index} />
+          {verdict && (
+            <motion.div variants={staggerItem} className="@container">
+              <WinnerStage columns={columns} verdict={verdict} />
             </motion.div>
           )}
           <motion.section variants={staggerItem} aria-labelledby="compare-table-title">
@@ -151,59 +165,81 @@ function Selection() {
   );
 }
 
-/** Signatur-Element: das wirtschaftlichste Angebot mit warmem Sonnenschein. */
-function WinnerStage({ columns, winnerIndex }: { columns: CompareColumn[]; winnerIndex: number }) {
+/** Signatur-Element: das beste Angebot mit einmaligem warmem Sonnenschein und Klartext-Fazit. */
+function WinnerStage({ columns, verdict }: { columns: CompareColumn[]; verdict: Verdict }) {
   const { t } = useTranslation();
-  const f = useFormatters();
-  const winner = findWinner(columns);
-  const column = columns[winnerIndex];
-  if (!winner || !column) return null;
-  const runnerUp = winner.runnerUpIndex !== null ? columns[winner.runnerUpIndex] : null;
+  const text = useVerdictText()(columns, verdict);
+  const best = columns[verdict.bestIndex];
+  if (!best?.score) return null;
 
   return (
     <section
       aria-labelledby="winner-title"
-      className="grain relative overflow-hidden rounded-[30px] bg-[linear-gradient(160deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] px-6 py-8 text-white shadow-[var(--shadow-lift)] tablet:px-10 tablet:py-10"
+      className="grain tablet:px-10 tablet:py-10 relative overflow-hidden rounded-[30px] bg-[linear-gradient(160deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] px-6 py-8 text-white shadow-[var(--shadow-lift)]"
     >
-      {/* Sun-Burst: einmal kurz aufleuchten, dann ruhig */}
+      {/* Sun-Burst: leuchtet einmal warm auf und bleibt danach als sanfter Schein */}
       <motion.div
         aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: DURATION.slow * 3, ease: EASE_IOS }}
-        className="pointer-events-none absolute -top-40 -right-24 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.55),rgb(255_179_71/0.12)_55%,transparent)]"
+        initial={{ opacity: 0, scale: 0.55 }}
+        animate={{ opacity: [0, 1, 0.5], scale: [0.55, 1.12, 1] }}
+        transition={{ duration: DURATION.slow * 4, ease: EASE_IOS, times: [0, 0.4, 1] }}
+        className="pointer-events-none absolute -top-44 -right-28 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.6),rgb(255_179_71/0.14)_55%,transparent)]"
       />
-      <BrandMark className="tablet:block absolute top-10 right-10 hidden size-20 opacity-90" />
-      <p className="tablet:pr-28 relative text-[14px] font-medium text-[#ffd9a0]">
-        {t('compare.winnerLabel')}
-      </p>
-      <h2
-        id="winner-title"
-        className="headline tablet:pr-28 relative mt-2 max-w-[18ch] text-[34px] leading-[1.05] font-[680] tablet:text-[44px]"
-      >
-        {column.offer.installer || t('offer.unnamed')}
-      </h2>
-      {column.offer.isDemo && (
-        <span className="relative mt-3 inline-block rounded-full bg-white/12 px-2.5 py-0.5 text-[12.5px] font-semibold ring-1 ring-white/25">
-          {t('common.example')}
-        </span>
-      )}
-      <p className="relative mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/85">
-        {t('compare.winnerText', {
-          profit: f.eur(winner.profit25),
-          lead: winner.lead !== null ? f.eur(winner.lead) : '',
-          runnerUp: runnerUp?.offer.installer ?? '',
-        })}{' '}
-        {winner.payback !== null && t('compare.winnerPayback', { years: f.one(winner.payback) })}
-      </p>
-      <Button
-        href={hrefFor('offers', column.offer.id)}
-        className="relative mt-6 !min-h-11 bg-white/12 text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
-        variant="quiet"
-        chevron
-      >
-        {t('compare.winnerDetails')}
-      </Button>
+      <div className="relative flex flex-col-reverse gap-6 @2xl:flex-row @2xl:items-start @2xl:justify-between">
+        <div className="max-w-[58ch] min-w-0">
+          <p className="text-[14px] font-medium text-[#ffd9a0]">{t('verdict.label')}</p>
+          <h2
+            id="winner-title"
+            className="headline tablet:text-[44px] mt-2 text-[34px] leading-[1.05] font-[680]"
+          >
+            {text.name}
+          </h2>
+          {best.offer.isDemo && (
+            <span className="mt-3 inline-block rounded-full bg-white/12 px-2.5 py-0.5 text-[12.5px] font-semibold ring-1 ring-white/25">
+              {t('common.example')}
+            </span>
+          )}
+          <p className="mt-4 text-[17px] leading-relaxed text-white/90">
+            {text.lead} {text.strengths}
+          </p>
+          {text.economic && (
+            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">{text.economic}</p>
+          )}
+          {text.bestFlags && (
+            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">{text.bestFlags}</p>
+          )}
+          {text.others.length > 0 && (
+            <ul className="mt-5 flex flex-col gap-2.5 border-t border-white/12 pt-5">
+              {text.others.map((o, i) => (
+                <li key={o.index} className="flex gap-3 text-[15px] leading-relaxed text-white/85">
+                  <FlagDot delay={1 + i * 0.15} />
+                  <span>{o.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button
+              href={hrefFor('offers', best.offer.id)}
+              variant="quiet"
+              chevron
+              className="!min-h-11 !text-white bg-white/12 ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
+            >
+              {t('compare.winnerDetails')}
+            </Button>
+            <Button
+              href={hrefFor('compare', 'report')}
+              variant="quiet"
+              className="!min-h-11 !text-white bg-white/12 ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
+            >
+              {t('report.open')}
+            </Button>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 @2xl:flex-col @2xl:items-end">
+          <ScoreRing score={best.score.total} band={best.score.band} onDark />
+        </div>
+      </div>
     </section>
   );
 }
@@ -211,20 +247,27 @@ function WinnerStage({ columns, winnerIndex }: { columns: CompareColumn[]; winne
 function OfferHeader({ column }: { column: CompareColumn }) {
   const { t } = useTranslation();
   return (
-    <a href={hrefFor('offers', column.offer.id)} className="group block min-w-0">
-      <span className="block truncate text-[16px] font-semibold group-hover:underline">
-        {column.offer.installer || t('offer.unnamed')}
+    <a href={hrefFor('offers', column.offer.id)} className="group flex min-w-0 items-center gap-3">
+      {column.score && <ScoreRing score={column.score.total} band={column.score.band} size="sm" />}
+      <span className="min-w-0">
+        <span className="block truncate text-[16px] font-semibold group-hover:underline">
+          {column.offer.installer || t('offer.unnamed')}
+        </span>
+        <span className="mt-1 flex flex-wrap items-center gap-1.5">
+          {column.offer.isDemo && <DemoBadge />}
+          {column.flags.length > 0 && (
+            <span className="text-ink-muted inline-flex items-center gap-1.5 text-[12.5px] font-medium">
+              <span className="bg-coral size-2 rounded-full" />
+              {t('flags.count', { count: column.flags.length })}
+            </span>
+          )}
+        </span>
+        {!column.analysis && (
+          <span className="text-coral mt-1 block text-[12.5px] font-medium">
+            {t('compare.incomplete')}
+          </span>
+        )}
       </span>
-      {column.offer.isDemo && (
-        <span className="mt-1 inline-block">
-          <DemoBadge />
-        </span>
-      )}
-      {!column.analysis && (
-        <span className="text-coral mt-1 block text-[12.5px] font-medium">
-          {t('compare.incomplete')}
-        </span>
-      )}
     </a>
   );
 }

@@ -99,6 +99,6 @@ describe('App-Hülle', () => {
   it('zeigt auf der Wissensseite das Stand-Datum', async () => {
     render(<App />);
     await navigate('#/knowledge');
-    expect(screen.getByText('As of: 28 November 2026')).toBeInTheDocument();
+    expect(screen.getByText(/As of: 28 November 2026/)).toBeInTheDocument();
   });
 });

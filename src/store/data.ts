@@ -2,7 +2,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { defaultProfile, newId, normalizeOffer } from '../data/defaults';
 import { DEMO_IDS, demoOffers } from '../data/demoOffers';
+import type { CalcOverrides } from '../data/evaluate';
+import { EMPTY_OVERRIDES, mergeCalc } from '../data/evaluate';
 import type { HouseholdProfile, Offer } from '../data/types';
+import { useMemo } from 'react';
 import { createIdbStorage } from './idbStorage';
 
 /** Höchstens so viele Angebote stehen im Vergleich nebeneinander (CLAUDE.md 4.4). */
@@ -13,6 +16,8 @@ interface DataState {
   offers: Offer[];
   /** IDs der Angebote im Vergleich; `null` = automatisch die ersten fünf. */
   compareIds: string[] | null;
+  /** Eigene Annahmen, Schwellen und Gewichte aus dem Experten-Modus. */
+  calc: CalcOverrides;
   /** true, sobald die Daten aus IndexedDB geladen sind. */
   hydrated: boolean;
 
@@ -24,6 +29,20 @@ interface DataState {
   loadDemoOffers: () => void;
   removeDemoOffers: () => void;
   setCompareIds: (ids: string[] | null) => void;
+  /** Setzt einen eigenen Wert (`undefined` = zurück zum Standard). */
+  setCalc: <G extends keyof CalcOverrides>(
+    group: G,
+    key: keyof CalcOverrides[G],
+    value: number | undefined,
+  ) => void;
+  resetCalc: () => void;
+  /** Ersetzt alle Daten (Import). */
+  replaceAll: (data: {
+    profile: HouseholdProfile;
+    offers: Offer[];
+    compareIds: string[] | null;
+    calc: CalcOverrides;
+  }) => void;
 }
 
 export const DATA_STORAGE_KEY = 'solarcheck-data';
@@ -34,6 +53,7 @@ export const useData = create<DataState>()(
       profile: defaultProfile(),
       offers: [],
       compareIds: null,
+      calc: EMPTY_OVERRIDES,
       hydrated: false,
 
       updateProfile: (patch) =>
@@ -89,12 +109,30 @@ export const useData = create<DataState>()(
         }),
 
       setCompareIds: (compareIds) => set({ compareIds }),
+
+      setCalc: (group, key, value) =>
+        set((s) => ({ calc: { ...s.calc, [group]: { ...s.calc[group], [key]: value } } })),
+
+      resetCalc: () => set({ calc: EMPTY_OVERRIDES }),
+
+      replaceAll: ({ profile, offers, compareIds, calc }) =>
+        set({
+          profile: { ...defaultProfile(), ...profile },
+          offers: offers.map(normalizeOffer),
+          compareIds,
+          calc: { ...EMPTY_OVERRIDES, ...calc },
+        }),
     }),
     {
       name: DATA_STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(createIdbStorage),
-      partialize: ({ profile, offers, compareIds }) => ({ profile, offers, compareIds }),
+      partialize: ({ profile, offers, compareIds, calc }) => ({
+        profile,
+        offers,
+        compareIds,
+        calc,
+      }),
       // Fehlende Felder (neuere App-Version) mit Standardwerten auffüllen.
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<DataState>;
@@ -103,6 +141,7 @@ export const useData = create<DataState>()(
           ...p,
           profile: { ...defaultProfile(), ...p.profile },
           offers: (p.offers ?? []).map(normalizeOffer),
+          calc: { ...EMPTY_OVERRIDES, ...p.calc },
         };
       },
       // Mikrotask: beim synchronen Laden (Speicher im Arbeitsspeicher) existiert useData sonst noch nicht.
@@ -116,4 +155,10 @@ export function selectCompareOffers(offers: Offer[], compareIds: string[] | null
   if (compareIds === null) return offers.slice(0, MAX_COMPARE);
   const chosen = new Set(compareIds);
   return offers.filter((o) => chosen.has(o.id)).slice(0, MAX_COMPARE);
+}
+
+/** Aktuelle Rechengrundlagen (Standard + eigene Werte). */
+export function useCalcSettings() {
+  const calc = useData((s) => s.calc);
+  return useMemo(() => mergeCalc(calc), [calc]);
 }

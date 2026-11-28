@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { defaultProfile, emptyOffer } from '../../data/defaults';
 import { demoOffers } from '../../data/demoOffers';
-import { buildColumns, buildGroups, cashflowSeries, findWinner } from './compareModel';
+import {
+  buildColumns,
+  buildGroups,
+  buildVerdict,
+  cashflowSeries,
+  findWinner,
+} from './compareModel';
 
 const profile = defaultProfile();
 const columns = buildColumns(demoOffers(), profile);
@@ -53,5 +59,42 @@ describe('Vergleichsmodell', () => {
     const cols = buildColumns([emptyOffer(), ...demoOffers()], profile);
     expect(cols[0]?.analysis).toBeNull();
     expect(buildGroups(cols)[0]?.rows[0]?.values[0]).toBeNull();
+  });
+});
+
+describe('Bewertung und Fazit im Vergleich', () => {
+  const today = '2026-11-28';
+  const cols = buildColumns(demoOffers(new Date(`${today}T10:00:00Z`)), profile, undefined, today);
+  const grps = buildGroups(cols);
+
+  it('erste Gruppe: Gesamtbewertung und Zahl der Warnsignale', () => {
+    expect(grps[0]?.rows.map((r) => r.def.key)).toEqual(['score', 'flags']);
+    expect(grps[0]?.rows[1]?.values).toEqual([0, 8, 0]);
+  });
+
+  it('A liegt vorne, mit konkreten Stärken', () => {
+    const v = buildVerdict(cols, grps);
+    expect(v?.bestIndex).toBe(0);
+    expect(v?.score).toBe(cols[0]?.score?.total);
+    expect(v?.gap).toBeGreaterThan(0);
+    expect(v?.strengths.length).toBeGreaterThan(0);
+    expect(v?.bestFlags).toEqual([]);
+  });
+
+  it('rein finanziell vorne ist B – das Fazit nennt es getrennt', () => {
+    const v = buildVerdict(cols, grps);
+    expect(v?.economicIndex).toBe(1);
+  });
+
+  it('bei B werden die zwei wichtigsten Warnsignale genannt', () => {
+    const v = buildVerdict(cols, grps);
+    expect(v?.others).toHaveLength(1);
+    expect(v?.others[0]?.index).toBe(1);
+    expect(v?.others[0]?.flags.every((f) => f.severity === 'high')).toBe(true);
+  });
+
+  it('kein Fazit mit weniger als zwei bewerteten Angeboten', () => {
+    const [first] = cols;
+    expect(first ? buildVerdict([first], buildGroups([first])) : null).toBeNull();
   });
 });
