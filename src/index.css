@@ -8,6 +8,10 @@
   --breakpoint-tablet: 700px;
   --breakpoint-desktop: 1100px;
 
+  /* Animations-Tokens (müssen zu src/lib/motion.ts passen – per Test geprüft) */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
   /* System-Schriften, keine externen Fonts */
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -27,6 +31,10 @@
 }
 
 :root {
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
   --sc-canvas: #f5f5f7;
   --sc-surface: #ffffff;
   --sc-surface-muted: #ececf0;
@@ -65,6 +73,7 @@
     min-height: 100dvh;
     overflow-wrap: break-word;
     hyphens: auto; /* lange deutsche Wörter sauber trennen */
+    font-variant-numeric: tabular-nums; /* Ziffern gleich breit (Tabellen, Kennzahlen) */
   }
 
   /* Deutliche Fokus-Ringe für Hardware-Tastatur und Trackpad */
@@ -73,12 +82,24 @@
     outline-offset: 2px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+  /* Reduzierte Bewegung (Systemeinstellung oder Schalter in der App, siehe usePreferences):
+     Übergänge nur noch über Deckkraft, keine Bewegung. */
+  [data-reduce-motion] * {
+    transition-property: opacity !important;
+  }
+}
+
+/* Press-Effekt: beim Drücken leicht kleiner, beim Loslassen federnd zurück. Nur transform. */
+@utility press {
+  transition-property: transform;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-spring);
+  &:active {
+    transform: scale(0.97);
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-ios);
+  }
+  [data-reduce-motion] &:active {
+    transform: none;
   }
 }

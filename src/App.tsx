@@ -1,6 +1,7 @@
+import { MotionConfig } from 'motion/react';
 import type { ComponentType } from 'react';
 import type { Route } from './app/routes';
-import { useApplyPreferences } from './app/usePreferences';
+import { useApplyPreferences, useReducedMotion } from './app/usePreferences';
 import { useRoute } from './app/useRoute';
 import { AppShell } from './components/AppShell';
 import { ComparePage } from './features/compare/ComparePage';
@@ -9,6 +10,7 @@ import { KnowledgePage } from './features/knowledge/KnowledgePage';
 import { OffersPage } from './features/offers/OffersPage';
 import { ProfilePage } from './features/profile/ProfilePage';
 import { SettingsPage } from './features/settings/SettingsPage';
+import { EASE_IOS, DURATION } from './lib/motion';
 
 const PAGES: Readonly<Record<Route, ComponentType>> = {
   home: HomePage,
@@ -21,11 +23,18 @@ const PAGES: Readonly<Record<Route, ComponentType>> = {
 
 export function App() {
   useApplyPreferences();
+  const reducedMotion = useReducedMotion();
   const route = useRoute();
   const Page = PAGES[route];
   return (
-    <AppShell route={route}>
-      <Page />
-    </AppShell>
+    // Reduziert: Motion lässt Bewegungen weg und behält nur Überblendungen.
+    <MotionConfig
+      reducedMotion={reducedMotion ? 'always' : 'never'}
+      transition={{ duration: DURATION.base, ease: EASE_IOS }}
+    >
+      <AppShell route={route}>
+        <Page />
+      </AppShell>
+    </MotionConfig>
   );
 }

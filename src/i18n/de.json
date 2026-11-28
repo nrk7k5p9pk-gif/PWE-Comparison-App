@@ -63,7 +63,10 @@
     "themeDark": "Dunkel",
     "about": "Über die App",
     "version": "Version {{version}}",
-    "privacy": "Alle Daten werden nur auf diesem Gerät gespeichert. Sie verlassen das Gerät nur, wenn du sie exportierst."
+    "privacy": "Alle Daten werden nur auf diesem Gerät gespeichert. Sie verlassen das Gerät nur, wenn du sie exportierst.",
+    "reduceMotion": "Animationen reduzieren",
+    "reduceMotionHint": "Weniger Bewegung – Inhalte werden nur noch sanft eingeblendet. Die Start-Animation wird verkürzt.",
+    "reduceMotionSystem": "Dein Gerät ist auf „Bewegung reduzieren“ eingestellt – Animationen sind deshalb bereits reduziert."
   },
   "languages": {
     "en": "English",
