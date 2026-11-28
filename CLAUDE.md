@@ -110,6 +110,19 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 - Barrierefreiheit: Kontraste WCAG AA, Labels für Screenreader, Safe Areas (Notch) beachten
 - Zahlenformat nach Sprache (z. B. `17.000 €` auf Deutsch, `€17,000` auf Englisch)
 
+### 5.1 iPad-Display & Seitenverhältnis (Pflicht)
+Der Nutzer arbeitet hauptsächlich auf dem iPad. Die App muss auf **allen iPad-Seitenverhältnissen** sauber aussehen, ohne Ränder, Verzerrung oder abgeschnittene Inhalte:
+- **Hoch- und Querformat** voll unterstützen, Drehen ohne Neuladen und ohne Layout-Sprünge
+- Seitenverhältnisse von ca. **4:3 (1,33)** bis ca. **1,43** (iPad mini bis iPad Pro) abdecken. Das Layout richtet sich nach der verfügbaren **Breite**, nicht nach dem Gerätenamen.
+- **Split View, Slide Over und Stage Manager:** Das Fenster kann sehr schmal (ca. 320 pt) oder frei skalierbar sein. Dann automatisch auf das Handy-Layout umschalten.
+- Breakpoints über die Fensterbreite: `< 700 px` Handy-Layout (Tab-Leiste) · `700–1100 px` iPad-Layout mit einklappbarer Seitenleiste · `> 1100 px` iPad-Querformat mit fester Seitenleiste und breiter Vergleichstabelle
+- Typische Testbreiten in pt (Hoch-/Querformat): iPad mini 744×1133 · iPad 10./11. Gen. 820×1180 · iPad Pro 11" 834×1210 · iPad Pro/Air 13" ca. 1024–1032×1366–1376 · Split View ca. 320–700 breit
+- Keine festen Höhen in `vh`, stattdessen `dvh`/`svh` bzw. Flexbox, damit Safari-Leisten und die Bildschirmtastatur nichts verdecken
+- `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` und `env(safe-area-inset-*)` für Home-Indikator und abgerundete Ecken
+- Lange Tabellen im Vergleich: erste Spalte fixiert, horizontal scrollbar; Diagramme passen sich der Containerbreite an (`ResponsiveContainer`)
+- Eingaben: Die Bildschirmtastatur darf das aktive Feld nicht verdecken. Passende Tastaturtypen verwenden (`inputmode="decimal"` für Zahlen).
+- Unterstützung für Hardware-Tastatur und Trackpad (Fokus-Ringe, Hover-Zustände, Tab-Reihenfolge)
+
 ## 6. Projektstruktur (Ziel)
 
 ```
@@ -138,6 +151,7 @@ docs/
 - Workflow `ios.yml`: nur manuell auslösbar (`workflow_dispatch`), weil macOS-Minuten teuer sind.
 - Ablauf: `npm ci` → `npm run build` → `npx cap sync ios` → `xcodebuild` (Release, generic iOS device) mit `CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""` → `.app` in `Payload/` legen → zu `SolarCheck.ipa` zippen → `actions/upload-artifact`.
 - Bundle-ID: `pt.solarcheck.algarve` (änderbar). App-Name: „SolarCheck“.
+- **Universal-App für iPhone und iPad:** `TARGETED_DEVICE_FAMILY = "1,2"`. In der `Info.plist` alle vier Ausrichtungen für iPad freigeben (`UISupportedInterfaceOrientations~ipad`). `UIRequiresFullScreen` = `false`, damit Split View und Stage Manager funktionieren. Ein Launch-Storyboard verwenden (kein festes Splash-Bild pro Auflösung), damit die App auf jedem iPad die volle Bildschirmfläche nutzt und nicht im Kompatibilitätsmodus mit schwarzen Rändern startet.
 - App-Icon und Splashscreen generieren (`@capacitor/assets`).
 - Der Ordner `ios/` wird eingecheckt.
 
@@ -163,6 +177,6 @@ docs/
 ## 10. Definition of Done (für jede Phase)
 
 - `npm test` und `npm run build` laufen fehlerfrei, ESLint ohne Fehler
-- Vorschau auf GitHub Pages aktualisiert und auf iPad-Breite und Handy-Breite geprüft
+- Vorschau auf GitHub Pages aktualisiert und gemäß 5.1 auf iPad hoch/quer, Split View und Handy-Breite geprüft (z. B. per Playwright-Screenshots in den Testbreiten)
 - Alle neuen UI-Texte in EN, DE, PT vorhanden
 - Kurze Änderungsnotiz in `CHANGELOG.md`
