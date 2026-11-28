@@ -12,6 +12,10 @@ interface SegmentedControlProps<T extends string> {
   value: T;
   options: readonly Option<T>[];
   onChange: (value: T) => void;
+  /** Hilfetext unter der Auswahl (ink-muted). */
+  hint?: string;
+  /** Label nur für Screenreader (wenn die Zeile schon eine sichtbare Überschrift hat). */
+  hideLabel?: boolean;
 }
 
 /**
@@ -23,18 +27,27 @@ export function SegmentedControl<T extends string>({
   value,
   options,
   onChange,
+  hint,
+  hideLabel = false,
 }: SegmentedControlProps<T>) {
   const name = useId();
+  // Lange Beschriftungen: in schmalen Containern (Handy, Split View) 2er-Raster statt gequetschter
+  // Reihe – so wird kein Wort mitten im Wort getrennt (CLAUDE.md 5.3).
+  const long = options.length >= 3 && options.some((o) => o.label.length > 10);
   return (
-    <fieldset>
-      <legend className="mb-2 font-semibold">{label}</legend>
-      <div className="bg-surface-muted isolate flex flex-wrap gap-1 rounded-xl p-1">
+    <fieldset className="@container min-w-0">
+      <legend className={hideLabel ? 'sr-only' : 'mb-2 text-[15px] font-semibold'}>{label}</legend>
+      <div
+        className={`bg-surface-muted isolate gap-1 rounded-xl p-1 ${
+          long ? 'grid grid-cols-2 @lg:flex' : 'flex flex-wrap'
+        }`}
+      >
         {options.map((option) => {
           const checked = value === option.value;
           return (
             <label
               key={option.value}
-              className={`press has-[:focus-visible]:outline-accent relative flex min-h-11 min-w-[6rem] flex-1 cursor-pointer items-center justify-center rounded-lg px-3 text-center text-[15px] font-medium has-[:focus-visible]:outline-2 ${
+              className={`press has-[:focus-visible]:outline-accent relative flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg px-3 py-1.5 text-center text-[15px] leading-tight font-medium [hyphens:manual] has-[:focus-visible]:outline-2 ${
                 checked ? 'text-ink' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -59,6 +72,7 @@ export function SegmentedControl<T extends string>({
           );
         })}
       </div>
+      {hint && <p className="text-ink-muted mt-2 text-[13.5px] leading-snug">{hint}</p>}
     </fieldset>
   );
 }

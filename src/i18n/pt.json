@@ -21,7 +21,14 @@
   "common": {
     "comingSoon": "Em breve",
     "comingSoonText": "Esta secção está a ser construída e ficará disponível numa das próximas atualizações.",
-    "backHome": "Voltar à visão geral"
+    "backHome": "Voltar à visão geral",
+    "optional": "Opcional",
+    "infoAbout": "Explicação: {{label}}",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "example": "Exemplo"
   },
   "home": {
     "stepsTitle": "Como funciona",
@@ -56,12 +63,69 @@
     "vatLegendVat": "{{rate}} de IVA a acrescentar"
   },
   "profile": {
-    "title": "Casa",
-    "description": "Consumo anual, preço da eletricidade, telhado e planos – introduzidos uma vez e usados em todas as propostas."
+    "title": "A sua casa",
+    "description": "Consumo, preço da eletricidade, telhado e planos – introduzidos uma vez e usados em todas as propostas.",
+    "savedAutomatically": "Guardado automaticamente neste dispositivo",
+    "usingDefaults": "Estes são valores típicos do Algarve. Substitua-os pelos seus – as alterações são guardadas automaticamente.",
+    "consumptionTitle": "Consumo de eletricidade",
+    "annualConsumption": "Consumo anual",
+    "annualConsumptionHint": "Consta da sua fatura anual. Uma casa típica no Algarve consome entre {{min}} e {{max}}.",
+    "estimateFromBill": "Estimar a partir da fatura mensal",
+    "monthlyBill": "Valor mensal da fatura",
+    "applyEstimate": "Usar {{value}}",
+    "applyEstimateEmpty": "Usar estimativa",
+    "estimateHint": "Estimativa aproximada com {{price}} por kWh. Os termos fixos estão incluídos, por isso o valor real costuma ser um pouco mais baixo.",
+    "daytimeShare": "Consumo durante o dia",
+    "daytimePresets": "Rotinas diárias típicas",
+    "daytimeShareInfo": "Os painéis só produzem enquanto há sol. Quanto mais eletricidade consumir durante o dia, mais energia solar própria usa diretamente – e essa vale muito mais do que a vendida.",
+    "preset": {
+      "mostlyAway": "Fora durante o dia",
+      "homeOffice": "Teletrabalho",
+      "poolOrAirCon": "Piscina ou ar condicionado"
+    },
+    "mostlyNight": "Sobretudo à noite",
+    "mostlyDay": "Sobretudo de dia",
+    "electricityTitle": "Preço da eletricidade",
+    "price": "Preço por kWh",
+    "priceHint": "Com impostos e tarifas de acesso – da sua fatura de eletricidade.",
+    "tariff": "Tarifa",
+    "tariffHint": "Tal como na sua fatura. Ainda não entra no cálculo.",
+    "tariffSimple": "Simples",
+    "tariffBi": "Bi-horária",
+    "tariffTri": "Tri-horária",
+    "feedIn": "Preço do excedente",
+    "feedInHint": "O que um comprador lhe paga pela eletricidade que não consome. Típico: {{value}} por kWh.",
+    "feedInInfo": "Em Portugal não existe net metering. O excedente é vendido a um preço baixo, negociado livremente. Por isso, a energia solar que consome vale muito mais do que a que injeta na rede.",
+    "roofTitle": "Telhado",
+    "orientation": "Orientação dos painéis",
+    "orientationSouth": "Sul",
+    "orientationSeSw": "Sudeste ou sudoeste",
+    "orientationEw": "Este e oeste",
+    "orientationFlat": "Telhado plano",
+    "tilt": "Inclinação do telhado",
+    "tiltHint": "Apenas para registo; ainda não entra no cálculo.",
+    "shading": "Sombra no telhado",
+    "shadingHint": "Árvores, chaminés ou edifícios vizinhos ao longo do dia.",
+    "shadingNone": "Nenhuma",
+    "shadingLight": "Pouca",
+    "shadingHeavy": "Muita",
+    "coast": "A menos de 1 km do mar",
+    "coastHint": "Ar salino: os painéis devem ter certificação contra névoa salina (IEC 61701).",
+    "plansTitle": "Planos",
+    "plansHint": "Compras previstas aumentam o consumo e influenciam o tamanho adequado da bateria.",
+    "plan": {
+      "electricCar": "Carro elétrico",
+      "heatPump": "Bomba de calor",
+      "pool": "Piscina",
+      "airConditioning": "Ar condicionado"
+    },
+    "summary": "Hoje paga cerca de {{cost}} por ano de eletricidade. Cerca de {{day}} são consumidos durante o dia e {{night}} ao fim do dia e à noite.",
+    "toOffers": "Ver propostas"
   },
   "offers": {
     "title": "Propostas",
-    "description": "Registe propostas de forma rápida ou detalhada: preço, IVA, módulos, inversor, bateria, âmbito e garantias."
+    "description": "Registe propostas de forma rápida ou detalhada: preço, IVA, módulos, inversor, bateria, âmbito e garantias.",
+    "add": "Adicionar proposta"
   },
   "compare": {
     "title": "Comparar",
@@ -92,5 +156,20 @@
     "en": "English",
     "de": "Deutsch",
     "pt": "Português"
+  },
+  "units": {
+    "kwh": "kWh",
+    "kwhPerYear": "kWh/ano",
+    "eurPerKwh": "€/kWh",
+    "eurPerMonth": "€/mês",
+    "kwp": "kWp",
+    "w": "W",
+    "kw": "kW",
+    "percent": "%",
+    "years": "anos",
+    "weeks": "semanas",
+    "eur": "€",
+    "eurPerKwp": "€/kWp",
+    "cycles": "ciclos"
   }
 }

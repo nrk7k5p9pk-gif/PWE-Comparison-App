@@ -21,7 +21,14 @@
   "common": {
     "comingSoon": "Coming soon",
     "comingSoonText": "This section is being built and will be available in one of the next updates.",
-    "backHome": "Back to overview"
+    "backHome": "Back to overview",
+    "optional": "Optional",
+    "infoAbout": "Explain: {{label}}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "example": "Example"
   },
   "home": {
     "stepsTitle": "How it works",
@@ -56,12 +63,69 @@
     "vatLegendVat": "{{rate}} VAT added on top"
   },
   "profile": {
-    "title": "Household",
-    "description": "Annual consumption, electricity price, roof and plans – entered once and used for all offers."
+    "title": "Your household",
+    "description": "Consumption, electricity price, roof and plans – entered once and used for every offer.",
+    "savedAutomatically": "Saved automatically on this device",
+    "usingDefaults": "These are typical Algarve values. Replace them with your own – changes are saved automatically.",
+    "consumptionTitle": "Electricity use",
+    "annualConsumption": "Annual consumption",
+    "annualConsumptionHint": "It’s on your annual electricity bill. A typical Algarve household uses {{min}} to {{max}}.",
+    "estimateFromBill": "Estimate from your monthly bill",
+    "monthlyBill": "Monthly electricity bill",
+    "applyEstimate": "Use {{value}}",
+    "applyEstimateEmpty": "Use estimate",
+    "estimateHint": "Rough estimate at {{price}} per kWh. Standing charges are included, so the real value is usually a little lower.",
+    "daytimeShare": "Used during the day",
+    "daytimePresets": "Typical day patterns",
+    "daytimeShareInfo": "Solar panels only produce while the sun shines. The more electricity you use during the day, the more of your own solar power you use directly – and that is worth much more than selling it.",
+    "preset": {
+      "mostlyAway": "Mostly away",
+      "homeOffice": "Home office",
+      "poolOrAirCon": "Pool or air-con"
+    },
+    "mostlyNight": "Mostly evening and night",
+    "mostlyDay": "Mostly during the day",
+    "electricityTitle": "Electricity price",
+    "price": "Price per kWh",
+    "priceHint": "Including taxes and grid fees – from your electricity bill.",
+    "tariff": "Tariff",
+    "tariffHint": "As shown on your bill. Not yet used in the calculation.",
+    "tariffSimple": "Single rate",
+    "tariffBi": "Two rates",
+    "tariffTri": "Three rates",
+    "feedIn": "Price for surplus power",
+    "feedInHint": "What a buyer pays you for electricity you don’t use. Typical: {{value}} per kWh.",
+    "feedInInfo": "Portugal has no net metering. Surplus power is sold at a low, freely negotiated price. That’s why using your own solar power is worth much more than feeding it into the grid.",
+    "roofTitle": "Roof",
+    "orientation": "Direction the panels face",
+    "orientationSouth": "South",
+    "orientationSeSw": "South-east or south-west",
+    "orientationEw": "East and west",
+    "orientationFlat": "Flat roof",
+    "tilt": "Roof pitch",
+    "tiltHint": "Only for your records; not yet used in the calculation.",
+    "shading": "Shade on the roof",
+    "shadingHint": "Trees, chimneys or neighbouring buildings during the day.",
+    "shadingNone": "None",
+    "shadingLight": "A little",
+    "shadingHeavy": "A lot",
+    "coast": "Less than 1 km from the sea",
+    "coastHint": "Salty air: panels should then be certified for salt mist (IEC 61701).",
+    "plansTitle": "Plans",
+    "plansHint": "Planned purchases raise your consumption and affect the right battery size.",
+    "plan": {
+      "electricCar": "Electric car",
+      "heatPump": "Heat pump",
+      "pool": "Pool",
+      "airConditioning": "Air conditioning"
+    },
+    "summary": "Today you pay about {{cost}} a year for electricity. About {{day}} of it is used during the day and {{night}} in the evening and at night.",
+    "toOffers": "Go to offers"
   },
   "offers": {
     "title": "Offers",
-    "description": "Record offers quickly or in detail: price, VAT, modules, inverter, battery, scope and warranties."
+    "description": "Record offers quickly or in detail: price, VAT, modules, inverter, battery, scope and warranties.",
+    "add": "Add offer"
   },
   "compare": {
     "title": "Compare",
@@ -92,5 +156,20 @@
     "en": "English",
     "de": "Deutsch",
     "pt": "Português"
+  },
+  "units": {
+    "kwh": "kWh",
+    "kwhPerYear": "kWh/year",
+    "eurPerKwh": "€/kWh",
+    "eurPerMonth": "€/month",
+    "kwp": "kWp",
+    "w": "W",
+    "kw": "kW",
+    "percent": "%",
+    "years": "years",
+    "weeks": "weeks",
+    "eur": "€",
+    "eurPerKwp": "€/kWp",
+    "cycles": "cycles"
   }
 }

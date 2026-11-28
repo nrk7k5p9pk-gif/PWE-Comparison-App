@@ -161,3 +161,56 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
+
+/* Schieberegler im Markenstil: gefüllter Teil in Sonne, Rest in surface-muted, weißer Griff */
+@utility range-sun {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--sc-sun) 0 var(--fill, 50%),
+      var(--sc-surface-muted) var(--fill, 50%) 100%
+    );
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--sc-surface-muted);
+  }
+  &::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--sc-sun);
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.06),
+      0 3px 8px rgb(11 27 47 / 0.25);
+  }
+  &::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 3px 8px rgb(11 27 47 / 0.25);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 3px var(--sc-accent),
+      0 3px 8px rgb(11 27 47 / 0.25);
+  }
+}

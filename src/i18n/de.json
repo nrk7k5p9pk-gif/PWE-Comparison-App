@@ -21,7 +21,14 @@
   "common": {
     "comingSoon": "Kommt bald",
     "comingSoonText": "Dieser Bereich wird gerade gebaut und ist in einem der nächsten Updates verfügbar.",
-    "backHome": "Zur Übersicht"
+    "backHome": "Zur Übersicht",
+    "optional": "Optional",
+    "infoAbout": "Erklärung: {{label}}",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "example": "Beispiel"
   },
   "home": {
     "stepsTitle": "So funktioniert’s",
@@ -56,12 +63,69 @@
     "vatLegendVat": "{{rate}} IVA obendrauf"
   },
   "profile": {
-    "title": "Haushalt",
-    "description": "Jahresverbrauch, Strompreis, Dach und Pläne – einmal eingeben, gilt für alle Angebote."
+    "title": "Dein Haushalt",
+    "description": "Verbrauch, Strompreis, Dach und Pläne – einmal eingeben, gilt für alle Angebote.",
+    "savedAutomatically": "Automatisch auf diesem Gerät gespeichert",
+    "usingDefaults": "Das sind typische Werte für die Algarve. Ersetze sie durch deine eigenen – Änderungen werden automatisch gespeichert.",
+    "consumptionTitle": "Stromverbrauch",
+    "annualConsumption": "Jahresverbrauch",
+    "annualConsumptionHint": "Steht auf deiner Jahresabrechnung. Ein typischer Haushalt in der Algarve braucht {{min}} bis {{max}}.",
+    "estimateFromBill": "Aus dem Monatsbetrag schätzen",
+    "monthlyBill": "Monatlicher Rechnungsbetrag",
+    "applyEstimate": "{{value}} übernehmen",
+    "applyEstimateEmpty": "Schätzung übernehmen",
+    "estimateHint": "Grobe Schätzung mit {{price}} pro kWh. Grundgebühren sind mitgerechnet, der echte Wert liegt daher meist etwas niedriger.",
+    "daytimeShare": "Verbrauch tagsüber",
+    "daytimePresets": "Typische Tagesabläufe",
+    "daytimeShareInfo": "Solarmodule liefern nur, solange die Sonne scheint. Je mehr Strom du tagsüber brauchst, desto mehr eigenen Solarstrom nutzt du direkt – und der ist viel mehr wert als verkaufter.",
+    "preset": {
+      "mostlyAway": "Tagsüber meist weg",
+      "homeOffice": "Homeoffice",
+      "poolOrAirCon": "Pool oder Klimaanlage"
+    },
+    "mostlyNight": "Eher abends und nachts",
+    "mostlyDay": "Eher tagsüber",
+    "electricityTitle": "Strompreis",
+    "price": "Preis pro kWh",
+    "priceHint": "Inklusive Steuern und Netzentgelten – von deiner Stromrechnung.",
+    "tariff": "Tarif",
+    "tariffHint": "Wie auf deiner Rechnung. Fließt noch nicht in die Rechnung ein.",
+    "tariffSimple": "Einheitstarif",
+    "tariffBi": "Zwei Zeitzonen",
+    "tariffTri": "Drei Zeitzonen",
+    "feedIn": "Preis für Überschuss",
+    "feedInHint": "Was dir ein Aufkäufer für Strom zahlt, den du nicht selbst brauchst. Typisch: {{value}} pro kWh.",
+    "feedInInfo": "In Portugal gibt es kein Net-Metering. Überschuss wird zu einem niedrigen, frei verhandelten Preis verkauft. Deshalb ist selbst genutzter Solarstrom viel mehr wert als eingespeister.",
+    "roofTitle": "Dach",
+    "orientation": "Ausrichtung der Module",
+    "orientationSouth": "Süden",
+    "orientationSeSw": "Südost oder Südwest",
+    "orientationEw": "Osten und Westen",
+    "orientationFlat": "Flachdach",
+    "tilt": "Dachneigung",
+    "tiltHint": "Nur zur Information; fließt noch nicht in die Rechnung ein.",
+    "shading": "Schatten auf dem Dach",
+    "shadingHint": "Bäume, Schornsteine oder Nachbarhäuser im Tagesverlauf.",
+    "shadingNone": "Keiner",
+    "shadingLight": "Etwas",
+    "shadingHeavy": "Viel",
+    "coast": "Weniger als 1 km zum Meer",
+    "coastHint": "Salzluft: Die Module sollten dann für Salznebel zertifiziert sein (IEC 61701).",
+    "plansTitle": "Pläne",
+    "plansHint": "Geplante Anschaffungen erhöhen den Verbrauch und beeinflussen die passende Speichergröße.",
+    "plan": {
+      "electricCar": "E-Auto",
+      "heatPump": "Wärmepumpe",
+      "pool": "Pool",
+      "airConditioning": "Klimaanlage"
+    },
+    "summary": "Heute zahlst du rund {{cost}} im Jahr für Strom. Davon verbrauchst du etwa {{day}} tagsüber und {{night}} abends und nachts.",
+    "toOffers": "Zu den Angeboten"
   },
   "offers": {
     "title": "Angebote",
-    "description": "Angebote schnell oder ausführlich erfassen: Preis, IVA, Module, Wechselrichter, Speicher, Leistungsumfang und Garantien."
+    "description": "Angebote schnell oder ausführlich erfassen: Preis, IVA, Module, Wechselrichter, Speicher, Leistungsumfang und Garantien.",
+    "add": "Angebot hinzufügen"
   },
   "compare": {
     "title": "Vergleich",
@@ -92,5 +156,20 @@
     "en": "English",
     "de": "Deutsch",
     "pt": "Português"
+  },
+  "units": {
+    "kwh": "kWh",
+    "kwhPerYear": "kWh/Jahr",
+    "eurPerKwh": "€/kWh",
+    "eurPerMonth": "€/Monat",
+    "kwp": "kWp",
+    "w": "W",
+    "kw": "kW",
+    "percent": "%",
+    "years": "Jahre",
+    "weeks": "Wochen",
+    "eur": "€",
+    "eurPerKwp": "€/kWp",
+    "cycles": "Zyklen"
   }
 }
