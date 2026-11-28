@@ -2,6 +2,35 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.2.0] – 2026-11-28 · Phase 1.5: Animationen, Start-Animation & Premium-Look
+
+### Neu
+
+- **Start-Animation:** Eine Sonne geht hinter einem Solarmodul auf, die Strahlen drehen sich sanft
+  ein, die Zellen leuchten nacheinander warm auf, dann wird die Szene zum App-Icon und blendet in
+  die App über (1,65 s). Hell als Morgenlicht, dunkel als Dämmerung. Einmal pro Sitzung; Antippen
+  oder eine Taste überspringt sie. Komplett inline SVG + CSS (ca. 7 KB), nur `transform`/`opacity`.
+- **Nahtloser Start:** Die erste Szene steht schon im HTML, bevor JavaScript lädt. Passende
+  Startbilder (`apple-touch-startup-image`) für 20 iPad-/iPhone-Größen, hoch/quer, hell/dunkel –
+  pixelgleich mit der ersten Szene.
+- **Neues App-Icon** (Sonne + Modulraster, flach). Icon, Intro und Startbilder entstehen aus einer
+  gemeinsamen Quelle (`src/brand/`, `npm run brand`).
+- **Animations-Tokens** in `src/lib/motion.ts` (Dauern, iOS-Easing, Feder, Stagger), dieselben Werte
+  als CSS-Variablen; ein Test hält beide synchron.
+- **Seitenübergänge:** sanftes Überblenden mit 12 px (iPad) bzw. 16 px (Handy) Bewegung in
+  Navigationsrichtung, jederzeit unterbrechbar.
+- **Gleitende Markierung** in Seitenleiste, Tab-Leiste und Auswahlschaltern (Feder).
+- **Press-Effekt** (0,97) auf allen Buttons, Links und Karten; federt beim Loslassen zurück.
+- **Startseite:** Karten erscheinen gestaffelt – beim Kaltstart genau dann, wenn das Intro ausblendet.
+- **Einstellungen:** Schalter „Animationen reduzieren“. Mit Schalter oder Systemeinstellung
+  „Bewegung reduzieren“: kein Sonnenaufgang (nur kurzes Überblenden zum Logo), keine Bewegungen,
+  nur Überblendungen.
+- Tabellarische Ziffern für alle Zahlen.
+
+### Geändert
+
+- Die Seitenleiste klappt ohne Breiten-Animation ein (nur `transform`/`opacity` werden animiert).
+
 ## [0.1.0] – 2026-11-28 · Phase 1: Fundament
 
 ### Neu

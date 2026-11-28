@@ -25,10 +25,12 @@ Voraussetzung: Node.js 22 (siehe `.nvmrc`).
 
 ```
 src/
+  brand/       App-Icon, Start-Animation, Startbilder (eine gemeinsame Quelle)
   engine/      reine Rechen-Logik + Tests (assumptions.ts = alle Standardwerte mit Quellen)
   features/    Seiten: home, profile, offers, compare, knowledge, settings
   components/  wiederverwendbare UI (AppShell mit Seitenleiste/Tab-Leiste)
   i18n/        en.json, de.json, pt.json
   store/       Einstellungen (Sprache, Darstellung)
-  lib/         Formatierung, Hilfsfunktionen
+  lib/         Formatierung, Animations-Tokens (motion.ts), Hilfsfunktionen
+scripts/       generate-brand-assets.ts
 ```
