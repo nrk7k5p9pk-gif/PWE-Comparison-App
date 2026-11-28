@@ -3,24 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from '../app/usePreferences';
 import type { RedFlag } from '../engine';
 import { EASE_IOS, PULSE_S, PULSE_STAGGER_S } from '../lib/motion';
-import { useFormatters } from '../lib/useFormatters';
-
-/** Werte eines Warnsignals passend formatiert (für die Übersetzungstexte). */
-export function useFlagText() {
-  const { t } = useTranslation();
-  const f = useFormatters();
-  return (flag: RedFlag, part: 'title' | 'text' | 'short') => {
-    const v = flag.values;
-    const fmt: Record<string, string> = {};
-    for (const [key, value] of Object.entries(v)) {
-      if (flag.id === 'downPaymentHigh') fmt[key] = f.percent(value);
-      else if (flag.id.startsWith('price')) fmt[key] = f.eur(value);
-      else if (flag.id === 'batteryOversized') fmt[key] = f.one(value);
-      else fmt[key] = f.int(value);
-    }
-    return t(`flags.${flag.id}.${part}`, fmt);
-  };
-}
+import { useFlagText } from './flagText';
 
 /** Koralle-Punkt, der beim Erscheinen genau einmal sanft pulsiert (kein Dauerblinken). */
 export function FlagDot({ delay = 0 }: { delay?: number }) {
