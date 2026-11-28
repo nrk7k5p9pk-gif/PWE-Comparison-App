@@ -46,7 +46,7 @@ export function AppShell({ location, children }: AppShellProps) {
           e.preventDefault();
           document.getElementById('main')?.focus();
         }}
-        className="bg-surface text-ink sr-only z-50 rounded-xl px-4 py-3 shadow focus:not-sr-only focus:fixed focus:top-[calc(env(safe-area-inset-top)+0.5rem)] focus:left-2"
+        className="bg-surface text-ink sr-only z-50 print:hidden rounded-xl px-4 py-3 shadow focus:not-sr-only focus:fixed focus:top-[calc(env(safe-area-inset-top)+0.5rem)] focus:left-2"
       >
         {t('nav.skipToContent')}
       </a>
@@ -56,7 +56,7 @@ export function AppShell({ location, children }: AppShellProps) {
         <main
           id="main"
           tabIndex={-1}
-          className="tablet:pt-[calc(env(safe-area-inset-top)+2rem)] tablet:pb-[calc(env(safe-area-inset-bottom)+3rem)] tablet:pl-8 tablet:pr-[max(2rem,env(safe-area-inset-right))] desktop:pl-12 desktop:pr-[max(3rem,env(safe-area-inset-right))] flex-1 pt-3 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pl-[max(1rem,env(safe-area-inset-left))] outline-none"
+          className="print:!p-0 tablet:pt-[calc(env(safe-area-inset-top)+2rem)] tablet:pb-[calc(env(safe-area-inset-bottom)+3rem)] tablet:pl-8 tablet:pr-[max(2rem,env(safe-area-inset-right))] desktop:pl-12 desktop:pr-[max(3rem,env(safe-area-inset-right))] flex-1 pt-3 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(env(safe-area-inset-bottom)+6.5rem)] pl-[max(1rem,env(safe-area-inset-left))] outline-none"
         >
           <div className="@container relative mx-auto w-full max-w-[1080px]">
             {/* popLayout: alte Seite blendet aus, neue gleitet sofort herein – unterbrechbar, kein Stau */}
@@ -89,7 +89,7 @@ function Sidebar({ route }: { route: Route }) {
 
   return (
     <aside
-      className={`grain tablet:flex sticky top-0 hidden h-dvh dark:border-r dark:border-white/[0.06] shrink-0 flex-col overflow-hidden bg-[linear-gradient(180deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pl-[env(safe-area-inset-left)] text-[#b9c8da] ${
+      className={`grain tablet:flex sticky top-0 hidden print:!hidden h-dvh dark:border-r dark:border-white/[0.06] shrink-0 flex-col overflow-hidden bg-[linear-gradient(180deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pl-[env(safe-area-inset-left)] text-[#b9c8da] ${
         collapsed ? 'w-[84px]' : 'w-[264px]'
       }`}
     >
@@ -186,7 +186,7 @@ function PhoneHeader({ route }: { route: Route }) {
   const { t } = useTranslation();
   const active = route === SETTINGS_NAV.route;
   return (
-    <header className="bg-canvas/80 tablet:hidden sticky top-0 z-20 flex items-center gap-2.5 pt-[env(safe-area-inset-top)] pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur-xl backdrop-saturate-150">
+    <header className="print:hidden bg-canvas/80 tablet:hidden sticky top-0 z-20 flex items-center gap-2.5 pt-[env(safe-area-inset-top)] pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur-xl backdrop-saturate-150">
       <AppIcon className="size-8" />
       <span className="headline flex-1 truncate py-3 text-[19px] font-[650]">{t('app.name')}</span>
       <a
@@ -208,7 +208,7 @@ function TabBar({ route }: { route: Route }) {
   return (
     <nav
       aria-label={t('nav.label')}
-      className="tablet:hidden fixed inset-x-0 bottom-0 z-30 px-[max(0.75rem,env(safe-area-inset-left))] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="print:hidden tablet:hidden fixed inset-x-0 bottom-0 z-30 px-[max(0.75rem,env(safe-area-inset-left))] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <ul className="isolate mx-auto flex max-w-xl rounded-[26px] bg-[color-mix(in_oklab,var(--sc-navy)_88%,transparent)] p-1.5 shadow-[0_18px_40px_-12px_rgb(6_20_42/0.55)] ring-1 ring-white/10 backdrop-blur-xl">
         {MAIN_NAV.map((item) => {

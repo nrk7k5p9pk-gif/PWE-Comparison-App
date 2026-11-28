@@ -223,9 +223,7 @@
           },
           {
             "title": "The limits at a glance",
-            "text": [
-              "The 800 W limit has applied since 28 August 2026; before that it was 700 W."
-            ],
+            "text": ["The 800 W limit has applied since 28 August 2026; before that it was 700 W."],
             "points": [
               "Up to 800 W without feed-in: no registration",
               "Up to 800 W with feed-in: comunicação prévia",
@@ -291,9 +289,7 @@
           },
           {
             "title": "Taxes",
-            "text": [
-              "There is no IRS tax deduction for solar systems."
-            ]
+            "text": ["There is no IRS tax deduction for solar systems."]
           },
           {
             "title": "In SolarCheck",
@@ -354,9 +350,7 @@
           },
           {
             "title": "Wind",
-            "text": [
-              "In exposed locations, ask about the structural design and fixings."
-            ]
+            "text": ["In exposed locations, ask about the structural design and fixings."]
           }
         ]
       }
@@ -768,7 +762,16 @@
     "other": "Watch out with {{name}}: {{list}}."
   },
   "report": {
-    "open": "View report"
+    "open": "View report",
+    "title": "Comparison of your solar offers",
+    "print": "Print or save as PDF",
+    "created": "Created on {{date}}",
+    "household": "Household: {{consumption}} kWh a year, electricity price {{price}} per kWh, {{share}} during the day.",
+    "empty": "The report needs at least one offer in the comparison.",
+    "flagsTitle": "Warnings per offer",
+    "noFlags": "Nothing unusual.",
+    "assumptionsTitle": "Basis of the calculation",
+    "assumptions": "Yield {{yield}} kWh per kWp facing south, electricity price increase {{increase}} a year, surplus {{feedIn}} per kWh, {{years}} years considered, no subsidies."
   },
   "expert": {
     "showFormulas": "View assumptions and formulas",
@@ -872,6 +875,25 @@
         "formula": "Rating = weighted average of the categories − 6 per important warning − 3 per other warning",
         "text": "Price: lower end of the market range 100, upper end 50 points. Value for money: payback up to 6 years 100, from 20 years 0 points. Components: known brand 100, other 60, not stated 30. Warranties: measured against the guide values. What’s included: share of items included (without wallbox). Fit: self-sufficiency and self-consumption, minus an allowance for an oversized battery."
       }
+    }
+  },
+  "backup": {
+    "title": "Back up and transfer data",
+    "text": "Save your household, offers, attachments and custom values as a file – for example to move them to another device.",
+    "export": "Export data",
+    "import": "Import data",
+    "replace": "Replace data",
+    "exported": "The backup has been created.",
+    "imported_one": "Import complete: {{count}} offer.",
+    "imported_other": "Import complete: {{count}} offers.",
+    "confirm_one": "The file contains {{count}} offer. It replaces your household and all {{current}} offers on this device.",
+    "confirm_other": "The file contains {{count}} offers. It replaces your household and all {{current}} offers on this device.",
+    "error": {
+      "invalidJson": "The file can’t be read. Choose a backup exported from SolarCheck.",
+      "wrongFormat": "This isn’t a SolarCheck backup. Choose a file created with “Export data”.",
+      "newerVersion": "The backup comes from a newer app version. Update SolarCheck and try again.",
+      "invalidData": "The backup is incomplete. Export the data on the other device again.",
+      "exportFailed": "The backup couldn’t be created. Please try again."
     }
   }
 }

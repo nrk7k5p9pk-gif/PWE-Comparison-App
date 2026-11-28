@@ -24,3 +24,8 @@ export async function loadAttachment(id: string): Promise<Blob | undefined> {
 export async function deleteAttachment(id: string): Promise<void> {
   if (available()) await del(key(id));
 }
+
+/** Datei unter einer bestimmten ID ablegen (beim Import einer Sicherung). */
+export async function putAttachment(id: string, blob: Blob): Promise<void> {
+  if (available()) await set(key(id), blob);
+}

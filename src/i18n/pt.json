@@ -223,9 +223,7 @@
           },
           {
             "title": "Os limites em resumo",
-            "text": [
-              "O limite de 800 W aplica-se desde 28 de agosto de 2026; antes era de 700 W."
-            ],
+            "text": ["O limite de 800 W aplica-se desde 28 de agosto de 2026; antes era de 700 W."],
             "points": [
               "Até 800 W sem injeção: sem registo",
               "Até 800 W com injeção: comunicação prévia",
@@ -291,9 +289,7 @@
           },
           {
             "title": "Impostos",
-            "text": [
-              "Não existe dedução no IRS para sistemas solares."
-            ]
+            "text": ["Não existe dedução no IRS para sistemas solares."]
           },
           {
             "title": "No SolarCheck",
@@ -354,9 +350,7 @@
           },
           {
             "title": "Vento",
-            "text": [
-              "Em locais expostos, pergunte pela estrutura e pela fixação."
-            ]
+            "text": ["Em locais expostos, pergunte pela estrutura e pela fixação."]
           }
         ]
       }
@@ -768,7 +762,16 @@
     "other": "Atenção com {{name}}: {{list}}."
   },
   "report": {
-    "open": "Ver relatório"
+    "open": "Ver relatório",
+    "title": "Comparação das suas propostas solares",
+    "print": "Imprimir ou guardar em PDF",
+    "created": "Criado a {{date}}",
+    "household": "Casa: {{consumption}} kWh por ano, eletricidade a {{price}} por kWh, {{share}} durante o dia.",
+    "empty": "O relatório precisa de pelo menos uma proposta na comparação.",
+    "flagsTitle": "Alertas por proposta",
+    "noFlags": "Nada de invulgar.",
+    "assumptionsTitle": "Bases do cálculo",
+    "assumptions": "Produção de {{yield}} kWh por kWp virado a sul, aumento da eletricidade de {{increase}} por ano, excedente a {{feedIn}} por kWh, {{years}} anos considerados, sem apoios."
   },
   "expert": {
     "showFormulas": "Ver pressupostos e fórmulas",
@@ -872,6 +875,25 @@
         "formula": "Avaliação = média ponderada das categorias − 6 por alerta importante − 3 por outro alerta",
         "text": "Preço: limite inferior do intervalo de mercado 100, limite superior 50 pontos. Rentabilidade: retorno até 6 anos 100, a partir de 20 anos 0 pontos. Componentes: marca conhecida 100, outra 60, não indicada 30. Garantias: medidas pelos valores de referência. O que está incluído: parte dos itens incluídos (sem wallbox). Adequação: autossuficiência e autoconsumo, com desconto para bateria grande demais."
       }
+    }
+  },
+  "backup": {
+    "title": "Guardar e transferir dados",
+    "text": "Guarde a casa, as propostas, os anexos e os valores próprios num ficheiro – por exemplo, para os passar para outro dispositivo.",
+    "export": "Exportar dados",
+    "import": "Importar dados",
+    "replace": "Substituir dados",
+    "exported": "A cópia de segurança foi criada.",
+    "imported_one": "Importação concluída: {{count}} proposta.",
+    "imported_other": "Importação concluída: {{count}} propostas.",
+    "confirm_one": "O ficheiro contém {{count}} proposta. Substitui a sua casa e todas as {{current}} propostas neste dispositivo.",
+    "confirm_other": "O ficheiro contém {{count}} propostas. Substitui a sua casa e todas as {{current}} propostas neste dispositivo.",
+    "error": {
+      "invalidJson": "Não é possível ler o ficheiro. Escolha uma cópia exportada do SolarCheck.",
+      "wrongFormat": "Isto não é uma cópia do SolarCheck. Escolha um ficheiro criado com «Exportar dados».",
+      "newerVersion": "A cópia vem de uma versão mais recente da aplicação. Atualize o SolarCheck e tente de novo.",
+      "invalidData": "A cópia está incompleta. Exporte os dados de novo no outro dispositivo.",
+      "exportFailed": "Não foi possível criar a cópia. Tente de novo."
     }
   }
 }

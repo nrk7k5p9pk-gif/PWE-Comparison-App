@@ -5,9 +5,7 @@ import { hrefFor } from '../../app/routes';
 import { Button } from '../../components/Button';
 import { BrandMark } from '../../components/Logo';
 import { FlagDot } from '../../components/RedFlagList';
-import { useFlagText } from '../../components/flagText';
 import { ScoreRing } from '../../components/ScoreRing';
-import { LOCALES } from '../../i18n/languages';
 import { PageHeader } from '../../components/Page';
 import { SkeletonRows } from '../../components/Skeleton';
 import { CheckIcon, PlusIcon } from '../../components/icons';
@@ -18,13 +16,21 @@ import { MAX_COMPARE, selectCompareOffers, useCalcSettings, useData } from '../.
 import { DemoBadge } from '../offers/OfferList';
 import type { CompareColumn, CompareGroup, Verdict } from './compareModel';
 import { formatValue } from './formatValue';
+import { useVerdictText } from './useVerdictText';
+import { ReportPage } from './ReportPage';
+import type { PageProps } from '../../App';
 import { buildColumns, buildGroups, buildVerdict } from './compareModel';
 
 // Diagramme (Recharts) erst laden, wenn der Vergleich geöffnet wird – hält den App-Start schlank.
 const CompareCharts = lazy(() => import('./CompareCharts'));
 
-/** Vergleich (CLAUDE.md 4.4): Tabelle auf dem iPad, wischbare Karten auf dem Handy. */
-export function ComparePage() {
+/** Vergleich (CLAUDE.md 4.4) bzw. Bericht (#/compare/report). */
+export function ComparePage({ params }: PageProps) {
+  return params[0] === 'report' ? <ReportPage /> : <CompareOverview />;
+}
+
+/** Tabelle auf dem iPad, wischbare Karten auf dem Handy. */
+function CompareOverview() {
   const { t } = useTranslation();
   const hydrated = useData((s) => s.hydrated);
   const offers = useData((s) => s.offers);
@@ -162,14 +168,9 @@ function Selection() {
 /** Signatur-Element: das beste Angebot mit einmaligem warmem Sonnenschein und Klartext-Fazit. */
 function WinnerStage({ columns, verdict }: { columns: CompareColumn[]; verdict: Verdict }) {
   const { t } = useTranslation();
-  const f = useFormatters();
-  const flagText = useFlagText();
+  const text = useVerdictText()(columns, verdict);
   const best = columns[verdict.bestIndex];
   if (!best?.score) return null;
-  const name = (c: CompareColumn | undefined) => c?.offer.installer || t('offer.unnamed');
-  const list = (items: string[]) =>
-    new Intl.ListFormat(LOCALES[f.language], { style: 'long', type: 'conjunction' }).format(items);
-  const economic = verdict.economicIndex !== null ? columns[verdict.economicIndex] : null;
 
   return (
     <section
@@ -191,7 +192,7 @@ function WinnerStage({ columns, verdict }: { columns: CompareColumn[]; verdict: 
             id="winner-title"
             className="headline tablet:text-[44px] mt-2 text-[34px] leading-[1.05] font-[680]"
           >
-            {name(best)}
+            {text.name}
           </h2>
           {best.offer.isDemo && (
             <span className="mt-3 inline-block rounded-full bg-white/12 px-2.5 py-0.5 text-[12.5px] font-semibold ring-1 ring-white/25">
@@ -199,39 +200,20 @@ function WinnerStage({ columns, verdict }: { columns: CompareColumn[]; verdict: 
             </span>
           )}
           <p className="mt-4 text-[17px] leading-relaxed text-white/90">
-            {t('verdict.lead', { score: best.score.total, count: verdict.gap ?? 0 })}{' '}
-            {verdict.strengths.length > 0 &&
-              t('verdict.strengths', {
-                list: list(verdict.strengths.map((k) => t(`verdict.strength.${k}`))),
-              })}
+            {text.lead} {text.strengths}
           </p>
-          {economic?.analysis && (
-            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">
-              {t('verdict.economic', {
-                name: name(economic),
-                profit: f.eur(economic.analysis.economics.profitAfter25YearsEur ?? 0),
-                count: economic.flags.length,
-              })}
-            </p>
+          {text.economic && (
+            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">{text.economic}</p>
           )}
-          {verdict.bestFlags.length > 0 && (
-            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">
-              {t('verdict.bestFlags', {
-                list: list(verdict.bestFlags.map((fl) => flagText(fl, 'short'))),
-              })}
-            </p>
+          {text.bestFlags && (
+            <p className="mt-3 text-[15.5px] leading-relaxed text-white/80">{text.bestFlags}</p>
           )}
-          {verdict.others.length > 0 && (
+          {text.others.length > 0 && (
             <ul className="mt-5 flex flex-col gap-2.5 border-t border-white/12 pt-5">
-              {verdict.others.map((o, i) => (
+              {text.others.map((o, i) => (
                 <li key={o.index} className="flex gap-3 text-[15px] leading-relaxed text-white/85">
                   <FlagDot delay={1 + i * 0.15} />
-                  <span>
-                    {t('verdict.other', {
-                      name: name(columns[o.index]),
-                      list: list(o.flags.map((fl) => flagText(fl, 'short'))),
-                    })}
-                  </span>
+                  <span>{o.text}</span>
                 </li>
               ))}
             </ul>

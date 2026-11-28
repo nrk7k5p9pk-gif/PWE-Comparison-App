@@ -31,7 +31,7 @@ beforeEach(() => {
 describe('Vergleich', () => {
   it('ohne zwei Angebote: leerer Zustand mit Beispielen', async () => {
     const user = userEvent.setup();
-    render(<ComparePage />);
+    render(<ComparePage params={[]} />);
     expect(screen.getByRole('heading', { name: /zwei Angebote/ })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Beispiele ansehen' }));
     expect(screen.getByRole('heading', { name: 'Nebeneinander' })).toBeInTheDocument();
@@ -40,7 +40,7 @@ describe('Vergleich', () => {
   it('iPad: Tabelle mit hervorgehobenem Bestwert und Gewinner', () => {
     setWidth(1180);
     useData.getState().loadDemoOffers();
-    render(<ComparePage />);
+    render(<ComparePage params={[]} />);
     const table = screen.getByRole('table', { name: 'Nebeneinander' });
     const priceRow = within(table).getByRole('row', { name: /^Endpreis/ });
     const cells = within(priceRow).getAllByRole('cell');
@@ -61,7 +61,7 @@ describe('Vergleich', () => {
   it('Handy: wischbare Karten statt Tabelle', () => {
     setWidth(393);
     useData.getState().loadDemoOffers();
-    render(<ComparePage />);
+    render(<ComparePage params={[]} />);
     expect(screen.queryByRole('table')).toBeNull();
     const cards = screen.getByRole('list', { name: /seitlich wischen/ });
     expect(within(cards).getAllByRole('listitem')).toHaveLength(3);
@@ -71,7 +71,7 @@ describe('Vergleich', () => {
     const user = userEvent.setup();
     setWidth(1180);
     useData.getState().loadDemoOffers();
-    render(<ComparePage />);
+    render(<ComparePage params={[]} />);
     await user.click(screen.getByRole('button', { name: 'Exemplo Solar C', pressed: true }));
     expect(useData.getState().compareIds).toEqual(['demo-a', 'demo-b']);
     expect(screen.getByRole('button', { name: 'Exemplo Solar A', pressed: true })).toBeDisabled();

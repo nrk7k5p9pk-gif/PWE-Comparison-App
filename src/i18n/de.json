@@ -223,9 +223,7 @@
           },
           {
             "title": "Die Grenzen im Überblick",
-            "text": [
-              "Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."
-            ],
+            "text": ["Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."],
             "points": [
               "Bis 800 W ohne Einspeisung: keine Anmeldung",
               "Bis 800 W mit Einspeisung: comunicação prévia",
@@ -291,9 +289,7 @@
           },
           {
             "title": "Steuern",
-            "text": [
-              "Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."
-            ]
+            "text": ["Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."]
           },
           {
             "title": "In SolarCheck",
@@ -354,9 +350,7 @@
           },
           {
             "title": "Wind",
-            "text": [
-              "In exponierten Lagen nach Statik und Befestigung fragen."
-            ]
+            "text": ["In exponierten Lagen nach Statik und Befestigung fragen."]
           }
         ]
       }
@@ -768,7 +762,16 @@
     "other": "Achtung bei {{name}}: {{list}}."
   },
   "report": {
-    "open": "Bericht ansehen"
+    "open": "Bericht ansehen",
+    "title": "Vergleich deiner Solarangebote",
+    "print": "Drucken oder als PDF sichern",
+    "created": "Erstellt am {{date}}",
+    "household": "Haushalt: {{consumption}} kWh im Jahr, Strompreis {{price}} pro kWh, {{share}} tagsüber.",
+    "empty": "Für den Bericht braucht es mindestens ein Angebot im Vergleich.",
+    "flagsTitle": "Hinweise je Angebot",
+    "noFlags": "Keine Auffälligkeiten.",
+    "assumptionsTitle": "Grundlagen der Rechnung",
+    "assumptions": "Ertrag {{yield}} kWh pro kWp bei Südausrichtung, Strompreissteigerung {{increase}} pro Jahr, Überschuss {{feedIn}} pro kWh, Betrachtung über {{years}} Jahre, ohne Förderungen."
   },
   "expert": {
     "showFormulas": "Annahmen und Formeln ansehen",
@@ -872,6 +875,25 @@
         "formula": "Bewertung = gewichteter Durchschnitt der Kategorien − 6 je wichtigem Hinweis − 3 je weiterem Hinweis",
         "text": "Preis: Korridor-Untergrenze 100, -Obergrenze 50 Punkte. Wirtschaftlichkeit: Amortisation bis 6 Jahre 100, ab 20 Jahren 0 Punkte. Komponenten: bekannte Marke 100, andere 60, ohne Angabe 30. Garantien: an den Richtwerten gemessen. Leistungsumfang: Anteil der enthaltenen Punkte (ohne Wallbox). Passung: Eigenversorgung und Eigenverbrauch, Abzug bei zu großem Speicher."
       }
+    }
+  },
+  "backup": {
+    "title": "Daten sichern und übertragen",
+    "text": "Haushalt, Angebote, Anhänge und eigene Werte als Datei sichern – zum Beispiel, um sie auf ein anderes Gerät zu übertragen.",
+    "export": "Daten exportieren",
+    "import": "Daten importieren",
+    "replace": "Daten ersetzen",
+    "exported": "Die Sicherung wurde erstellt.",
+    "imported_one": "Import abgeschlossen: {{count}} Angebot.",
+    "imported_other": "Import abgeschlossen: {{count}} Angebote.",
+    "confirm_one": "Die Datei enthält {{count}} Angebot. Sie ersetzt deinen Haushalt und alle {{current}} Angebote auf diesem Gerät.",
+    "confirm_other": "Die Datei enthält {{count}} Angebote. Sie ersetzt deinen Haushalt und alle {{current}} Angebote auf diesem Gerät.",
+    "error": {
+      "invalidJson": "Die Datei lässt sich nicht lesen. Wähl eine Sicherung, die mit SolarCheck exportiert wurde.",
+      "wrongFormat": "Das ist keine SolarCheck-Sicherung. Wähl eine Datei, die mit „Daten exportieren“ erstellt wurde.",
+      "newerVersion": "Die Sicherung stammt aus einer neueren App-Version. Aktualisiere SolarCheck und versuch es erneut.",
+      "invalidData": "Die Sicherung ist unvollständig. Exportier die Daten auf dem anderen Gerät noch einmal.",
+      "exportFailed": "Die Sicherung konnte nicht erstellt werden. Versuch es noch einmal."
     }
   }
 }
