@@ -29,12 +29,14 @@ beforeEach(() => {
 });
 
 describe('Vergleich', () => {
-  it('ohne zwei Angebote: leerer Zustand mit Beispielen', async () => {
-    const user = userEvent.setup();
+  it('ohne zwei Angebote: leerer Zustand führt zu den Firmenpreisen', () => {
     render(<ComparePage params={[]} />);
     expect(screen.getByRole('heading', { name: /zwei Angebote/ })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Beispiele ansehen' }));
-    expect(screen.getByRole('heading', { name: 'Nebeneinander' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Firmenpreise ansehen' })).toHaveAttribute(
+      'href',
+      '#/offers',
+    );
+    expect(screen.queryByRole('button', { name: /Beispiele/ })).not.toBeInTheDocument();
   });
 
   it('iPad: Tabelle mit hervorgehobenem Bestwert und Gewinner', () => {

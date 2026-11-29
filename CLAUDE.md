@@ -98,10 +98,10 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 ### 4.7 Daten & Export
 - Alles lokal; Export/Import als JSON (Backup, Übertragung auf anderes Gerät)
 - Vergleichsbericht als PDF bzw. druckoptimierte Seite (Teilen-Menü von iOS nutzen)
-- Beispieldaten („Demo-Angebote“) zum Ausprobieren, klar als Beispiel markiert
+- **Keine erfundenen Beispiel-Angebote in der App** (seit v0.7.0, Wunsch des Nutzers): Es zählen nur echte Firmenpreise (4.8) und Angebote, die der Nutzer selbst bekommen hat. `src/data/demoOffers.ts` dient nur noch als Testdaten; beim Laden werden alte Beispiele aus dem Gerätespeicher entfernt.
 
 ### 4.8 Marktpreise (seit v0.6.0)
-- Unter „Angebote → Marktpreise“ (`#/offers/market`): **öffentlich veröffentlichte** Richtpreise von Anbietern, die in der Algarve installieren, für den eigenen Haushalt durchgerechnet (Amortisation, €/kWp, Gewinn über 25 Jahre). Pakete mit genauer Größe lassen sich mit einem Tipp in die eigenen Angebote übernehmen.
+- **Startansicht von „Angebote“** ist „Firmenpreise“ (`#/offers`, alter Link `#/offers/market` geht weiter): **öffentlich veröffentlichte** Richtpreise von Anbietern, die in der Algarve installieren, für den eigenen Haushalt durchgerechnet (Amortisation, €/kWp, Gewinn über 25 Jahre). Pakete mit genauer Größe kommen mit einem Tipp auf „Vergleichen“ in den Vergleich (feste Id `market-<paket-id>`, zweiter Tipp nimmt sie heraus); eine Leiste unten führt zum Vergleich. Eigene Angebote liegen unter „Meine Angebote“ (`#/offers/mine`).
 - Daten in **`src/data/marktpreise.json`** (von Hand im Browser bearbeitbar, Anleitung `docs/MARKTPREISE-BEARBEITEN.md`), eingelesen und geprüft in `src/data/marketOffers.ts`. Fehler in der Datei lassen den Test „enthält keine Fehler“ scheitern – dann wird nicht veröffentlicht. Feldnamen und Fehlermeldungen bleiben deutsch und verständlich. Quellen und Regeln in `docs/fachwissen-algarve.md` Abschnitt 14. **Nur Preise aufnehmen, die der Anbieter selbst veröffentlicht hat** (Website, Preisliste, Beispielangebot) – mit Quelle, Stand-Datum, Preisbasis (bar / Raten / „ab“) und Angabe, ob IVA enthalten ist. Nichts schätzen, keine Vergleichsportale als einzige Quelle, keine Preise aus der Zeit mit 6 % IVA (vor 1.7.2025).
 - Anbieter ohne veröffentlichte Preise erscheinen unter „Preis auf Anfrage“.
 - Hinweis für landwirtschaftliche Betriebe (Förderungen, größere Anlagen, Solarpumpen) mit Link zum Wissens-Thema „Solar für Landwirtschaft“ (Fachwissen Abschnitt 15).

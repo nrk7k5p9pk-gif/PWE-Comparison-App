@@ -3,8 +3,8 @@ import { emptyOffer, emptyScope } from './defaults';
 import type { Offer } from './types';
 
 /**
- * Drei Beispiel-Angebote zum Ausprobieren (CLAUDE.md 4.7). Erfundene Anbieter, keine echten
- * Angebote. Größen und Preise liegen in den Korridoren aus docs/fachwissen-algarve.md:
+ * Drei erfundene Test-Angebote – nur für automatische Tests, die App zeigt sie nicht mehr an
+ * (seit v0.7.0 zählen nur echte Firmenpreise und eigene Angebote). Größen und Preise liegen in den Korridoren aus docs/fachwissen-algarve.md:
  * - A: 17.000 € inkl. IVA, mit Speicher (Beispielpreis aus dem Fachwissen)
  * - B: 14.800 € zzgl. IVA = 18.204 € brutto (IVA-Beispiel aus dem Fachwissen), großer Speicher,
  *      optimistische Ertragsangabe und hohe Anzahlung

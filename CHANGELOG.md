@@ -2,14 +2,19 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [0.6.1] – 2026-11-29 · Firmenpreise sichtbar
+## [0.7.0] – 2026-11-29 · Echte Firmenpreise statt Beispiele
 
 ### Geändert
 
-- „Meine Angebote“ zeigt oben einen deutlichen Hinweis auf die echten Firmenpreise. Solange nur
-  Beispiele in der Liste stehen, sagt er auch, dass diese nur Beispiele sind.
-- Die installierte App holt sich neue Versionen jetzt selbst: beim Start, beim Zurückwechseln in
-  die App und stündlich. Vorher blieb auf dem iPad oft die alte Version stehen.
+- **Keine Beispiel-Angebote mehr.** Die App zeigt nur echte, veröffentlichte Firmenpreise und
+  Angebote, die du selbst bekommen hast. Alte Beispiele werden beim Start automatisch entfernt.
+- **„Angebote“ öffnet jetzt die Firmenpreise.** Eigene Angebote liegen unter „Meine Angebote“.
+- **Firmenpakete direkt vergleichen:** Ein Tipp auf „Vergleichen“ nimmt ein Paket in den Vergleich
+  auf, ein zweiter nimmt es wieder heraus. Eine Leiste unten zeigt, wie viele ausgewählt sind, und
+  führt zum Vergleich. Übernommene Pakete tragen den Namen des Pakets und die Marke „Firmenpreis“.
+- Startseite, Haushalt und leere Zustände führen zu den Firmenpreisen.
+- Die installierte App holt sich neue Versionen selbst: beim Start, beim Zurückwechseln in die
+  App und stündlich. Vorher blieb auf dem iPad oft die alte Version stehen.
 
 ## [0.6.0] – 2026-11-29 · Marktpreise & Landwirtschaft
 

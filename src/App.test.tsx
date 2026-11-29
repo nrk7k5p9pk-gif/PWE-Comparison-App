@@ -48,7 +48,7 @@ describe('App-Hülle', () => {
   it('wechselt die Seite über den Hash und markiert den aktiven Eintrag', async () => {
     render(<App />);
     await navigate('#/offers');
-    expect(screen.getByRole('heading', { level: 1, name: 'Offers' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Installer prices' })).toBeVisible();
     for (const link of screen.getAllByRole('link', { name: 'Offers' })) {
       expect(link).toHaveAttribute('aria-current', 'page');
     }

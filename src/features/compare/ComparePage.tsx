@@ -13,7 +13,7 @@ import { BREAKPOINTS, useMediaQuery } from '../../lib/useMediaQuery';
 import { DURATION, EASE_IOS, staggerContainer, staggerItem } from '../../lib/motion';
 import { useFormatters } from '../../lib/useFormatters';
 import { MAX_COMPARE, selectCompareOffers, useCalcSettings, useData } from '../../store/data';
-import { DemoBadge } from '../offers/OfferList';
+import { SourceBadge } from '../offers/OfferList';
 import type { CompareColumn, CompareGroup, Verdict } from './compareModel';
 import { formatValue } from './formatValue';
 import { useVerdictText } from './useVerdictText';
@@ -95,7 +95,6 @@ function CompareOverview() {
 
 function Empty({ count }: { count: number }) {
   const { t } = useTranslation();
-  const loadDemoOffers = useData((s) => s.loadDemoOffers);
   return (
     <div className="bg-surface relative mx-auto flex max-w-[760px] flex-col items-center overflow-hidden rounded-[22px] px-6 pt-14 pb-12 text-center shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06]">
       <div
@@ -108,12 +107,10 @@ function Empty({ count }: { count: number }) {
         {count === 1 ? t('compare.emptyOne') : t('compare.emptyText')}
       </p>
       <div className="relative mt-7 flex flex-wrap justify-center gap-3">
-        <Button href={hrefFor('offers', 'new')}>
+        <Button href={hrefFor('offers')}>{t('offers.toMarket')}</Button>
+        <Button variant="secondary" href={hrefFor('offers', 'new')}>
           <PlusIcon className="size-[18px]" strokeWidth={2.2} />
           {t('offers.add')}
-        </Button>
-        <Button variant="secondary" onClick={loadDemoOffers}>
-          {t('offers.loadDemos')}
         </Button>
       </div>
     </div>
@@ -194,11 +191,6 @@ function WinnerStage({ columns, verdict }: { columns: CompareColumn[]; verdict: 
           >
             {text.name}
           </h2>
-          {best.offer.isDemo && (
-            <span className="mt-3 inline-block rounded-full bg-white/12 px-2.5 py-0.5 text-[12.5px] font-semibold ring-1 ring-white/25">
-              {t('common.example')}
-            </span>
-          )}
           <p className="mt-4 text-[17px] leading-relaxed text-white/90">
             {text.lead} {text.strengths}
           </p>
@@ -254,7 +246,7 @@ function OfferHeader({ column }: { column: CompareColumn }) {
           {column.offer.installer || t('offer.unnamed')}
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-1.5">
-          {column.offer.isDemo && <DemoBadge />}
+          <SourceBadge offer={column.offer} />
           {column.flags.length > 0 && (
             <span className="text-ink-muted inline-flex items-center gap-1.5 text-[12.5px] font-medium">
               <span className="bg-coral size-2 rounded-full" />

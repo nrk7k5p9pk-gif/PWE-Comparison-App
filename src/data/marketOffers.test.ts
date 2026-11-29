@@ -155,7 +155,8 @@ describe('Marktpreise – Übernahme in eigene Angebote', () => {
     expect(isAnalyzable(offer)).toBe(true);
     expect(offer.vatMode).toBe('included');
     expect(offerGrossPrice(offer)).toBe(pkg.priceGrossEur);
-    expect(offer.installer).toBe('Goldenergy');
+    expect(offer.installer).toBe('Goldenergy Kit 8 painéis');
+    expect(offer.id).toBe('market-goldenergy-kit-8-paineis');
     expect(offer.modules).toMatchObject({ powerW: 450, count: 8 });
     expect(offer.warranties.inverterYears).toBe(5);
     expect(offer.scope.dgegRegistration).toBe(true);

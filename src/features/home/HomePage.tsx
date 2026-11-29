@@ -45,7 +45,7 @@ export function HomePage() {
               {t('home.ctaHousehold')}
             </a>
             <a
-              href={hrefFor('offers', 'new')}
+              href={hrefFor('offers')}
               className="press inline-flex min-h-12 items-center rounded-full bg-white/12 px-6 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/18"
             >
               {t('home.ctaOffer')}
@@ -91,7 +91,7 @@ function Steps() {
     },
     {
       key: 'offers',
-      href: offerCount > 0 ? hrefFor('offers') : hrefFor('offers', 'new'),
+      href: hrefFor('offers'),
       title: t('home.step2Title'),
       text: t('home.step2Text'),
       action: offerCount > 0 ? t('home.step2ActionList') : t('home.step2Action'),

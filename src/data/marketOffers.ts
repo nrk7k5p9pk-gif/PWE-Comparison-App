@@ -380,7 +380,8 @@ export function packageToOffer(p: MarketPackage, note: string, now = new Date())
   for (const item of p.includes) scope[item] = true;
   return {
     ...base,
-    installer: p.provider,
+    id: marketOfferId(p),
+    installer: p.name.includes(p.provider) ? p.name : `${p.provider} ${p.name}`,
     offerDate: p.source.asOf,
     price: p.priceGrossEur,
     vatMode: p.vatIncluded === false ? 'excluded' : p.vatIncluded === null ? 'unknown' : 'included',
@@ -401,6 +402,16 @@ export function packageToOffer(p: MarketPackage, note: string, now = new Date())
     paymentPlan: p.basis === 'installments60' ? '60 ×' : '',
     notes: note,
   };
+}
+
+/** Feste Angebots-Id für ein übernommenes Firmenpaket – so weiß die App, ob es schon im Vergleich ist. */
+export function marketOfferId(p: MarketPackage): string {
+  return `market-${p.id}`;
+}
+
+/** Stammt das Angebot aus den veröffentlichten Firmenpreisen? */
+export function isMarketOffer(offer: Pick<Offer, 'id'>): boolean {
+  return offer.id.startsWith('market-');
 }
 
 /** Anlagengröße, die den Jahresverbrauch rechnerisch deckt. */

@@ -35,8 +35,8 @@
     "stepsTitle": "So funktioniert’s",
     "step1Title": "Haushalt beschreiben",
     "step1Text": "Verbrauch, Strompreis und Dach – einmal eingeben.",
-    "step2Title": "Angebote erfassen",
-    "step2Text": "Preis, Komponenten, Garantien und Leistungsumfang jedes Angebots.",
+    "step2Title": "Angebote auswählen",
+    "step2Text": "Pakete der Firmen auswählen oder ein Angebot eintragen, das du bekommen hast.",
     "step3Title": "Vergleichen",
     "step3Text": "Kennzahlen, Diagramme und das wirtschaftlichste Angebot nebeneinander.",
     "vatTitle": "Der niedrigere Preis ist nicht immer günstiger",
@@ -44,9 +44,9 @@
     "vatHint": "SolarCheck vergleicht immer Bruttopreise (inkl. IVA).",
     "privacy": "Deine Daten bleiben auf diesem Gerät. Kein Konto, keine Cloud.",
     "heroTitle": "Erkenne, welches Solarangebot sich wirklich lohnt.",
-    "heroText": "Trag deine Angebote ein – SolarCheck macht aus unterschiedlichen Preisen, IVA, Speichern und Garantien einen fairen Vergleich für dein Haus in der Algarve.",
+    "heroText": "Vergleiche die veröffentlichten Preise der Solarfirmen und die Angebote, die du selbst bekommen hast. SolarCheck rechnet IVA, Speicher und Garantien für dein Haus in der Algarve fair durch.",
     "ctaHousehold": "Haushalt beschreiben",
-    "ctaOffer": "Angebot hinzufügen",
+    "ctaOffer": "Firmenpreise ansehen",
     "skyLabel": "Der heutige Sonnenbogen über Lagos",
     "sunNow": "Gerade steht die Sonne in Lagos {{degrees}}° über dem Horizont.",
     "sunBeforeRise": "In Lagos ist es noch dunkel. Die Sonne geht um {{time}} auf.",
@@ -54,7 +54,7 @@
     "sunrise": "Aufgang {{time}}",
     "sunset": "Untergang {{time}}",
     "step1Action": "Hier starten",
-    "step2Action": "Angebot hinzufügen",
+    "step2Action": "Firmenpreise ansehen",
     "step3Action": "Vergleich öffnen",
     "vatOfferA": "Angebot A",
     "vatOfferAValue": "{{amount}} inkl. IVA",
@@ -65,7 +65,7 @@
     "stepDone": "Erledigt",
     "step1ActionDone": "Haushalt anpassen",
     "step2ActionMore": "Weiteres Angebot hinzufügen",
-    "step2ActionList": "Angebote ansehen"
+    "step2ActionList": "Firmenpreise ansehen"
   },
   "profile": {
     "title": "Dein Haushalt",
@@ -125,7 +125,7 @@
       "airConditioning": "Klimaanlage"
     },
     "summary": "Heute zahlst du rund {{cost}} im Jahr für Strom. Davon verbrauchst du etwa {{day}} tagsüber und {{night}} abends und nachts.",
-    "toOffers": "Zu den Angeboten"
+    "toOffers": "Firmenpreise ansehen"
   },
   "offers": {
     "title": "Angebote",
@@ -134,15 +134,14 @@
     "compare": "Angebote vergleichen",
     "profileHint": "Die Kennzahlen nutzen noch typische Werte statt deiner eigenen.",
     "profileLink": "Haushalt beschreiben",
-    "demoNote": "Die Beispiele sind erfunden und nur zum Ausprobieren da.",
-    "removeDemos": "Beispiele entfernen",
-    "loadDemos": "Beispiele ansehen",
-    "emptyTitle": "Noch keine Angebote",
-    "emptyText": "Trag dein erstes Angebot ein – ein kurzer Assistent führt dich durch die wichtigsten Angaben. Oder sieh dir zuerst drei Beispiele an.",
+    "emptyTitle": "Noch nichts ausgewählt",
+    "emptyText": "Wähle unter „Firmenpreise“ Pakete für den Vergleich aus. Hast du selbst ein Angebot bekommen, trag es hier ein.",
     "batteryKwh": "{{value}} kWh Speicher",
     "grossFromNet": "{{net}} + {{rate}} IVA",
     "inclVat": "inkl. IVA",
-    "vatUnclear": "IVA unklar"
+    "vatUnclear": "IVA unklar",
+    "toMarket": "Firmenpreise ansehen",
+    "marketBadge": "Firmenpreis"
   },
   "compare": {
     "title": "Vergleich",
@@ -152,7 +151,7 @@
     "groupMoney": "Wirtschaftlichkeit",
     "groupWarranty": "Garantien",
     "emptyTitle": "Zum Vergleichen braucht es zwei Angebote",
-    "emptyText": "Trag mindestens zwei Angebote ein – oder sieh dir drei Beispiele an, um zu sehen, wie der Vergleich funktioniert.",
+    "emptyText": "Wähle unter „Firmenpreise“ mindestens zwei Pakete aus oder trag eigene Angebote ein.",
     "emptyOne": "Du hast bisher ein Angebot. Füg ein zweites hinzu – oder sieh dir zuerst drei Beispiele an.",
     "selection": "Im Vergleich (bis zu {{max}})",
     "winnerLabel": "Über 25 Jahre am wirtschaftlichsten",
@@ -929,9 +928,9 @@
   },
   "market": {
     "tabOwn": "Meine Angebote",
-    "tabMarket": "Marktpreise",
+    "tabMarket": "Firmenpreise",
     "tabsLabel": "Angebote",
-    "title": "Marktpreise",
+    "title": "Firmenpreise",
     "description": "Veröffentlichte Richtpreise von Anbietern, die in der Algarve installieren – für deinen Haushalt durchgerechnet. Der echte Preis steht erst nach der Besichtigung fest.",
     "needTitle": "Was dein Haus braucht",
     "needSize": "Um deinen Jahresverbrauch von {{kwh}} kWh zu decken, brauchst du rund",
@@ -960,7 +959,6 @@
     "paybackLabel": "Amortisiert in",
     "paybackYears": "{{years}} Jahren",
     "paybackNever": "mehr als 25 Jahren",
-    "addToOffers": "Zu meinen Angeboten",
     "website": "Website",
     "transferNote": "Richtpreis von {{source}} (Stand {{date}}). Ersetze ihn durch das echte Angebot, sobald du es hast.",
     "requestTitle": "Preis auf Anfrage",
@@ -973,9 +971,13 @@
     "farmLink": "Solar für Landwirtschaft",
     "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
     "notesTitle": "Hinweise und Quellen",
-    "teaserTitle": "Echte Preise der Firmen",
-    "teaserText": "{{packages}} veröffentlichte Pakete von {{providers}} Anbietern, für deinen Haushalt durchgerechnet. Die Angebote hier unten sind nur Beispiele.",
-    "teaserAction": "Firmenpreise ansehen",
-    "teaserTextEmpty": "{{packages}} veröffentlichte Pakete von {{providers}} Anbietern, für deinen Haushalt durchgerechnet."
+    "addToCompare": "Vergleichen",
+    "inCompare": "Im Vergleich",
+    "removeFromCompare": "{{name}} aus dem Vergleich nehmen",
+    "addNamed": "{{name}} zum Vergleich hinzufügen",
+    "compareBar_one": "{{count}} Angebot im Vergleich",
+    "compareBar_other": "{{count}} Angebote im Vergleich",
+    "compareBarHint": "Wähle noch eins aus, um zu vergleichen.",
+    "compareAction": "Vergleich ansehen"
   }
 }

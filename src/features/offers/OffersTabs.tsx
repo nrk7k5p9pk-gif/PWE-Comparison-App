@@ -7,8 +7,8 @@ import { SPRING_UI } from '../../lib/motion';
 export function OffersTabs({ active }: { active: 'own' | 'market' }) {
   const { t } = useTranslation();
   const tabs = [
-    { id: 'own' as const, label: t('market.tabOwn'), href: hrefFor('offers') },
-    { id: 'market' as const, label: t('market.tabMarket'), href: hrefFor('offers', 'market') },
+    { id: 'market' as const, label: t('market.tabMarket'), href: hrefFor('offers') },
+    { id: 'own' as const, label: t('market.tabOwn'), href: hrefFor('offers', 'mine') },
   ];
   return (
     <nav aria-label={t('market.tabsLabel')} className="mb-7 -mt-2">

@@ -45,7 +45,7 @@ Setze Phase 2 um:
 - Kennzahlen pro Angebot (4.3) mit großen Zahlen in der Display-Schrift, Count-up beim Erscheinen und ⓘ-Erklärungen
 - Vergleich (4.4): auf dem iPad Tabelle mit fixierter erster Spalte und hervorgehobenem Bestwert, auf dem Handy wischbare Karten; Cashflow-Diagramm (Linien wachsen von links) und €/kWp-Balken in den Markenfarben aus 5.4
 - Daten lokal speichern (IndexedDB)
-- drei realistische Demo-Angebote, klar als Beispiel markiert; eines ohne IVA, damit der IVA-Effekt sichtbar wird
+- (früher: drei Demo-Angebote – seit v0.7.0 entfernt, die App zeigt nur echte Firmenpreise und eigene Angebote)
 - die Schritte 1–3 auf der Startseite verlinken auf die echten Seiten; die „Kommt bald“-Platzhalter dieser Bereiche verschwinden
 
 Alle Texte in EN/DE/PT. Arbeite in kleinen Schritten, halte Tests, Lint und Build grün.

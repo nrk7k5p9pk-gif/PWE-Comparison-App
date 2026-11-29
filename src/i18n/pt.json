@@ -35,8 +35,8 @@
     "stepsTitle": "Como funciona",
     "step1Title": "Descrever a casa",
     "step1Text": "Consumo, preço da eletricidade e telhado – introduzidos uma vez.",
-    "step2Title": "Registar propostas",
-    "step2Text": "Preço, componentes, garantias e âmbito de cada proposta.",
+    "step2Title": "Escolher propostas",
+    "step2Text": "Escolha pacotes das empresas ou registe um orçamento que recebeu.",
     "step3Title": "Comparar",
     "step3Text": "Indicadores, gráficos e a proposta mais rentável lado a lado.",
     "vatTitle": "O preço mais baixo nem sempre é o mais barato",
@@ -44,9 +44,9 @@
     "vatHint": "O SolarCheck compara sempre preços com IVA incluído.",
     "privacy": "Os seus dados ficam neste dispositivo. Sem conta, sem nuvem.",
     "heroTitle": "Descubra qual proposta solar compensa mesmo.",
-    "heroText": "Introduza os seus orçamentos e o SolarCheck transforma preços, IVA, baterias e garantias diferentes numa comparação justa para a sua casa no Algarve.",
+    "heroText": "Compare os preços publicados pelas empresas solares e os orçamentos que recebeu. O SolarCheck calcula IVA, baterias e garantias de forma justa para a sua casa no Algarve.",
     "ctaHousehold": "Descrever a casa",
-    "ctaOffer": "Adicionar proposta",
+    "ctaOffer": "Ver preços das empresas",
     "skyLabel": "O percurso do sol hoje sobre Lagos",
     "sunNow": "Neste momento, em Lagos, o sol está {{degrees}}° acima do horizonte.",
     "sunBeforeRise": "Ainda é noite em Lagos. O sol nasce às {{time}}.",
@@ -54,7 +54,7 @@
     "sunrise": "Nascer {{time}}",
     "sunset": "Pôr do sol {{time}}",
     "step1Action": "Começar aqui",
-    "step2Action": "Adicionar proposta",
+    "step2Action": "Ver preços das empresas",
     "step3Action": "Abrir comparação",
     "vatOfferA": "Proposta A",
     "vatOfferAValue": "{{amount}} com IVA",
@@ -65,7 +65,7 @@
     "stepDone": "Concluído",
     "step1ActionDone": "Ajustar a casa",
     "step2ActionMore": "Adicionar outra proposta",
-    "step2ActionList": "Ver propostas"
+    "step2ActionList": "Ver preços das empresas"
   },
   "profile": {
     "title": "A sua casa",
@@ -125,7 +125,7 @@
       "airConditioning": "Ar condicionado"
     },
     "summary": "Hoje paga cerca de {{cost}} por ano de eletricidade. Cerca de {{day}} são consumidos durante o dia e {{night}} ao fim do dia e à noite.",
-    "toOffers": "Ver propostas"
+    "toOffers": "Ver preços das empresas"
   },
   "offers": {
     "title": "Propostas",
@@ -134,15 +134,14 @@
     "compare": "Comparar propostas",
     "profileHint": "Os indicadores ainda usam valores típicos em vez dos seus.",
     "profileLink": "Descrever a casa",
-    "demoNote": "Os exemplos são fictícios e servem apenas para experimentar.",
-    "removeDemos": "Remover exemplos",
-    "loadDemos": "Ver exemplos",
-    "emptyTitle": "Ainda sem propostas",
-    "emptyText": "Registe a sua primeira proposta – um pequeno assistente guia-o pelos dados principais. Ou veja primeiro três exemplos.",
+    "emptyTitle": "Ainda nada escolhido",
+    "emptyText": "Escolha pacotes para a comparação em «Preços das empresas». Se recebeu um orçamento, registe-o aqui.",
     "batteryKwh": "Bateria de {{value}} kWh",
     "grossFromNet": "{{net}} + {{rate}} IVA",
     "inclVat": "IVA incluído",
-    "vatUnclear": "IVA por esclarecer"
+    "vatUnclear": "IVA por esclarecer",
+    "toMarket": "Ver preços das empresas",
+    "marketBadge": "Preço da empresa"
   },
   "compare": {
     "title": "Comparar",
@@ -152,7 +151,7 @@
     "groupMoney": "Rentabilidade",
     "groupWarranty": "Garantias",
     "emptyTitle": "Para comparar são precisas duas propostas",
-    "emptyText": "Registe pelo menos duas propostas – ou veja três exemplos para perceber como funciona a comparação.",
+    "emptyText": "Escolha pelo menos dois pacotes em «Preços das empresas» ou registe os seus próprios orçamentos.",
     "emptyOne": "Por agora tem uma proposta. Acrescente uma segunda – ou veja primeiro três exemplos.",
     "selection": "Na comparação (até {{max}})",
     "winnerLabel": "A mais rentável em 25 anos",
@@ -929,9 +928,9 @@
   },
   "market": {
     "tabOwn": "As minhas propostas",
-    "tabMarket": "Preços de mercado",
+    "tabMarket": "Preços das empresas",
     "tabsLabel": "Propostas",
-    "title": "Preços de mercado",
+    "title": "Preços das empresas",
     "description": "Preços de referência publicados por empresas que instalam no Algarve – calculados para a sua casa. O preço real só fica definido depois da visita técnica.",
     "needTitle": "O que a sua casa precisa",
     "needSize": "Para cobrir o seu consumo anual de {{kwh}} kWh precisa de cerca de",
@@ -960,7 +959,6 @@
     "paybackLabel": "Retorno em",
     "paybackYears": "{{years}} anos",
     "paybackNever": "mais de 25 anos",
-    "addToOffers": "Adicionar às minhas propostas",
     "website": "Site",
     "transferNote": "Preço de referência de {{source}} (data: {{date}}). Substitua-o pelo orçamento real quando o tiver.",
     "requestTitle": "Preço sob consulta",
@@ -973,9 +971,13 @@
     "farmLink": "Energia solar na agricultura",
     "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. Preços, campanhas e condições mudam – confirme com a empresa.",
     "notesTitle": "Notas e fontes",
-    "teaserTitle": "Preços reais das empresas",
-    "teaserText": "{{packages}} pacotes publicados por {{providers}} fornecedores, calculados para a sua casa. As propostas abaixo são apenas exemplos.",
-    "teaserAction": "Ver preços das empresas",
-    "teaserTextEmpty": "{{packages}} pacotes publicados por {{providers}} fornecedores, calculados para a sua casa."
+    "addToCompare": "Comparar",
+    "inCompare": "Na comparação",
+    "removeFromCompare": "Retirar {{name}} da comparação",
+    "addNamed": "Adicionar {{name}} à comparação",
+    "compareBar_one": "{{count}} proposta na comparação",
+    "compareBar_other": "{{count}} propostas na comparação",
+    "compareBarHint": "Escolha mais uma para comparar.",
+    "compareAction": "Ver comparação"
   }
 }

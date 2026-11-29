@@ -135,11 +135,6 @@ export function ReportPage() {
                             }`}
                           >
                             {name(i)}
-                            {c.offer.isDemo && (
-                              <span className="block text-[11.5px] font-medium text-[#ffd9a0]">
-                                {t('common.example')}
-                              </span>
-                            )}
                           </th>
                         ))}
                       </tr>

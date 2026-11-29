@@ -1,11 +1,11 @@
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { hrefFor, navigate } from '../../app/routes';
+import { hrefFor } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
 import { Button } from '../../components/Button';
 import { Narrow, PageHeader } from '../../components/Page';
-import { ChevronRightIcon } from '../../components/icons';
+import { CheckIcon, ChevronRightIcon, PlusIcon } from '../../components/icons';
 import { evaluateOffer } from '../../data/evaluate';
 import type { MarketPackage } from '../../data/marketOffers';
 import {
@@ -13,6 +13,8 @@ import {
   MARKET_PACKAGES,
   REQUEST_ONLY_PROVIDERS,
   isExactPackage,
+  isMarketOffer,
+  marketOfferId,
   packagePricePerKwp,
   packageSizeKwp,
   packageToOffer,
@@ -21,8 +23,8 @@ import {
 } from '../../data/marketOffers';
 import { BATTERY_ADDON_PRICE_CORRIDOR_EUR, MARKET_PRICE_CORRIDOR_EUR_PER_KWP } from '../../engine';
 import { formatCurrency, formatDate, formatInputNumber, formatNumber } from '../../lib/format';
-import { DURATION, EASE_IOS, staggerContainer, staggerItem } from '../../lib/motion';
-import { useCalcSettings, useData } from '../../store/data';
+import { DURATION, EASE_IOS, SPRING_UI, staggerContainer, staggerItem } from '../../lib/motion';
+import { MAX_COMPARE, selectCompareOffers, useCalcSettings, useData } from '../../store/data';
 import { OffersTabs } from './OffersTabs';
 
 const SURFACE =
@@ -38,13 +40,17 @@ interface Evaluated {
 
 /**
  * Marktübersicht (CLAUDE.md 4.8): veröffentlichte Richtpreise, für den eigenen Haushalt durchgerechnet.
- * #/offers/market
+ * #/offers (auch #/offers/market)
  */
 export function MarketPage() {
   const { t } = useTranslation();
   const language = useLanguage();
   const profile = useData((s) => s.profile);
   const saveOffer = useData((s) => s.saveOffer);
+  const deleteOffer = useData((s) => s.deleteOffer);
+  const offers = useData((s) => s.offers);
+  const compareIds = useData((s) => s.compareIds);
+  const setCompareIds = useData((s) => s.setCompareIds);
   const settings = useCalcSettings();
   const profileSet = profile.updatedAt !== null;
 
@@ -80,14 +86,23 @@ export function MarketPage() {
   const fromPrices = evaluated.filter((e) => !isExactPackage(e.pkg));
   const bestId = exact[0]?.profit25 !== null ? exact[0]?.pkg.id : undefined;
 
-  const addToOffers = (pkg: MarketPackage) => {
+  const chosen = new Set(offers.filter(isMarketOffer).map((o) => o.id));
+  const comparedCount = selectCompareOffers(offers, compareIds).length;
+
+  // Ein Tipp nimmt das Paket in den Vergleich auf, ein zweiter nimmt es wieder heraus.
+  const toggleCompare = (pkg: MarketPackage) => {
+    const id = marketOfferId(pkg);
+    if (chosen.has(id)) {
+      deleteOffer(id);
+      return;
+    }
     const note = t('market.transferNote', {
       source: pkg.source.label,
       date: formatDate(pkg.source.asOf, language),
     });
-    const offer = packageToOffer(pkg, note);
-    saveOffer(offer);
-    navigate('offers', offer.id);
+    const current = selectCompareOffers(offers, compareIds).map((o) => o.id);
+    saveOffer(packageToOffer(pkg, note));
+    if (compareIds !== null && current.length < MAX_COMPARE) setCompareIds([...current, id]);
   };
 
   const eur = (n: number) => formatCurrency(n, language);
@@ -169,12 +184,17 @@ export function MarketPage() {
           <ul className={SURFACE}>
             {exact.map((e) => (
               <li key={e.pkg.id}>
-                <PackageRow item={e} best={e.pkg.id === bestId} onAdd={addToOffers} />
+                <PackageRow
+                  item={e}
+                  best={e.pkg.id === bestId}
+                  chosen={chosen.has(marketOfferId(e.pkg))}
+                  onToggle={toggleCompare}
+                />
               </li>
             ))}
             {fromPrices.map((e) => (
               <li key={e.pkg.id}>
-                <PackageRow item={e} best={false} onAdd={addToOffers} />
+                <PackageRow item={e} best={false} chosen={false} onToggle={toggleCompare} />
               </li>
             ))}
           </ul>
@@ -239,6 +259,39 @@ export function MarketPage() {
           {t('market.disclaimer', { date: formatDate(MARKET_DATA_AS_OF, language) })}
         </motion.p>
       </motion.div>
+      <AnimatePresence>
+        {chosen.size > 0 && (
+          <motion.div
+            key="compare-bar"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={SPRING_UI}
+            className="tablet:bottom-[calc(env(safe-area-inset-bottom)+1.5rem)] sticky bottom-[calc(env(safe-area-inset-bottom)+6.25rem)] z-20 mt-8"
+          >
+            <div
+              role="status"
+              className="bg-navy flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[22px] py-3 pr-3 pl-5 text-white shadow-[var(--shadow-lift)] ring-1 ring-white/10"
+            >
+              <p className="min-w-0 text-[15px] leading-snug">
+                <span className="font-semibold">
+                  {t('market.compareBar', { count: comparedCount })}
+                </span>
+                {comparedCount < 2 && (
+                  <span className="block text-[13.5px] text-white/70">
+                    {t('market.compareBarHint')}
+                  </span>
+                )}
+              </p>
+              {comparedCount >= 2 && (
+                <Button href={hrefFor('compare')} chevron className="min-h-11">
+                  {t('market.compareAction')}
+                </Button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Narrow>
   );
 }
@@ -246,11 +299,13 @@ export function MarketPage() {
 function PackageRow({
   item,
   best,
-  onAdd,
+  chosen,
+  onToggle,
 }: {
   item: Evaluated;
   best: boolean;
-  onAdd: (pkg: MarketPackage) => void;
+  chosen: boolean;
+  onToggle: (pkg: MarketPackage) => void;
 }) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -339,9 +394,26 @@ function PackageRow({
 
       <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
         {exact && (
-          <Button variant="tertiary" chevron={false} onClick={() => onAdd(pkg)}>
-            {t('market.addToOffers')}
-          </Button>
+          <button
+            type="button"
+            aria-pressed={chosen}
+            aria-label={t(chosen ? 'market.removeFromCompare' : 'market.addNamed', {
+              name: `${pkg.provider} ${pkg.name}`,
+            })}
+            onClick={() => onToggle(pkg)}
+            className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors duration-(--duration-fast) ${
+              chosen
+                ? 'bg-sun text-[#0b1b2f] shadow-[0_8px_20px_-10px_rgb(255_179_71/0.9)]'
+                : 'bg-surface-muted text-ink hover:bg-sun/25'
+            }`}
+          >
+            {chosen ? (
+              <CheckIcon className="size-[18px]" strokeWidth={2.4} />
+            ) : (
+              <PlusIcon className="size-[18px]" strokeWidth={2.2} />
+            )}
+            {chosen ? t('market.inCompare') : t('market.addToCompare')}
+          </button>
         )}
         <Button variant="tertiary" href={pkg.requestUrl} target="_blank" rel="noopener noreferrer">
           {t('market.website')}
