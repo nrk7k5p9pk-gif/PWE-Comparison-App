@@ -353,6 +353,37 @@
             "text": ["Em locais expostos, pergunte pela estrutura e pela fixação."]
           }
         ]
+      },
+      "farming": {
+        "title": "Energia solar na agricultura",
+        "summary": "Apoios para agricultores, sistemas maiores e bombagem solar.",
+        "sections": [
+          {
+            "title": "Apoio do IFAP",
+            "text": [
+              "O aviso do IFAP AAC n.º 04/2026 apoia painéis solares e baterias em explorações agrícolas do continente com uma subvenção não reembolsável: 80 % de valores de referência fixos de 360 € por kW de painéis e 280 € por kWh de bateria, até 50 000 € por exploração (de minimis).",
+              "Abriu a 8 de outubro de 2026 e mantém-se aberto até esgotar a dotação de 7,3 milhões de euros – por ordem de chegada. Só são elegíveis produtores com compromissos no “Uso Eficiente da Água” em 2025 e produtores de leite; a dotação para produtores de leite já esgotou. Só contam despesas após a candidatura – candidate-se antes de comprar."
+            ]
+          },
+          {
+            "title": "LEADER: pequenos investimentos na exploração",
+            "text": [
+              "No Algarve, os grupos de ação local abrem regularmente avisos para “pequenos investimentos na exploração agrícola” entre 2 000 € e 50 000 € – no Barlavento através da Vicentina, no Algarve Central através da In Loco. Confirme se há um aviso aberto antes de comprar."
+            ]
+          },
+          {
+            "title": "Sistemas maiores",
+            "text": [
+              "Até 30 kW basta uma comunicação prévia. De 30 kW a 1 MW é preciso registo prévio e certificado de exploração – peça ao instalador que trate disso."
+            ]
+          },
+          {
+            "title": "Bombagem solar",
+            "text": [
+              "Para furos e rega sem ligação à rede existem kits de bombagem solar: a bomba funciona durante o dia diretamente com os painéis, normalmente sem bateria. Peça a instaladores com experiência em agricultura que dimensionem a bomba e os painéis para o seu furo."
+            ]
+          }
+        ]
       }
     },
     "questions": {
@@ -895,5 +926,57 @@
       "invalidData": "A cópia está incompleta. Exporte os dados de novo no outro dispositivo.",
       "exportFailed": "Não foi possível criar a cópia. Tente de novo."
     }
+  },
+  "market": {
+    "tabOwn": "As minhas propostas",
+    "tabMarket": "Preços de mercado",
+    "tabsLabel": "Propostas",
+    "title": "Preços de mercado",
+    "description": "Preços de referência publicados por empresas que instalam no Algarve – calculados para a sua casa. O preço real só fica definido depois da visita técnica.",
+    "needTitle": "O que a sua casa precisa",
+    "needSize": "Para cobrir o seu consumo anual de {{kwh}} kWh precisa de cerca de",
+    "needPriceLabel": "Preço habitual para esta potência, com IVA",
+    "needBatteryLabel": "Uma bateria acrescenta cerca de",
+    "needHint": "Sem bateria, um sistema mais pequeno costuma compensar mais depressa, porque o excedente só rende cerca de {{feedIn}} por kWh. O SolarCheck calcula abaixo o retorno de cada pacote.",
+    "profileHint": "Estes valores ainda usam uma casa típica.",
+    "scaleTitle": "Preço por kWp dos pacotes comparado com o intervalo habitual do mercado",
+    "scaleCorridor": "Intervalo habitual do mercado",
+    "pricedTitle": "Pacotes com preço publicado",
+    "pricedText": "Ordenados pelo que rendem à sua casa em 25 anos. Adicione um pacote às suas propostas para ver todos os valores e compará-lo com orçamentos reais.",
+    "bestBadge": "O melhor para a sua casa",
+    "fromPrice": "desde {{price}}",
+    "basis": {
+      "cash": "Preço a pronto com IVA",
+      "installments60": "Total em 60 prestações com IVA",
+      "from": "Preço de entrada"
+    },
+    "vatUnknown": "IVA não indicado",
+    "panels": "{{count}} painéis de {{watt}} W",
+    "panelsRange": "{{min}}–{{max}} painéis",
+    "forConsumption": "para {{min}}–{{max}} kWh por ano",
+    "microInverters": "microinversores",
+    "inverterBrand": "inversor {{brand}}",
+    "inverterWarranty": "{{years}} anos de garantia no inversor",
+    "paybackLabel": "Retorno em",
+    "paybackYears": "{{years}} anos",
+    "paybackNever": "mais de 25 anos",
+    "addToOffers": "Adicionar às minhas propostas",
+    "website": "Site",
+    "transferNote": "Preço de referência de {{source}} (data: {{date}}). Substitua-o pelo orçamento real quando o tiver.",
+    "requestTitle": "Preço sob consulta",
+    "requestText": "Estas empresas não publicam preços fixos. Peça orçamento a duas ou três e introduza-o em “As minhas propostas”.",
+    "questionsLink": "Abrir a lista de perguntas",
+    "installerLocal": "Instalador no Algarve: {{area}}",
+    "simulator": "Simulador de preços online",
+    "farmTitle": "Para explorações agrícolas",
+    "farmText": "Os agricultores podem neste momento obter um apoio do IFAP: 80 % de valores de referência fixos para painéis e baterias, até 50 000 € por exploração, enquanto houver dotação. Só alguns produtores são elegíveis.",
+    "farmLink": "Energia solar na agricultura",
+    "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. Preços, campanhas e condições mudam – confirme com a empresa.",
+    "notes": {
+      "goldenergy": "Painéis de 450 W, inversor GoodWe, licenciamento incluído. Preço calculado a partir do preço por Wp publicado pela Goldenergy; descontos de campanha não incluídos.",
+      "edp": "Exemplo de proposta da EDP com check-up, lavagem dos painéis e extensão da garantia de instalação. O preço a pronto pode ser mais baixo.",
+      "sotysolar": "Para uma casa com cerca de 100 m² e telhado virado a sul. Potência dos painéis não indicada; o preço final depende da casa."
+    },
+    "notesTitle": "Notas e fontes"
   }
 }

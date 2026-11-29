@@ -353,6 +353,37 @@
             "text": ["In exponierten Lagen nach Statik und Befestigung fragen."]
           }
         ]
+      },
+      "farming": {
+        "title": "Solar für Landwirtschaft",
+        "summary": "Zuschüsse für Landwirte, größere Anlagen und Solarpumpen.",
+        "sections": [
+          {
+            "title": "Zuschuss vom IFAP",
+            "text": [
+              "Der IFAP-Aufruf AAC Nr. 04/2026 fördert Solarmodule und Speicher in landwirtschaftlichen Betrieben auf dem Festland mit einem Zuschuss, der nicht zurückgezahlt werden muss: 80 % fester Referenzbeträge von 360 € pro kW Modulleistung und 280 € pro kWh Speicher, bis 50.000 € pro Betrieb (De-minimis).",
+              "Er ist seit dem 8. Oktober 2026 offen und läuft, bis das Budget von 7,3 Mio. € aufgebraucht ist – wer zuerst kommt, wird zuerst bedient. Berechtigt sind nur Erzeuger mit Verpflichtungen im Programm „Uso Eficiente da Água“ für 2025 sowie Milchbetriebe; das Budget für Milchbetriebe ist bereits aufgebraucht. Es zählen nur Ausgaben nach dem Antrag – also erst beantragen, dann kaufen."
+            ]
+          },
+          {
+            "title": "LEADER: kleine Investitionen im Betrieb",
+            "text": [
+              "In der Algarve öffnen lokale Aktionsgruppen regelmäßig Aufrufe für „kleine Investitionen im landwirtschaftlichen Betrieb“ zwischen 2.000 € und 50.000 € – im Barlavento über Vicentina, in der zentralen Algarve über In Loco. Vor dem Kauf prüfen, ob gerade ein Aufruf offen ist."
+            ]
+          },
+          {
+            "title": "Größere Anlagen",
+            "text": [
+              "Bis 30 kW reicht eine comunicação prévia. Von 30 kW bis 1 MW braucht es ein registo prévio und ein certificado de exploração – das sollte der Installateur übernehmen."
+            ]
+          },
+          {
+            "title": "Solarpumpen für Brunnen und Bewässerung",
+            "text": [
+              "Für Brunnen und Bewässerung ohne Netzanschluss gibt es Solarpumpen-Sets: Die Pumpe läuft tagsüber direkt mit dem Strom der Module, meist ohne Speicher. Lass Pumpe und Module von Installateuren mit Erfahrung in der Landwirtschaft passend zu deinem Brunnen auslegen."
+            ]
+          }
+        ]
       }
     },
     "questions": {
@@ -895,5 +926,57 @@
       "invalidData": "Die Sicherung ist unvollständig. Exportier die Daten auf dem anderen Gerät noch einmal.",
       "exportFailed": "Die Sicherung konnte nicht erstellt werden. Versuch es noch einmal."
     }
+  },
+  "market": {
+    "tabOwn": "Meine Angebote",
+    "tabMarket": "Marktpreise",
+    "tabsLabel": "Angebote",
+    "title": "Marktpreise",
+    "description": "Veröffentlichte Richtpreise von Anbietern, die in der Algarve installieren – für deinen Haushalt durchgerechnet. Der echte Preis steht erst nach der Besichtigung fest.",
+    "needTitle": "Was dein Haus braucht",
+    "needSize": "Um deinen Jahresverbrauch von {{kwh}} kWh zu decken, brauchst du rund",
+    "needPriceLabel": "Üblicher Preis für diese Größe, inkl. IVA",
+    "needBatteryLabel": "Ein Speicher kostet zusätzlich etwa",
+    "needHint": "Ohne Speicher lohnt sich oft eine kleinere Anlage schneller, weil Überschuss nur rund {{feedIn}} pro kWh bringt. SolarCheck rechnet unten für jedes Paket die Amortisation aus.",
+    "profileHint": "Die Zahlen nutzen noch einen typischen Haushalt.",
+    "scaleTitle": "Preis pro kWp der Pakete im Vergleich zum üblichen Marktrahmen",
+    "scaleCorridor": "Üblicher Marktrahmen",
+    "pricedTitle": "Pakete mit veröffentlichtem Preis",
+    "pricedText": "Sortiert danach, was sie deinem Haushalt in 25 Jahren bringen. Übernimm ein Paket in deine Angebote, um alle Kennzahlen zu sehen und es mit echten Angeboten zu vergleichen.",
+    "bestBadge": "Am besten für deinen Haushalt",
+    "fromPrice": "ab {{price}}",
+    "basis": {
+      "cash": "Barpreis inkl. IVA",
+      "installments60": "Summe bei 60 Monatsraten inkl. IVA",
+      "from": "Einstiegspreis"
+    },
+    "vatUnknown": "IVA nicht angegeben",
+    "panels": "{{count}} Module à {{watt}} W",
+    "panelsRange": "{{min}}–{{max}} Module",
+    "forConsumption": "für {{min}}–{{max}} kWh im Jahr",
+    "microInverters": "Mikrowechselrichter",
+    "inverterBrand": "Wechselrichter {{brand}}",
+    "inverterWarranty": "{{years}} Jahre Garantie auf den Wechselrichter",
+    "paybackLabel": "Amortisiert in",
+    "paybackYears": "{{years}} Jahren",
+    "paybackNever": "mehr als 25 Jahren",
+    "addToOffers": "Zu meinen Angeboten",
+    "website": "Website",
+    "transferNote": "Richtpreis von {{source}} (Stand {{date}}). Ersetze ihn durch das echte Angebot, sobald du es hast.",
+    "requestTitle": "Preis auf Anfrage",
+    "requestText": "Diese Anbieter veröffentlichen keine festen Preise. Frag bei zwei oder drei nach einem Angebot und trag es unter „Meine Angebote“ ein.",
+    "questionsLink": "Fragenliste öffnen",
+    "installerLocal": "Installateur in der Algarve: {{area}}",
+    "simulator": "Online-Preisrechner",
+    "farmTitle": "Für landwirtschaftliche Betriebe",
+    "farmText": "Landwirte bekommen derzeit einen Zuschuss vom IFAP: 80 % fester Referenzbeträge für Module und Speicher, bis 50.000 € pro Betrieb, solange das Budget reicht. Berechtigt sind nur bestimmte Erzeuger.",
+    "farmLink": "Solar für Landwirtschaft",
+    "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
+    "notes": {
+      "goldenergy": "Module mit 450 W, Wechselrichter GoodWe, Behördengänge inklusive. Preis berechnet aus dem veröffentlichten Preis pro Wp von Goldenergy; Aktionsrabatte nicht enthalten.",
+      "edp": "Beispielangebot von EDP mit Check-up, Modulreinigung und verlängerter Installationsgarantie. Der Barpreis kann niedriger sein.",
+      "sotysolar": "Für ein Haus mit rund 100 m² und Süddach. Modulleistung nicht angegeben; der Endpreis hängt vom Haus ab."
+    },
+    "notesTitle": "Hinweise und Quellen"
   }
 }

@@ -353,6 +353,37 @@
             "text": ["In exposed locations, ask about the structural design and fixings."]
           }
         ]
+      },
+      "farming": {
+        "title": "Solar for farms",
+        "summary": "Grants for farmers, bigger systems and solar water pumping.",
+        "sections": [
+          {
+            "title": "Grant from IFAP",
+            "text": [
+              "The IFAP call AAC no. 04/2026 supports solar panels and batteries on farms in mainland Portugal with a non-repayable grant: 80 % of fixed reference amounts of €360 per kW of panels and €280 per kWh of battery, up to €50,000 per farm (de minimis).",
+              "It opened on 8 October 2026 and runs until the budget of €7.3 million is used up – first come, first served. Only producers with commitments under “Uso Eficiente da Água” in 2025 and dairy farmers qualify; the dairy budget has already been used up. Only costs after applying count – so apply before buying."
+            ]
+          },
+          {
+            "title": "LEADER: small investments on the farm",
+            "text": [
+              "In the Algarve, local action groups regularly open calls for “small investments on the farm” between €2,000 and €50,000 – in the Barlavento through Vicentina, in central Algarve through In Loco. Check whether a call is open before buying."
+            ]
+          },
+          {
+            "title": "Bigger systems",
+            "text": [
+              "Up to 30 kW a comunicação prévia is enough. From 30 kW to 1 MW you need a registo prévio and a certificado de exploração – ask the installer to handle this."
+            ]
+          },
+          {
+            "title": "Solar water pumping",
+            "text": [
+              "For wells and irrigation without a grid connection there are solar pumping kits: the pump runs directly on the panels during the day, usually without a battery. Ask installers with experience in agriculture to size the pump and panels for your well."
+            ]
+          }
+        ]
       }
     },
     "questions": {
@@ -895,5 +926,57 @@
       "invalidData": "The backup is incomplete. Export the data on the other device again.",
       "exportFailed": "The backup couldn’t be created. Please try again."
     }
+  },
+  "market": {
+    "tabOwn": "My offers",
+    "tabMarket": "Market prices",
+    "tabsLabel": "Offers",
+    "title": "Market prices",
+    "description": "Published guide prices from providers that install in the Algarve – worked out for your household. The real price is only fixed after a site visit.",
+    "needTitle": "What your home needs",
+    "needSize": "To cover your yearly use of {{kwh}} kWh you need about",
+    "needPriceLabel": "Usual price for that size, incl. VAT",
+    "needBatteryLabel": "A battery adds about",
+    "needHint": "Without a battery a smaller system often pays off faster, because surplus power only earns about {{feedIn}} per kWh. SolarCheck works out the payback of every package below.",
+    "profileHint": "These figures still use a typical household.",
+    "scaleTitle": "Price per kWp of the packages compared with the usual market range",
+    "scaleCorridor": "Usual market range",
+    "pricedTitle": "Packages with a published price",
+    "pricedText": "Sorted by what they bring your household over 25 years. Add a package to your offers to see every figure and compare it with real quotes.",
+    "bestBadge": "Best for your household",
+    "fromPrice": "from {{price}}",
+    "basis": {
+      "cash": "Cash price incl. VAT",
+      "installments60": "Total for 60 monthly payments incl. VAT",
+      "from": "Starting price"
+    },
+    "vatUnknown": "VAT not stated",
+    "panels": "{{count}} panels of {{watt}} W",
+    "panelsRange": "{{min}}–{{max}} panels",
+    "forConsumption": "for {{min}}–{{max}} kWh a year",
+    "microInverters": "microinverters",
+    "inverterBrand": "{{brand}} inverter",
+    "inverterWarranty": "{{years}}-year inverter warranty",
+    "paybackLabel": "Pays back in",
+    "paybackYears": "{{years}} years",
+    "paybackNever": "more than 25 years",
+    "addToOffers": "Add to my offers",
+    "website": "Website",
+    "transferNote": "Guide price from {{source}} (as of {{date}}). Replace it with the real quote once you have one.",
+    "requestTitle": "Price on request",
+    "requestText": "These providers don’t publish fixed prices. Ask two or three of them for a quote and enter it under My offers.",
+    "questionsLink": "Open the question list",
+    "installerLocal": "Installer in the Algarve: {{area}}",
+    "simulator": "Online price calculator",
+    "farmTitle": "For farms",
+    "farmText": "Farmers can currently get a grant from IFAP: 80 % of fixed reference amounts for panels and batteries, up to €50,000 per farm, while the budget lasts. Only some producers qualify.",
+    "farmLink": "Solar for farms",
+    "disclaimer": "Guide prices from public sources, checked on {{date}}. Not a recommendation and not complete. Prices, campaigns and conditions change – please confirm with the provider.",
+    "notes": {
+      "goldenergy": "450 W panels, GoodWe inverter, paperwork included. Price calculated from Goldenergy’s published price per Wp; campaign discounts not included.",
+      "edp": "Example offer from EDP with check-up, panel cleaning and an extended installation warranty. The cash price may be lower.",
+      "sotysolar": "For a house of about 100 m² with a south-facing roof. Panel power not stated; the final price depends on the house."
+    },
+    "notesTitle": "Notes and sources"
   }
 }

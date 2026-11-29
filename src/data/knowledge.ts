@@ -69,6 +69,26 @@ const S = {
     label: 'The Portugal News (29.11.2024)',
     url: 'https://www.theportugalnews.com/br/noticias/2024-11-29/paineis-solares-no-algarve-investimento-inteligente-ou-desperdicio-de-dinheiro-descubra-os-fatos/230095',
   },
+  ifap: {
+    label: 'IFAP – Aviso AAC n.º 04/2026 (01.10.2026)',
+    url: 'https://www.ifap.pt/portal/documents/d/guest/aac_4_2026_eficiencia_energetica_01102026_signed',
+  },
+  jpSolar: {
+    label: 'JP Solar Solutions – Apoios (Stand/as of 28.11.2026)',
+    url: 'https://www.jpsolarsolutions.pt/apoios-e-financiamentos/',
+  },
+  vicentina: {
+    label: 'Postal do Algarve – GAL Vicentina',
+    url: 'https://postal.pt/algarve/vicentina-apresenta-edl-e-abre-aviso-para-pequenos-investimentos-agricolas/',
+  },
+  inLoco: {
+    label: 'Agroportal – In Loco, GAL Algarve Central (02.10.2025)',
+    url: 'https://www.agroportal.pt/?p=1200947',
+  },
+  goldenergyPump: {
+    label: 'Goldenergy – bombeamento solar',
+    url: 'https://goldenergy.pt/blog/?p=5865',
+  },
   enf: {
     label: 'ENF Solar – Portugal',
     url: 'https://www.enfsolar.com/directory/installer/Portugal',
@@ -82,6 +102,11 @@ export const TOPICS: readonly Topic[] = [
   { id: 'subsidies', sections: 3, sources: [S.repsol, S.hr, S.goldenergyTax] },
   { id: 'battery', sections: 3, sources: [S.fourG1, S.fourG2] },
   { id: 'algarve', sections: 4, sources: [S.tpn1, S.tpn2, S.simula] },
+  {
+    id: 'farming',
+    sections: 4,
+    sources: [S.ifap, S.jpSolar, S.vicentina, S.inLoco, S.doutor, S.goldenergyPump],
+  },
 ];
 
 export const INSTALLER_SOURCES: Source[] = [S.enf];

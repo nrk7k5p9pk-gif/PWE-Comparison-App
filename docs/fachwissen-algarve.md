@@ -1,6 +1,6 @@
 # Fachwissen: Photovoltaik in der Algarve
 
-**Stand der Recherche: 28. November 2026.** Regeln, Steuern und Preise ändern sich. Vor jeder Veröffentlichung prüfen und das Datum in der App („Stand“) anpassen.
+**Stand der Recherche: 28. November 2026 (Abschnitte 14–15: 29. November 2026).** Regeln, Steuern und Preise ändern sich. Vor jeder Veröffentlichung prüfen und das Datum in der App („Stand“) anpassen.
 Zahlen ohne Quelle sind als **[Annahme]** markiert und müssen im Code als editierbare Annahme mit `// TODO: Quelle prüfen` umgesetzt werden.
 
 ---
@@ -156,6 +156,46 @@ Landesweite Anbieter (meist mit eigenem Stromvertrag kombiniert): EDP, Galp, Gol
 11. Funktioniert der Speicher als Notstrom bei Stromausfall?
 12. Ist eine Monitoring-App enthalten?
 
+## 14. Öffentliche Richtpreise von Anbietern (Stand 29.11.2026)
+
+Echte Angebote sind immer individuell (Besichtigung, Dach, Verbrauch). Mir ist keine öffentliche Schnittstelle bekannt, über die Anbieter Preise bereitstellen. In die App kommen deshalb nur **Preise, die Anbieter selbst veröffentlichen**.
+
+### 14.1 Goldenergy
+- Preis pro Wp **inkl. 23 % IVA** je Modulanzahl, Module mit **450 Wp**, Wechselrichter **GoodWe**, Monitoring per App (SEMS+), Behördengänge inklusive. Garantien: 10 Jahre Modul (Fertigung), **5 Jahre Wechselrichter**, 85 % Leistung nach 25 Jahren. (Goldenergy-Blog, 22.10.2025)
+- €/Wp: 2 Module 2,00 € · 3 Module 1,84 € · 4 Module 1,60 € · 6 Module 1,47 € · 8 Module 1,35 € · 10 Module 1,28 €
+- Daraus Paketpreise (Module × 450 Wp × €/Wp): 1.800 € · 2.484 € · 2.880 € · 3.969 € · 4.860 € · 5.760 €
+- Aktionsrabatt bei Barzahlung (100–500 €, als Gutschrift auf der Stromrechnung) ist **nicht** eingerechnet.
+
+### 14.2 EDP
+- Beispielangebote (PDF) der EDP, Preise inkl. IVA, **Gesamtbetrag bei 60 Monatsraten** (der Barpreis kann niedriger sein):
+  - Kit Energia Solar EDP, 6 Module, 2,70 kWp, Mikrowechselrichter: **4.440 €** (96 Raten: 4.800 €). Beispielangebot vom 27.04.2026.
+  - Kit Energia Solar EDP, 8 Module, 3,36 kWp: **5.460 €** (96 Raten: 5.856 €). Beispielangebot vom 24.03.2026.
+- Enthalten: Check-up und Modulreinigung sowie verlängerte Installationsgarantie. Ab 8 Modulen oder mit Speicher macht EDP vorher eine Besichtigung.
+
+### 14.3 SotySolar
+- „Ab“-Preise für ein Haus mit ca. 100 m², Süddach 25–30° (Artikel vom 30.04.2026, geändert 04.05.2026):
+  - 2.000–4.000 kWh/Jahr: 4–6 Module, **ab 2.350 €**
+  - 4.000–6.000 kWh/Jahr: 7–10 Module, **ab 3.500 €**
+  - 6.000–8.000 kWh/Jahr: 10–16 Module, **ab 4.600 €**
+  - Mit Speicher ab 6.000 €.
+- **Die Quelle sagt nicht, ob IVA enthalten ist**, und nennt keine Modulleistung → in der App nicht übernehmbar, Hinweis „IVA nicht angegeben“.
+
+### 14.4 Ohne veröffentlichte Preise
+- Galp und Iberdrola: Preise nur über Online-Rechner. Ältere Preise in Vergleichsportalen stammen teils aus der Zeit mit 6 % IVA → nicht übernehmen.
+- Installateure in der Algarve (Abschnitt 11): Preis auf Anfrage.
+
+### 14.5 Weitere Marktübersichten 2026 (nur zur Einordnung, nicht als Paket)
+- 3 kW: 3.500–5.000 € · 4,5 kW: 4.500–6.500 € · 6 kW: 6.000–8.500 € · 8 kW + 10 kWh Speicher: 11.000–14.000 €; 10 kWh Speicher: +3.500–5.500 €. (energiasolarfotovoltaica.org, 2026)
+- 8+ kWp: ca. 1.250 €/kWp. (casamaiseficiente.pt, 2026)
+
+## 15. Landwirtschaft
+
+- **IFAP, Aufruf AAC n.º 04/2026** (veröffentlicht 01.10.2026, offen seit 08.10.2026 bis das Budget von 7,3 Mio. € aufgebraucht ist, Reihenfolge des Eingangs): Zuschuss, nicht rückzahlbar, **80 % fester Referenzbeträge**: Module **360 €/kW**, Speicher **280 €/kWh**, Energieaudit 400 €, Frequenzumrichter 104 €/kW u. a.; max. **50.000 € pro Betrieb** (De-minimis). Berechtigt: Milchbetriebe (Budget seit 16.10.2026 aufgebraucht) und Erzeuger mit Verpflichtungen in „Uso Eficiente da Água“ für 2025. Nur Ausgaben **nach** dem Antrag zählen. Antrag online bei ifap.pt.
+- **LEADER (PEPAC), „Pequenos investimentos na exploração agrícola“**: Investitionen 2.000–50.000 € je Betrieb; in der Algarve über die lokalen Aktionsgruppen **Vicentina** (Barlavento) und **In Loco** (Algarve Central). Aufrufe öffnen und schließen regelmäßig → vor dem Kauf prüfen.
+- PEPAC national: Stand 29.09.2026 kein offener Aufruf für produktive Investitionen gefunden (JP Solar Solutions).
+- Anlagen **über 30 kW bis 1 MW**: registo prévio und certificado de exploração statt comunicação prévia (Abschnitt 2).
+- **Solarpumpen** für Brunnen und Bewässerung laufen tagsüber direkt mit dem Solarstrom, meist ohne Speicher (Goldenergy-Blog). Auslegung nach Förderhöhe und Wassermenge durch Fachbetrieb.
+
 ## 13. Quellen
 
 - ECO / Lusa (11.06.2025): IVA steigt am 01.07.2025 von 6 % auf 23 % – https://eco.sapo.pt/2025/06/11/instaladores-querem-prolongamento-do-iva-a-6-para-ar-condicionado/
@@ -172,3 +212,14 @@ Landesweite Anbieter (meist mit eigenem Stromvertrag kombiniert): EDP, Galp, Gol
 - The Portugal News: Verbrauch Algarve, Ertrag, Preise – https://theportugalnews.com/news/2025-04-03/is-solar-the-answer-to-high-energy-prices-in-portugal/96672
 - The Portugal News: Saharastaub, Sonnenstunden – https://www.theportugalnews.com/br/noticias/2024-11-29/paineis-solares-no-algarve-investimento-inteligente-ou-desperdicio-de-dinheiro-descubra-os-fatos/230095
 - Anbieter: jeweilige Webseiten (siehe Tabelle) sowie ENF-Solar-Verzeichnis – https://www.enfsolar.com/directory/installer/Portugal
+- Goldenergy – Novos painéis solares (22.10.2025): https://goldenergy.pt/blog/?p=8530
+- EDP – Exemplo de proposta (27.04.2026): https://www.edp.pt/media/boci4z0r/2026-04-27_43257_edp-simula%C3%A7%C3%A3o-energia-solar.pdf
+- EDP – Exemplo de proposta (24.03.2026): https://www.edp.pt/media/shrnmpmc/2026-03-24_43088_edp-simula%C3%A7%C3%A3o-energia-solar.pdf
+- SotySolar – Painéis solares: preços em 2026: https://sotysolar.pt/blog/quanto-custa-colocar-paineis-solares
+- energiasolarfotovoltaica.org – Painéis solares para casa em 2026: https://energiasolarfotovoltaica.org/economia/paineis-solares-para-casa-2026/
+- casamaiseficiente.pt – Autoconsumo 2026: https://www.casamaiseficiente.pt/artigos/paineis-solares-autoconsumo-2026
+- IFAP – Aviso AAC n.º 04/2026: https://www.ifap.pt/portal/documents/d/guest/aac_4_2026_eficiencia_energetica_01102026_signed
+- JP Solar Solutions – Apoios (Stand 28.11.2026): https://www.jpsolarsolutions.pt/apoios-e-financiamentos/
+- Postal do Algarve – GAL Vicentina: https://postal.pt/algarve/vicentina-apresenta-edl-e-abre-aviso-para-pequenos-investimentos-agricolas/
+- Agroportal – In Loco, GAL Algarve Central (02.10.2025): https://www.agroportal.pt/?p=1200947
+- Goldenergy – bombeamento solar: https://goldenergy.pt/blog/?p=5865

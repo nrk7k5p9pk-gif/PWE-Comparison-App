@@ -14,6 +14,7 @@ import { staggerContainer, staggerItem } from '../../lib/motion';
 import { evaluateOffer } from '../../data/evaluate';
 import { useCalcSettings, useData } from '../../store/data';
 import { useMemo } from 'react';
+import { OffersTabs } from './OffersTabs';
 
 export function DemoBadge() {
   const { t } = useTranslation();
@@ -37,6 +38,7 @@ export function OfferList() {
   return (
     <Narrow>
       <PageHeader title={t('offers.title')} description={t('offers.description')} />
+      <OffersTabs active="own" />
 
       {!hydrated ? (
         <SkeletonRows label={t('common.loading')} />

@@ -9,12 +9,14 @@ import { emptyOffer } from '../../data/defaults';
 import { useData } from '../../store/data';
 import { OfferDetail } from './OfferDetail';
 import { OfferForm } from './OfferForm';
+import { MarketPage } from './MarketPage';
 import { OfferList } from './OfferList';
 import { OfferWizard } from './OfferWizard';
 
 /**
  * Angebote:
  * #/offers             Liste
+ * #/offers/market      Marktpreise (veröffentlichte Richtpreise)
  * #/offers/new         Assistent (erstes eigenes Angebot) bzw. Formular
  * #/offers/<id>        Kennzahlen
  * #/offers/<id>/edit   Bearbeiten
@@ -23,6 +25,7 @@ export function OffersPage({ params }: PageProps) {
   const [first, second] = params;
   if (!first) return <OfferList />;
   if (first === 'new') return <NewOffer />;
+  if (first === 'market') return <MarketPage />;
   return <ExistingOffer id={first} edit={second === 'edit'} />;
 }
 

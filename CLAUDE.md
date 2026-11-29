@@ -100,6 +100,13 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 - Vergleichsbericht als PDF bzw. druckoptimierte Seite (Teilen-Menü von iOS nutzen)
 - Beispieldaten („Demo-Angebote“) zum Ausprobieren, klar als Beispiel markiert
 
+### 4.8 Marktpreise (seit v0.6.0)
+- Unter „Angebote → Marktpreise“ (`#/offers/market`): **öffentlich veröffentlichte** Richtpreise von Anbietern, die in der Algarve installieren, für den eigenen Haushalt durchgerechnet (Amortisation, €/kWp, Gewinn über 25 Jahre). Pakete mit genauer Größe lassen sich mit einem Tipp in die eigenen Angebote übernehmen.
+- Daten in `src/data/marketOffers.ts`, Quellen und Regeln in `docs/fachwissen-algarve.md` Abschnitt 14. **Nur Preise aufnehmen, die der Anbieter selbst veröffentlicht hat** (Website, Preisliste, Beispielangebot) – mit Quelle, Stand-Datum, Preisbasis (bar / Raten / „ab“) und Angabe, ob IVA enthalten ist. Nichts schätzen, keine Vergleichsportale als einzige Quelle, keine Preise aus der Zeit mit 6 % IVA (vor 1.7.2025).
+- Anbieter ohne veröffentlichte Preise erscheinen unter „Preis auf Anfrage“.
+- Hinweis für landwirtschaftliche Betriebe (Förderungen, größere Anlagen, Solarpumpen) mit Link zum Wissens-Thema „Solar für Landwirtschaft“ (Fachwissen Abschnitt 15).
+- Monatlich aktualisieren (Prompt „Marktpreise aktualisieren“ in `docs/ANLEITUNG-UND-PROMPTS.md`).
+
 ## 5. Design & UX
 
 - Ruhig, hochwertig, „Apple-like“: viel Weißraum, klare Typografie, große Touch-Ziele (min. 44 px), sanfte Animationen
