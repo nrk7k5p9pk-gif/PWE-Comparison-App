@@ -23,8 +23,9 @@ beforeEach(() => {
 describe('Marktpreise', () => {
   it('zeigt Bedarf, Pakete mit Preis, Anbieter auf Anfrage und Hinweis für Landwirte', async () => {
     render(<App />);
-    await go('#/offers/market');
-    expect(screen.getByRole('heading', { level: 1, name: 'Marktpreise' })).toBeInTheDocument();
+    // Firmenpreise sind die Startansicht unter „Angebote“
+    await go('#/offers');
+    expect(screen.getByRole('heading', { level: 1, name: 'Firmenpreise' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Was dein Haus braucht' })).toBeInTheDocument();
     // 7.000 kWh / 1.600 kWh/kWp ≈ 4,4 kWp
     expect(screen.getByText('4,4')).toBeInTheDocument();
@@ -38,27 +39,46 @@ describe('Marktpreise', () => {
     ).toBeInTheDocument();
   });
 
-  it('übernimmt ein Paket in die eigenen Angebote und öffnet die Kennzahlen', async () => {
+  it('nimmt Pakete per Tipp in den Vergleich auf und wieder heraus', async () => {
     const user = userEvent.setup();
     render(<App />);
     await go('#/offers/market');
-    const buttons = screen.getAllByRole('button', { name: 'Zu meinen Angeboten' });
+    const buttons = screen.getAllByRole('button', { name: /zum Vergleich hinzufügen$/ });
     // Nur Pakete mit genauer Größe (6 × Goldenergy, 2 × EDP)
     expect(buttons).toHaveLength(8);
-    const first = buttons[0];
-    if (!first) throw new Error('kein Button');
-    await user.click(first);
-    const offers = useData.getState().offers;
-    expect(offers).toHaveLength(1);
-    expect(offers[0]?.notes).toMatch(/^Richtpreis von /);
-    expect(window.location.hash).toBe(`#/offers/${offers[0]?.id}`);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Goldenergy Kit 6 painéis zum Vergleich hinzufügen' }),
+    );
+    expect(useData.getState().offers.map((o) => o.id)).toEqual(['market-goldenergy-kit-6-paineis']);
+    expect(useData.getState().offers[0]?.notes).toMatch(/^Richtpreis von /);
+    expect(screen.getByText('1 Angebot im Vergleich')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Vergleich ansehen' })).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'EDP Kit Energia Solar EDP – 6 painéis zum Vergleich hinzufügen',
+      }),
+    );
+    expect(screen.getByText('2 Angebote im Vergleich')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Vergleich ansehen' })).toHaveAttribute(
+      'href',
+      '#/compare',
+    );
+
+    // Zweiter Tipp nimmt das Paket wieder heraus
+    const chosen = screen.getByRole('button', {
+      name: 'Goldenergy Kit 6 painéis aus dem Vergleich nehmen',
+    });
+    expect(chosen).toHaveAttribute('aria-pressed', 'true');
+    await user.click(chosen);
+    expect(useData.getState().offers).toHaveLength(1);
   });
 
-  it('Umschalter zwischen eigenen Angeboten und Marktpreisen', async () => {
+  it('Umschalter zwischen Firmenpreisen und eigenen Angeboten', async () => {
     render(<App />);
-    await go('#/offers');
-    const market = screen.getByRole('link', { name: 'Marktpreise' });
-    expect(market).toHaveAttribute('href', '#/offers/market');
+    await go('#/offers/mine');
+    expect(screen.getByRole('link', { name: 'Firmenpreise' })).toHaveAttribute('href', '#/offers');
     expect(screen.getByRole('link', { name: 'Meine Angebote' })).toHaveAttribute(
       'aria-current',
       'page',

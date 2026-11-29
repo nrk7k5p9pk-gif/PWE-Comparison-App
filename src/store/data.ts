@@ -93,6 +93,7 @@ export const useData = create<DataState>()(
         return copy.id;
       },
 
+      // Nur noch für Tests: die App selbst bietet keine Beispiel-Angebote mehr an.
       loadDemoOffers: () =>
         set((s) => {
           const existing = new Set(s.offers.map((o) => o.id));
@@ -140,7 +141,10 @@ export const useData = create<DataState>()(
           ...current,
           ...p,
           profile: { ...defaultProfile(), ...p.profile },
-          offers: (p.offers ?? []).map(normalizeOffer),
+          // Beispiel-Angebote aus älteren Versionen entfernen – die App zeigt nur echte Preise.
+          offers: (p.offers ?? []).filter((o) => !o.isDemo).map(normalizeOffer),
+          compareIds:
+            p.compareIds?.filter((id) => !(DEMO_IDS as readonly string[]).includes(id)) ?? null,
           calc: { ...EMPTY_OVERRIDES, ...p.calc },
         };
       },

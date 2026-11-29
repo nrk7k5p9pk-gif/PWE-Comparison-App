@@ -66,6 +66,20 @@ describe('Kopieren und Normalisieren', () => {
     expect(useData.getState().duplicateOffer('gibt-es-nicht')).toBeNull();
   });
 
+  it('entfernt beim Laden gespeicherte Beispiel-Angebote älterer Versionen', () => {
+    const own = { ...emptyOffer(), installer: 'Echt' };
+    useData.getState().loadDemoOffers();
+    const demos = useData.getState().offers;
+    const merge = useData.persist.getOptions().merge;
+    if (!merge) throw new Error('merge fehlt');
+    const merged = merge(
+      { offers: [...demos, own], compareIds: [DEMO_IDS[0], own.id] },
+      useData.getState(),
+    );
+    expect(merged.offers.map((o) => o.installer)).toEqual(['Echt']);
+    expect(merged.compareIds).toEqual([own.id]);
+  });
+
   it('wird nach dem Laden als geladen markiert', async () => {
     await Promise.resolve();
     expect(useData.getState().hydrated).toBe(true);

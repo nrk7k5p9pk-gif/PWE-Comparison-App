@@ -15,17 +15,18 @@ import { OfferWizard } from './OfferWizard';
 
 /**
  * Angebote:
- * #/offers             Liste
- * #/offers/market      Marktpreise (veröffentlichte Richtpreise)
+ * #/offers             Firmenpreise (veröffentlichte Preise, Startansicht)
+ * #/offers/market      dasselbe (ältere Links)
+ * #/offers/mine        eigene Angebote und ausgewählte Firmenpakete
  * #/offers/new         Assistent (erstes eigenes Angebot) bzw. Formular
  * #/offers/<id>        Kennzahlen
  * #/offers/<id>/edit   Bearbeiten
  */
 export function OffersPage({ params }: PageProps) {
   const [first, second] = params;
-  if (!first) return <OfferList />;
+  if (!first || first === 'market') return <MarketPage />;
+  if (first === 'mine') return <OfferList />;
   if (first === 'new') return <NewOffer />;
-  if (first === 'market') return <MarketPage />;
   return <ExistingOffer id={first} edit={second === 'edit'} />;
 }
 
@@ -62,7 +63,7 @@ function NotFound() {
   return (
     <Narrow>
       <PageHeader title={t('offer.notFoundTitle')} description={t('offer.notFoundText')} />
-      <Button variant="secondary" href={hrefFor('offers')}>
+      <Button variant="secondary" href={hrefFor('offers', 'mine')}>
         {t('offer.toList')}
       </Button>
     </Narrow>

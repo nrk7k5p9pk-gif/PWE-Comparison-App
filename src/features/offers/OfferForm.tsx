@@ -87,7 +87,7 @@ export function OfferForm({ initial, mode }: { initial: Offer; mode: 'new' | 'ed
           <div className="bg-surface/85 ring-line flex items-center gap-2 rounded-full p-1.5 shadow-[var(--shadow-lift)] ring-1 backdrop-blur-xl">
             <Button
               variant="quiet"
-              href={mode === 'edit' ? hrefFor('offers', offer.id) : hrefFor('offers')}
+              href={mode === 'edit' ? hrefFor('offers', offer.id) : hrefFor('offers', 'mine')}
             >
               {t('common.cancel')}
             </Button>

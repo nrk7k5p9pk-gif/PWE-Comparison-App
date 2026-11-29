@@ -21,7 +21,7 @@ import { useMemo } from 'react';
 import { useSettings } from '../../store/settings';
 import { useFormatters } from '../../lib/useFormatters';
 import { useCalcSettings, useData } from '../../store/data';
-import { DemoBadge } from './OfferList';
+import { SourceBadge } from './OfferList';
 
 /** Kennzahlen eines Angebots für den eigenen Haushalt (CLAUDE.md 4.3). */
 export function OfferDetail({ offer }: { offer: Offer }) {
@@ -51,12 +51,17 @@ export function OfferDetail({ offer }: { offer: Offer }) {
 
   return (
     <Narrow>
-      <Button variant="tertiary" chevron={false} href={hrefFor('offers')} className="-ml-1 mb-4">
+      <Button
+        variant="tertiary"
+        chevron={false}
+        href={hrefFor('offers', 'mine')}
+        className="-ml-1 mb-4"
+      >
         <ChevronLeftIcon className="size-4" />
         {t('offer.toList')}
       </Button>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {offer.isDemo && <DemoBadge />}
+        <SourceBadge offer={offer} />
         {expired && (
           <span className="bg-coral/12 text-coral rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
             {t('offer.expired')}
@@ -354,7 +359,7 @@ function Actions({ offer, canCompare }: { offer: Offer; canCompare: boolean }) {
             onClick={() => {
               for (const a of offer.attachments) void deleteAttachment(a.id);
               deleteOffer(offer.id);
-              navigate('offers');
+              navigate('offers', 'mine');
             }}
             className="press bg-coral inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold text-white"
           >

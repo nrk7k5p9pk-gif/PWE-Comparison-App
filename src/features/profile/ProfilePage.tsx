@@ -30,7 +30,6 @@ export function ProfilePage() {
   const language = useLanguage();
   const profile = useData((s) => s.profile);
   const update = useData((s) => s.updateProfile);
-  const hasOffers = useData((s) => s.offers.length > 0);
 
   const kwh = (n: number) => `${formatNumber(n, language)} kWh`;
 
@@ -202,9 +201,7 @@ export function ProfilePage() {
         </motion.div>
 
         <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-3">
-          <Button href={hasOffers ? hrefFor('offers') : hrefFor('offers', 'new')}>
-            {hasOffers ? t('profile.toOffers') : t('offers.add')}
-          </Button>
+          <Button href={hrefFor('offers')}>{t('profile.toOffers')}</Button>
           <Button variant="tertiary" href={hrefFor('home')}>
             {t('common.backHome')}
           </Button>

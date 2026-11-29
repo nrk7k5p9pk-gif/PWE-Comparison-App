@@ -21,17 +21,19 @@ beforeEach(() => {
 });
 
 describe('Angebote', () => {
-  it('leerer Zustand mit Beispielen', async () => {
-    const user = userEvent.setup();
+  it('leerer Zustand ohne Beispiele, führt zu den Firmenpreisen', async () => {
     render(<App />);
-    await go('#/offers');
-    expect(screen.getByRole('heading', { name: 'Noch keine Angebote' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Beispiele ansehen' }));
-    const list = screen.getByRole('list', { name: 'Angebote' });
-    expect(within(list).getAllByRole('link')).toHaveLength(3);
-    // Netto-Angebot erscheint mit Bruttopreis
-    expect(within(list).getByText(/18\.204\s€/)).toBeInTheDocument();
-    expect(within(list).getAllByText('Beispiel')).toHaveLength(3);
+    await go('#/offers/mine');
+    expect(screen.getByRole('heading', { name: 'Noch nichts ausgewählt' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Firmenpreise ansehen' })).toHaveAttribute(
+      'href',
+      '#/offers',
+    );
+    expect(screen.getByRole('link', { name: 'Angebot hinzufügen' })).toHaveAttribute(
+      'href',
+      '#/offers/new',
+    );
+    expect(screen.queryByText(/Beispiel/)).not.toBeInTheDocument();
   });
 
   it('erstes Angebot: Assistent mit Pflichtfeldern, Speichern führt zu den Kennzahlen', async () => {

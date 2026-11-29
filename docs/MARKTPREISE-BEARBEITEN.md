@@ -1,6 +1,6 @@
 # Marktpreise bearbeiten – ohne Programmieren
 
-Die Preise auf der Seite **Angebote → Marktpreise** stehen in einer einzigen Datei:
+Die Preise auf der Seite **Angebote → Firmenpreise** stehen in einer einzigen Datei:
 
 **`src/data/marktpreise.json`**
 

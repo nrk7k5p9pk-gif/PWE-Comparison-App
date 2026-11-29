@@ -74,7 +74,7 @@ export function OfferWizard({ initial }: { initial: Offer }) {
       <div className="mx-auto max-w-[620px]">
         <div className="mb-8 flex items-center justify-between gap-4">
           <p className="text-ink-muted text-[14px] font-medium">{stepLabel}</p>
-          <Button variant="quiet" href={hrefFor('offers')}>
+          <Button variant="quiet" href={hrefFor('offers', 'mine')}>
             {t('common.cancel')}
           </Button>
         </div>

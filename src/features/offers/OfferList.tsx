@@ -7,6 +7,7 @@ import { BrandMark } from '../../components/Logo';
 import { Narrow, PageHeader } from '../../components/Page';
 import { SkeletonRows } from '../../components/Skeleton';
 import { ChevronRightIcon, PlusIcon } from '../../components/icons';
+import { isMarketOffer } from '../../data/marketOffers';
 import { offerGrossPrice, offerPricePerKwp, offerSizeKwp } from '../../data/analysis';
 import type { Offer } from '../../data/types';
 import { formatCurrency, formatInputNumber, formatPercent } from '../../lib/format';
@@ -16,11 +17,13 @@ import { useCalcSettings, useData } from '../../store/data';
 import { useMemo } from 'react';
 import { OffersTabs } from './OffersTabs';
 
-export function DemoBadge() {
+/** Kennzeichnet Angebote, die aus den veröffentlichten Firmenpreisen übernommen wurden. */
+export function SourceBadge({ offer }: { offer: Offer }) {
   const { t } = useTranslation();
+  if (!isMarketOffer(offer)) return null;
   return (
     <span className="bg-accent-soft text-accent-ink inline-flex items-center rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
-      {t('common.example')}
+      {t('offers.marketBadge')}
     </span>
   );
 }
@@ -30,10 +33,7 @@ export function OfferList() {
   const { t } = useTranslation();
   const offers = useData((s) => s.offers);
   const hydrated = useData((s) => s.hydrated);
-  const loadDemoOffers = useData((s) => s.loadDemoOffers);
-  const removeDemoOffers = useData((s) => s.removeDemoOffers);
   const profileSet = useData((s) => s.profile.updatedAt !== null);
-  const hasDemos = offers.some((o) => o.isDemo);
 
   return (
     <Narrow>
@@ -43,7 +43,7 @@ export function OfferList() {
       {!hydrated ? (
         <SkeletonRows label={t('common.loading')} />
       ) : offers.length === 0 ? (
-        <EmptyState onLoadDemos={loadDemoOffers} />
+        <EmptyState />
       ) : (
         <motion.div
           variants={staggerContainer}
@@ -89,15 +89,6 @@ export function OfferList() {
               </motion.li>
             ))}
           </motion.ul>
-
-          {hasDemos && (
-            <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-2">
-              <p className="text-ink-muted text-[14px]">{t('offers.demoNote')}</p>
-              <Button variant="tertiary" chevron={false} onClick={removeDemoOffers}>
-                {t('offers.removeDemos')}
-              </Button>
-            </motion.div>
-          )}
         </motion.div>
       )}
     </Narrow>
@@ -128,7 +119,7 @@ function OfferRow({ offer }: { offer: Offer }) {
         <span className="truncate text-[17px] font-semibold">
           {offer.installer || t('offer.unnamed')}
         </span>
-        {offer.isDemo && <DemoBadge />}
+        <SourceBadge offer={offer} />
       </div>
       <div className="col-start-2 row-start-1 text-right">
         <p className="headline text-[24px] leading-tight font-[650] tabular-nums">
@@ -192,7 +183,7 @@ function OfferRow({ offer }: { offer: Offer }) {
 }
 
 /** Leerer Zustand: BrandMark + ein Satz + klarer Button (Muster aus ComingSoon). */
-function EmptyState({ onLoadDemos }: { onLoadDemos: () => void }) {
+function EmptyState() {
   const { t } = useTranslation();
   return (
     <div className="bg-surface relative flex flex-col items-center overflow-hidden rounded-[22px] px-6 pt-14 pb-12 text-center shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06]">
@@ -206,12 +197,10 @@ function EmptyState({ onLoadDemos }: { onLoadDemos: () => void }) {
         {t('offers.emptyText')}
       </p>
       <div className="relative mt-7 flex flex-wrap justify-center gap-3">
-        <Button href={hrefFor('offers', 'new')}>
+        <Button href={hrefFor('offers')}>{t('offers.toMarket')}</Button>
+        <Button variant="secondary" href={hrefFor('offers', 'new')}>
           <PlusIcon className="size-[18px]" strokeWidth={2.2} />
           {t('offers.add')}
-        </Button>
-        <Button variant="secondary" onClick={onLoadDemos}>
-          {t('offers.loadDemos')}
         </Button>
       </div>
     </div>

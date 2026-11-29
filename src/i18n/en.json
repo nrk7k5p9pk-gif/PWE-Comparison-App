@@ -35,8 +35,8 @@
     "stepsTitle": "How it works",
     "step1Title": "Describe your household",
     "step1Text": "Consumption, electricity price and roof – entered once.",
-    "step2Title": "Enter offers",
-    "step2Text": "Price, components, warranties and scope of each offer.",
+    "step2Title": "Choose offers",
+    "step2Text": "Pick installer packages or enter a quote you received.",
     "step3Title": "Compare",
     "step3Text": "Key figures, charts and the best-value offer side by side.",
     "vatTitle": "The lower price isn’t always cheaper",
@@ -44,9 +44,9 @@
     "vatHint": "SolarCheck always compares gross prices (including VAT).",
     "privacy": "Your data stays on this device. No account, no cloud.",
     "heroTitle": "See which solar offer is really worth it.",
-    "heroText": "Enter your quotes and SolarCheck turns different prices, VAT, batteries and warranties into one fair comparison for your home in the Algarve.",
+    "heroText": "Compare the published prices of solar companies and the quotes you received yourself. SolarCheck works out VAT, batteries and warranties fairly for your home in the Algarve.",
     "ctaHousehold": "Describe your household",
-    "ctaOffer": "Add an offer",
+    "ctaOffer": "See installer prices",
     "skyLabel": "Today’s path of the sun over Lagos",
     "sunNow": "Right now in Lagos the sun is {{degrees}}° above the horizon.",
     "sunBeforeRise": "Still dark in Lagos. The sun rises at {{time}}.",
@@ -54,7 +54,7 @@
     "sunrise": "Sunrise {{time}}",
     "sunset": "Sunset {{time}}",
     "step1Action": "Start here",
-    "step2Action": "Add an offer",
+    "step2Action": "See installer prices",
     "step3Action": "Open comparison",
     "vatOfferA": "Offer A",
     "vatOfferAValue": "{{amount}} including VAT",
@@ -65,7 +65,7 @@
     "stepDone": "Done",
     "step1ActionDone": "Adjust household",
     "step2ActionMore": "Add another offer",
-    "step2ActionList": "View offers"
+    "step2ActionList": "See installer prices"
   },
   "profile": {
     "title": "Your household",
@@ -125,7 +125,7 @@
       "airConditioning": "Air conditioning"
     },
     "summary": "Today you pay about {{cost}} a year for electricity. About {{day}} of it is used during the day and {{night}} in the evening and at night.",
-    "toOffers": "Go to offers"
+    "toOffers": "See installer prices"
   },
   "offers": {
     "title": "Offers",
@@ -134,15 +134,14 @@
     "compare": "Compare offers",
     "profileHint": "The figures still use typical values instead of your own.",
     "profileLink": "Describe your household",
-    "demoNote": "The examples are made up and only meant for trying things out.",
-    "removeDemos": "Remove examples",
-    "loadDemos": "See examples",
-    "emptyTitle": "No offers yet",
-    "emptyText": "Enter your first offer – a short assistant guides you through the key details. Or look at three examples first.",
+    "emptyTitle": "Nothing chosen yet",
+    "emptyText": "Pick packages for the comparison under “Installer prices”. If you received a quote yourself, add it here.",
     "batteryKwh": "{{value}} kWh battery",
     "grossFromNet": "{{net}} + {{rate}} VAT",
     "inclVat": "incl. VAT",
-    "vatUnclear": "VAT unclear"
+    "vatUnclear": "VAT unclear",
+    "toMarket": "See installer prices",
+    "marketBadge": "Installer price"
   },
   "compare": {
     "title": "Compare",
@@ -152,7 +151,7 @@
     "groupMoney": "Value for money",
     "groupWarranty": "Warranties",
     "emptyTitle": "Two offers are needed to compare",
-    "emptyText": "Add at least two offers – or look at three examples to see how the comparison works.",
+    "emptyText": "Pick at least two packages under “Installer prices” or add your own quotes.",
     "emptyOne": "You have one offer so far. Add a second one – or look at three examples first.",
     "selection": "In the comparison (up to {{max}})",
     "winnerLabel": "Best value over 25 years",
@@ -929,9 +928,9 @@
   },
   "market": {
     "tabOwn": "My offers",
-    "tabMarket": "Market prices",
+    "tabMarket": "Installer prices",
     "tabsLabel": "Offers",
-    "title": "Market prices",
+    "title": "Installer prices",
     "description": "Published guide prices from providers that install in the Algarve – worked out for your household. The real price is only fixed after a site visit.",
     "needTitle": "What your home needs",
     "needSize": "To cover your yearly use of {{kwh}} kWh you need about",
@@ -960,7 +959,6 @@
     "paybackLabel": "Pays back in",
     "paybackYears": "{{years}} years",
     "paybackNever": "more than 25 years",
-    "addToOffers": "Add to my offers",
     "website": "Website",
     "transferNote": "Guide price from {{source}} (as of {{date}}). Replace it with the real quote once you have one.",
     "requestTitle": "Price on request",
@@ -972,6 +970,14 @@
     "farmText": "Farmers can currently get a grant from IFAP: 80 % of fixed reference amounts for panels and batteries, up to €50,000 per farm, while the budget lasts. Only some producers qualify.",
     "farmLink": "Solar for farms",
     "disclaimer": "Guide prices from public sources, checked on {{date}}. Not a recommendation and not complete. Prices, campaigns and conditions change – please confirm with the provider.",
-    "notesTitle": "Notes and sources"
+    "notesTitle": "Notes and sources",
+    "addToCompare": "Compare",
+    "inCompare": "In comparison",
+    "removeFromCompare": "Remove {{name}} from the comparison",
+    "addNamed": "Add {{name}} to the comparison",
+    "compareBar_one": "{{count}} offer in the comparison",
+    "compareBar_other": "{{count}} offers in the comparison",
+    "compareBarHint": "Pick one more to compare.",
+    "compareAction": "View comparison"
   }
 }
