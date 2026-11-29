@@ -2,6 +2,20 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.7.1] – 2026-11-29 · Nichts geht mehr verloren
+
+### Geändert
+
+- **Angefangene Angebote bleiben erhalten:** Neuladen, App-Update oder Schließen der App löschen
+  das Eingetippte nicht mehr. Beim nächsten Öffnen steht „Dein angefangener Entwurf ist wieder
+  da.“ mit „Neu beginnen“. Gilt für neue Angebote (samt Schritt im Assistenten) und fürs Bearbeiten.
+- **Gespeicherte Daten sind besser geschützt:** Die App speichert erst, wenn die alten Daten
+  geladen sind (vorher konnte ein schneller Tipp direkt nach dem Neuladen die Auswahl
+  überschreiben), und bittet den Browser, die Daten nicht von selbst zu löschen.
+- Haushalt und Firmenpreise warten kurz, bis die gespeicherten Werte da sind, statt kurz die
+  Standardwerte zu zeigen.
+- Vergleichsleiste bei den Firmenpreisen: neuer Knopf „Auswahl leeren“.
+
 ## [0.7.0] – 2026-11-29 · Echte Firmenpreise statt Beispiele
 
 ### Geändert

@@ -13,6 +13,9 @@ import type { Offer } from '../../data/types';
 import { formatCurrency, formatInputNumber, formatNumber } from '../../lib/format';
 import { stepVariants } from '../../lib/motion';
 import { useData } from '../../store/data';
+import { DraftNotice } from './DraftNotice';
+import type { OfferDraft } from './draft';
+import { clearDraft, useDraftAutosave } from './draft';
 import type { UpdateOffer } from './OfferFields';
 import { BatteryFields, InstallerFields, PriceFields, SystemFields } from './OfferFields';
 import type { QuickErrors, QuickField } from './validation';
@@ -34,11 +37,15 @@ const STEP_FIELDS: Record<Step, QuickField[]> = {
  * Assistent für das erste Angebot (CLAUDE.md 4.2/5.4): ein Thema pro Schritt, Sonnen-Punkt-
  * Fortschritt, Schritte gleiten seitlich, „Weiter“ primär, „Zurück“ tertiär.
  */
-export function OfferWizard({ initial }: { initial: Offer }) {
+export function OfferWizard({ initial, draft }: { initial: Offer; draft?: OfferDraft | null }) {
   const { t } = useTranslation();
   const saveOffer = useData((s) => s.saveOffer);
-  const [offer, setOffer] = useState(initial);
-  const [index, setIndex] = useState(0);
+  const [offer, setOffer] = useState(draft?.offer ?? initial);
+  const [index, setIndex] = useState(() =>
+    Math.min(STEPS.length - 1, Math.max(0, draft?.step ?? 0)),
+  );
+  const [restored, setRestored] = useState(Boolean(draft));
+  useDraftAutosave('new', initial, offer, index, null);
   const [direction, setDirection] = useState(1);
   const [attempted, setAttempted] = useState<Partial<Record<Step, true>>>({});
   const step = STEPS[index] ?? 'installer';
@@ -60,6 +67,7 @@ export function OfferWizard({ initial }: { initial: Offer }) {
       return;
     }
     if (step === 'review') {
+      clearDraft('new');
       saveOffer({ ...offer, installer: offer.installer.trim() });
       navigate('offers', offer.id);
       return;
@@ -74,10 +82,26 @@ export function OfferWizard({ initial }: { initial: Offer }) {
       <div className="mx-auto max-w-[620px]">
         <div className="mb-8 flex items-center justify-between gap-4">
           <p className="text-ink-muted text-[14px] font-medium">{stepLabel}</p>
-          <Button variant="quiet" href={hrefFor('offers', 'mine')}>
+          <Button
+            variant="quiet"
+            href={hrefFor('offers', 'mine')}
+            onClick={() => clearDraft('new')}
+          >
             {t('common.cancel')}
           </Button>
         </div>
+        {restored && (
+          <DraftNotice
+            onDiscard={() => {
+              setOffer(initial);
+              setDirection(-1);
+              setIndex(0);
+              setAttempted({});
+              setRestored(false);
+              clearDraft('new');
+            }}
+          />
+        )}
         <SunProgress step={index} total={STEPS.length} label={stepLabel} />
 
         <form

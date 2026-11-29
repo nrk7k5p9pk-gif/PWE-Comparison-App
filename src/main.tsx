@@ -31,6 +31,13 @@ registerSW({
   },
 });
 
+// Den Browser bitten, die gespeicherten Angebote nicht von selbst zu löschen, wenn der Speicher
+// knapp wird oder die Seite länger nicht besucht wurde (Safari räumt sonst auf).
+void navigator.storage
+  ?.persisted?.()
+  .then((granted) => granted || navigator.storage.persist())
+  .catch(() => undefined);
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element #root not found');
 
