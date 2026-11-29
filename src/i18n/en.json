@@ -607,7 +607,9 @@
     "notFoundTitle": "Offer not found",
     "notFoundText": "It was deleted or comes from another device. You’ll find all saved offers in the list.",
     "warrantySummary_one": "Installation {{count}} year",
-    "warrantySummary_other": "Installation {{count}} years"
+    "warrantySummary_other": "Installation {{count}} years",
+    "draftRestored": "Your unfinished draft is back.",
+    "draftDiscard": "Start over"
   },
   "offerDetail": {
     "keyFigures": "Key figures",
@@ -941,7 +943,7 @@
     "scaleTitle": "Price per kWp of the packages compared with the usual market range",
     "scaleCorridor": "Usual market range",
     "pricedTitle": "Packages with a published price",
-    "pricedText": "Sorted by what they bring your household over 25 years. Add a package to your offers to see every figure and compare it with real quotes.",
+    "pricedText": "Sorted by what they bring your household over 25 years. Tap “Compare” to put packages side by side, also together with quotes you received yourself.",
     "bestBadge": "Best for your household",
     "fromPrice": "from {{price}}",
     "basis": {
@@ -978,6 +980,7 @@
     "compareBar_one": "{{count}} offer in the comparison",
     "compareBar_other": "{{count}} offers in the comparison",
     "compareBarHint": "Pick one more to compare.",
-    "compareAction": "View comparison"
+    "compareAction": "View comparison",
+    "clearSelection": "Clear selection"
   }
 }

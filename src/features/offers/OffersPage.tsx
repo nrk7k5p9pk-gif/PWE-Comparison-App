@@ -6,7 +6,9 @@ import { Button } from '../../components/Button';
 import { Narrow, PageHeader } from '../../components/Page';
 import { SkeletonRows } from '../../components/Skeleton';
 import { emptyOffer } from '../../data/defaults';
+import type { Offer } from '../../data/types';
 import { useData } from '../../store/data';
+import { editDraftFor, loadDraft } from './draft';
 import { OfferDetail } from './OfferDetail';
 import { OfferForm } from './OfferForm';
 import { MarketPage } from './MarketPage';
@@ -33,10 +35,15 @@ export function OffersPage({ params }: PageProps) {
 function NewOffer() {
   const hydrated = useData((s) => s.hydrated);
   const hasOwnOffers = useData((s) => s.offers.some((o) => !o.isDemo));
-  // Ein frisches Angebot pro Besuch der Seite
-  const [draft] = useState(() => emptyOffer());
+  // Ein frisches Angebot pro Besuch der Seite – außer es gibt einen angefangenen Entwurf
+  const [initial] = useState(() => emptyOffer());
+  const [draft] = useState(() => loadDraft('new'));
   if (!hydrated) return <Loading />;
-  return hasOwnOffers ? <OfferForm initial={draft} mode="new" /> : <OfferWizard initial={draft} />;
+  return hasOwnOffers ? (
+    <OfferForm initial={initial} draft={draft} mode="new" />
+  ) : (
+    <OfferWizard initial={initial} draft={draft} />
+  );
 }
 
 function ExistingOffer({ id, edit }: { id: string; edit: boolean }) {
@@ -44,7 +51,12 @@ function ExistingOffer({ id, edit }: { id: string; edit: boolean }) {
   const offer = useData((s) => s.offers.find((o) => o.id === id));
   if (!hydrated) return <Loading />;
   if (!offer) return <NotFound />;
-  return edit ? <OfferForm initial={offer} mode="edit" /> : <OfferDetail offer={offer} />;
+  return edit ? <EditOffer offer={offer} /> : <OfferDetail offer={offer} />;
+}
+
+function EditOffer({ offer }: { offer: Offer }) {
+  const [draft] = useState(() => editDraftFor(offer));
+  return <OfferForm initial={offer} draft={draft} mode="edit" />;
 }
 
 function Loading() {

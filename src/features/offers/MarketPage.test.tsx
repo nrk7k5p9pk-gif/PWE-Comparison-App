@@ -73,6 +73,9 @@ describe('Marktpreise', () => {
     expect(chosen).toHaveAttribute('aria-pressed', 'true');
     await user.click(chosen);
     expect(useData.getState().offers).toHaveLength(1);
+
+    await user.click(screen.getByRole('button', { name: 'Auswahl leeren' }));
+    expect(useData.getState().offers).toHaveLength(0);
   });
 
   it('Umschalter zwischen Firmenpreisen und eigenen Angeboten', async () => {

@@ -6,6 +6,7 @@ import { useLanguage } from '../../app/usePreferences';
 import { Button } from '../../components/Button';
 import { FormRow, FormSection, NumberField, RangeField } from '../../components/Form';
 import { Narrow, PageHeader } from '../../components/Page';
+import { SkeletonRows } from '../../components/Skeleton';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { Switch } from '../../components/Switch';
 import { CheckIcon } from '../../components/icons';
@@ -30,8 +31,19 @@ export function ProfilePage() {
   const language = useLanguage();
   const profile = useData((s) => s.profile);
   const update = useData((s) => s.updateProfile);
+  const hydrated = useData((s) => s.hydrated);
 
   const kwh = (n: number) => `${formatNumber(n, language)} kWh`;
+
+  // Erst die gespeicherten Werte laden – sonst blitzen nach dem Neuladen kurz die Standardwerte auf.
+  if (!hydrated) {
+    return (
+      <Narrow>
+        <PageHeader title={t('profile.title')} description={t('profile.description')} />
+        <SkeletonRows label={t('common.loading')} rows={4} />
+      </Narrow>
+    );
+  }
 
   return (
     <Narrow>

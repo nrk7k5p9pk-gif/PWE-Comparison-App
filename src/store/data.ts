@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { StateStorage } from 'zustand/middleware';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { defaultProfile, newId, normalizeOffer } from '../data/defaults';
 import { DEMO_IDS, demoOffers } from '../data/demoOffers';
@@ -46,6 +47,22 @@ interface DataState {
 }
 
 export const DATA_STORAGE_KEY = 'solarcheck-data';
+
+/** true, sobald die gespeicherten Daten geladen sind. */
+let loaded = false;
+
+/**
+ * Schreibt erst, wenn die gespeicherten Daten geladen sind. Sonst könnte ein Tipp in den ersten
+ * Millisekunden nach dem Neuladen den leeren Anfangszustand über die echten Daten speichern.
+ */
+function guardedStorage(): StateStorage {
+  const base = createIdbStorage();
+  return {
+    getItem: (name) => base.getItem(name),
+    setItem: (name, value) => (loaded ? base.setItem(name, value) : undefined),
+    removeItem: (name) => base.removeItem(name),
+  };
+}
 
 export const useData = create<DataState>()(
   persist(
@@ -127,7 +144,7 @@ export const useData = create<DataState>()(
     {
       name: DATA_STORAGE_KEY,
       version: 1,
-      storage: createJSONStorage(createIdbStorage),
+      storage: createJSONStorage(guardedStorage),
       partialize: ({ profile, offers, compareIds, calc }) => ({
         profile,
         offers,
@@ -149,7 +166,10 @@ export const useData = create<DataState>()(
         };
       },
       // Mikrotask: beim synchronen Laden (Speicher im Arbeitsspeicher) existiert useData sonst noch nicht.
-      onRehydrateStorage: () => () => queueMicrotask(() => useData.setState({ hydrated: true })),
+      onRehydrateStorage: () => () => {
+        loaded = true;
+        queueMicrotask(() => useData.setState({ hydrated: true }));
+      },
     },
   ),
 );

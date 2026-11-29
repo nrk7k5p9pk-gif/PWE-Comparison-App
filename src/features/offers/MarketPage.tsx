@@ -48,6 +48,7 @@ export function MarketPage() {
   const profile = useData((s) => s.profile);
   const saveOffer = useData((s) => s.saveOffer);
   const deleteOffer = useData((s) => s.deleteOffer);
+  const hydrated = useData((s) => s.hydrated);
   const offers = useData((s) => s.offers);
   const compareIds = useData((s) => s.compareIds);
   const setCompareIds = useData((s) => s.setCompareIds);
@@ -188,13 +189,20 @@ export function MarketPage() {
                   item={e}
                   best={e.pkg.id === bestId}
                   chosen={chosen.has(marketOfferId(e.pkg))}
+                  ready={hydrated}
                   onToggle={toggleCompare}
                 />
               </li>
             ))}
             {fromPrices.map((e) => (
               <li key={e.pkg.id}>
-                <PackageRow item={e} best={false} chosen={false} onToggle={toggleCompare} />
+                <PackageRow
+                  item={e}
+                  best={false}
+                  chosen={false}
+                  ready={hydrated}
+                  onToggle={toggleCompare}
+                />
               </li>
             ))}
           </ul>
@@ -283,11 +291,20 @@ export function MarketPage() {
                   </span>
                 )}
               </p>
-              {comparedCount >= 2 && (
-                <Button href={hrefFor('compare')} chevron className="min-h-11">
-                  {t('market.compareAction')}
-                </Button>
-              )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => chosen.forEach((id) => deleteOffer(id))}
+                  className="press min-h-11 rounded-full px-3 text-[14.5px] font-semibold text-white/80 hover:text-white"
+                >
+                  {t('market.clearSelection')}
+                </button>
+                {comparedCount >= 2 && (
+                  <Button href={hrefFor('compare')} chevron className="min-h-11">
+                    {t('market.compareAction')}
+                  </Button>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
@@ -300,11 +317,14 @@ function PackageRow({
   item,
   best,
   chosen,
+  ready,
   onToggle,
 }: {
   item: Evaluated;
   best: boolean;
   chosen: boolean;
+  /** Erst klickbar, wenn die gespeicherte Auswahl geladen ist. */
+  ready: boolean;
   onToggle: (pkg: MarketPackage) => void;
 }) {
   const { t } = useTranslation();
@@ -397,11 +417,12 @@ function PackageRow({
           <button
             type="button"
             aria-pressed={chosen}
+            disabled={!ready}
             aria-label={t(chosen ? 'market.removeFromCompare' : 'market.addNamed', {
               name: `${pkg.provider} ${pkg.name}`,
             })}
             onClick={() => onToggle(pkg)}
-            className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors duration-(--duration-fast) ${
+            className={`press inline-flex min-h-11 disabled:opacity-45 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors duration-(--duration-fast) ${
               chosen
                 ? 'bg-sun text-[#0b1b2f] shadow-[0_8px_20px_-10px_rgb(255_179_71/0.9)]'
                 : 'bg-surface-muted text-ink hover:bg-sun/25'

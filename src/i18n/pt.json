@@ -607,7 +607,9 @@
     "notFoundTitle": "Proposta não encontrada",
     "notFoundText": "Foi apagada ou vem de outro dispositivo. Na lista encontra todas as propostas guardadas.",
     "warrantySummary_one": "Instalação {{count}} ano",
-    "warrantySummary_other": "Instalação {{count}} anos"
+    "warrantySummary_other": "Instalação {{count}} anos",
+    "draftRestored": "O seu rascunho por terminar foi recuperado.",
+    "draftDiscard": "Recomeçar"
   },
   "offerDetail": {
     "keyFigures": "Indicadores principais",
@@ -941,7 +943,7 @@
     "scaleTitle": "Preço por kWp dos pacotes comparado com o intervalo habitual do mercado",
     "scaleCorridor": "Intervalo habitual do mercado",
     "pricedTitle": "Pacotes com preço publicado",
-    "pricedText": "Ordenados pelo que rendem à sua casa em 25 anos. Adicione um pacote às suas propostas para ver todos os valores e compará-lo com orçamentos reais.",
+    "pricedText": "Ordenados pelo que trazem à sua casa em 25 anos. Toque em «Comparar» para pôr pacotes lado a lado, também com orçamentos que recebeu.",
     "bestBadge": "O melhor para a sua casa",
     "fromPrice": "desde {{price}}",
     "basis": {
@@ -978,6 +980,7 @@
     "compareBar_one": "{{count}} proposta na comparação",
     "compareBar_other": "{{count}} propostas na comparação",
     "compareBarHint": "Escolha mais uma para comparar.",
-    "compareAction": "Ver comparação"
+    "compareAction": "Ver comparação",
+    "clearSelection": "Limpar seleção"
   }
 }

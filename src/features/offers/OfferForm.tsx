@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { DraftNotice } from './DraftNotice';
+import type { OfferDraft } from './draft';
+import { clearDraft, useDraftAutosave } from './draft';
 import { useTranslation } from 'react-i18next';
 import { hrefFor, navigate } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
@@ -39,10 +42,23 @@ import {
 import { isValid, validateQuick } from './validation';
 
 /** Angebot erfassen oder bearbeiten: Schnell-Erfassung + aufklappbare Details (CLAUDE.md 4.2). */
-export function OfferForm({ initial, mode }: { initial: Offer; mode: 'new' | 'edit' }) {
+export function OfferForm({
+  initial,
+  mode,
+  draft,
+}: {
+  initial: Offer;
+  mode: 'new' | 'edit';
+  draft?: OfferDraft | null;
+}) {
   const { t } = useTranslation();
   const saveOffer = useData((s) => s.saveOffer);
-  const [offer, setOffer] = useState(initial);
+  // Ausgangsstand festhalten: Nach dem Speichern ändert sich `initial`, der Entwurf soll aber weg sein.
+  const [pristine] = useState(initial);
+  const [offer, setOffer] = useState(draft?.offer ?? pristine);
+  const [restored, setRestored] = useState(Boolean(draft));
+  const draftKey = mode === 'new' ? 'new' : pristine.id;
+  useDraftAutosave(draftKey, pristine, offer, 0, mode === 'edit' ? pristine.updatedAt : null);
   const [attempted, setAttempted] = useState(false);
   const update: UpdateOffer = (fn) => setOffer((o) => fn(o));
   const errors = attempted ? validateQuick(offer) : {};
@@ -53,6 +69,7 @@ export function OfferForm({ initial, mode }: { initial: Offer; mode: 'new' | 'ed
       document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
+    clearDraft(draftKey);
     saveOffer({ ...offer, installer: offer.installer.trim() });
     navigate('offers', offer.id);
   };
@@ -63,6 +80,16 @@ export function OfferForm({ initial, mode }: { initial: Offer; mode: 'new' | 'ed
         title={mode === 'new' ? t('offer.newTitle') : t('offer.editTitle')}
         description={mode === 'new' ? t('offer.newDescription') : offer.installer}
       />
+      {restored && (
+        <DraftNotice
+          onDiscard={() => {
+            setOffer(pristine);
+            setAttempted(false);
+            setRestored(false);
+            clearDraft(draftKey);
+          }}
+        />
+      )}
       <form
         noValidate
         onSubmit={(e) => {
@@ -88,6 +115,7 @@ export function OfferForm({ initial, mode }: { initial: Offer; mode: 'new' | 'ed
             <Button
               variant="quiet"
               href={mode === 'edit' ? hrefFor('offers', offer.id) : hrefFor('offers', 'mine')}
+              onClick={() => clearDraft(draftKey)}
             >
               {t('common.cancel')}
             </Button>
