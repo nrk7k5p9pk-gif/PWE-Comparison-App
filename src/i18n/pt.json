@@ -972,11 +972,6 @@
     "farmText": "Os agricultores podem neste momento obter um apoio do IFAP: 80 % de valores de referência fixos para painéis e baterias, até 50 000 € por exploração, enquanto houver dotação. Só alguns produtores são elegíveis.",
     "farmLink": "Energia solar na agricultura",
     "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. Preços, campanhas e condições mudam – confirme com a empresa.",
-    "notes": {
-      "goldenergy": "Painéis de 450 W, inversor GoodWe, licenciamento incluído. Preço calculado a partir do preço por Wp publicado pela Goldenergy; descontos de campanha não incluídos.",
-      "edp": "Exemplo de proposta da EDP com check-up, lavagem dos painéis e extensão da garantia de instalação. O preço a pronto pode ser mais baixo.",
-      "sotysolar": "Para uma casa com cerca de 100 m² e telhado virado a sul. Potência dos painéis não indicada; o preço final depende da casa."
-    },
     "notesTitle": "Notas e fontes"
   }
 }

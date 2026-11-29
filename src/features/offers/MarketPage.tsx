@@ -16,6 +16,7 @@ import {
   packagePricePerKwp,
   packageSizeKwp,
   packageToOffer,
+  providerNote,
   sizeForAnnualConsumptionKwp,
 } from '../../data/marketOffers';
 import { BATTERY_ADDON_PRICE_CORRIDOR_EUR, MARKET_PRICE_CORRIDOR_EUR_PER_KWP } from '../../engine';
@@ -353,25 +354,23 @@ function PackageRow({
 /** Hinweise und Quellen – einmal pro Anbieter statt in jeder Zeile. */
 function SourceNotes() {
   const { t } = useTranslation();
-  const groups = new Map<
-    string,
-    { provider: string; noteKey: MarketPackage['noteKey']; sources: MarketPackage['source'][] }
-  >();
+  const language = useLanguage();
+  const groups = new Map<string, MarketPackage['source'][]>();
   for (const p of MARKET_PACKAGES) {
-    const g = groups.get(p.noteKey) ?? { provider: p.provider, noteKey: p.noteKey, sources: [] };
-    if (!g.sources.some((s) => s.url === p.source.url)) g.sources.push(p.source);
-    groups.set(p.noteKey, g);
+    const sources = groups.get(p.provider) ?? [];
+    if (!sources.some((s) => s.url === p.source.url)) sources.push(p.source);
+    groups.set(p.provider, sources);
   }
   return (
     <div className="mt-5">
       <h3 className="mb-2 text-[15px] font-semibold">{t('market.notesTitle')}</h3>
       <dl className="text-ink-muted flex flex-col gap-3 text-[13.5px] leading-relaxed">
-        {[...groups.values()].map((g) => (
-          <div key={g.noteKey}>
-            <dt className="text-ink font-semibold">{g.provider}</dt>
+        {[...groups.entries()].map(([provider, sources]) => (
+          <div key={provider}>
+            <dt className="text-ink font-semibold">{provider}</dt>
             <dd>
-              {t(`market.notes.${g.noteKey}`)}{' '}
-              {g.sources.map((s, i) => (
+              {providerNote(provider, language)}{' '}
+              {sources.map((s, i) => (
                 <span key={s.url}>
                   {i > 0 && ', '}
                   <a

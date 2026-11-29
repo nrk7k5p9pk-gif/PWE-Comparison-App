@@ -972,11 +972,6 @@
     "farmText": "Farmers can currently get a grant from IFAP: 80 % of fixed reference amounts for panels and batteries, up to €50,000 per farm, while the budget lasts. Only some producers qualify.",
     "farmLink": "Solar for farms",
     "disclaimer": "Guide prices from public sources, checked on {{date}}. Not a recommendation and not complete. Prices, campaigns and conditions change – please confirm with the provider.",
-    "notes": {
-      "goldenergy": "450 W panels, GoodWe inverter, paperwork included. Price calculated from Goldenergy’s published price per Wp; campaign discounts not included.",
-      "edp": "Example offer from EDP with check-up, panel cleaning and an extended installation warranty. The cash price may be lower.",
-      "sotysolar": "For a house of about 100 m² with a south-facing roof. Panel power not stated; the final price depends on the house."
-    },
     "notesTitle": "Notes and sources"
   }
 }

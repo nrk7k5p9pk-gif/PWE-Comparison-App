@@ -20,6 +20,9 @@ Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Ch
 - Umschalter „Meine Angebote / Marktpreise“ mit gleitender Markierung.
 - Fachwissen Abschnitte 14 (Richtpreise) und 15 (Landwirtschaft); Prompt für die monatliche
   Aktualisierung.
+- **Marktpreise ohne Programmieren pflegen:** alle Pakete in `src/data/marktpreise.json` mit
+  deutschen Feldnamen; jede Änderung wird automatisch geprüft (verständliche Fehlermeldungen, bei
+  Fehlern bleibt die alte Version online). Anleitung: `docs/MARKTPREISE-BEARBEITEN.md`.
 
 ## [0.5.0] – 2026-11-28 · Phase 3: Profi-Funktionen & Vertrauen
 

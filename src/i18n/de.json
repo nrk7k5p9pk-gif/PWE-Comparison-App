@@ -972,11 +972,6 @@
     "farmText": "Landwirte bekommen derzeit einen Zuschuss vom IFAP: 80 % fester Referenzbeträge für Module und Speicher, bis 50.000 € pro Betrieb, solange das Budget reicht. Berechtigt sind nur bestimmte Erzeuger.",
     "farmLink": "Solar für Landwirtschaft",
     "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
-    "notes": {
-      "goldenergy": "Module mit 450 W, Wechselrichter GoodWe, Behördengänge inklusive. Preis berechnet aus dem veröffentlichten Preis pro Wp von Goldenergy; Aktionsrabatte nicht enthalten.",
-      "edp": "Beispielangebot von EDP mit Check-up, Modulreinigung und verlängerter Installationsgarantie. Der Barpreis kann niedriger sein.",
-      "sotysolar": "Für ein Haus mit rund 100 m² und Süddach. Modulleistung nicht angegeben; der Endpreis hängt vom Haus ab."
-    },
     "notesTitle": "Hinweise und Quellen"
   }
 }
