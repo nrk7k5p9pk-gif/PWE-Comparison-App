@@ -1,0 +1,302 @@
+{
+  "_anleitung": "So bearbeitest du diese Datei: docs/MARKTPREISE-BEARBEITEN.md",
+  "stand": "2026-11-29",
+  "pakete": [
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 10 painéis",
+      "moduleAnzahl": 10,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 5760,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 8 painéis",
+      "moduleAnzahl": 8,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 4860,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 6 painéis",
+      "moduleAnzahl": 6,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 3969,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 4 painéis",
+      "moduleAnzahl": 4,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 2880,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 3 painéis",
+      "moduleAnzahl": 3,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 2484,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "Goldenergy",
+      "paket": "Kit 2 painéis",
+      "moduleAnzahl": 2,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "GoodWe",
+      "mikrowechselrichter": false,
+      "preis": 1800,
+      "preisart": "bar",
+      "ivaEnthalten": true,
+      "garantie": {
+        "moduleJahre": 10,
+        "leistungJahre": 25,
+        "leistungProzent": 85,
+        "wechselrichterJahre": 5
+      },
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "dgeg",
+        "monitoring"
+      ],
+      "quelle": "Goldenergy – Novos painéis solares (22.10.2025)",
+      "quelleLink": "https://goldenergy.pt/blog/?p=8530",
+      "quelleDatum": "2025-10-22",
+      "anfrageLink": "https://goldenergy.pt/paineis-solares"
+    },
+    {
+      "anbieter": "EDP",
+      "paket": "Kit Energia Solar EDP – 8 painéis",
+      "moduleAnzahl": 8,
+      "wattProModul": 420,
+      "speicherKwh": 0,
+      "wechselrichter": "",
+      "mikrowechselrichter": false,
+      "preis": 5460,
+      "preisart": "60-raten",
+      "ivaEnthalten": true,
+      "garantie": {},
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "reinigung"
+      ],
+      "quelle": "EDP – Exemplo de proposta (24.03.2026)",
+      "quelleLink": "https://www.edp.pt/media/shrnmpmc/2026-03-24_43088_edp-simula%C3%A7%C3%A3o-energia-solar.pdf",
+      "quelleDatum": "2026-03-24",
+      "anfrageLink": "https://www.edp.pt"
+    },
+    {
+      "anbieter": "EDP",
+      "paket": "Kit Energia Solar EDP – 6 painéis",
+      "moduleAnzahl": 6,
+      "wattProModul": 450,
+      "speicherKwh": 0,
+      "wechselrichter": "",
+      "mikrowechselrichter": true,
+      "preis": 4440,
+      "preisart": "60-raten",
+      "ivaEnthalten": true,
+      "garantie": {},
+      "enthalten": [
+        "montage",
+        "verkabelung",
+        "reinigung"
+      ],
+      "quelle": "EDP – Exemplo de proposta (27.04.2026)",
+      "quelleLink": "https://www.edp.pt/media/boci4z0r/2026-04-27_43257_edp-simula%C3%A7%C3%A3o-energia-solar.pdf",
+      "quelleDatum": "2026-04-27",
+      "anfrageLink": "https://www.edp.pt"
+    },
+    {
+      "anbieter": "SotySolar",
+      "paket": "Autoconsumo 4–6 painéis",
+      "moduleAnzahl": "4-6",
+      "wattProModul": null,
+      "speicherKwh": 0,
+      "wechselrichter": "",
+      "mikrowechselrichter": false,
+      "preis": 2350,
+      "preisart": "ab",
+      "ivaEnthalten": null,
+      "fuerVerbrauchKwh": "2000-4000",
+      "garantie": {},
+      "enthalten": [],
+      "quelle": "SotySolar – Painéis solares: preços em 2026 (04.05.2026)",
+      "quelleLink": "https://sotysolar.pt/blog/quanto-custa-colocar-paineis-solares",
+      "quelleDatum": "2026-05-04",
+      "anfrageLink": "https://sotysolar.pt"
+    },
+    {
+      "anbieter": "SotySolar",
+      "paket": "Autoconsumo 7–10 painéis",
+      "moduleAnzahl": "7-10",
+      "wattProModul": null,
+      "speicherKwh": 0,
+      "wechselrichter": "",
+      "mikrowechselrichter": false,
+      "preis": 3500,
+      "preisart": "ab",
+      "ivaEnthalten": null,
+      "fuerVerbrauchKwh": "4000-6000",
+      "garantie": {},
+      "enthalten": [],
+      "quelle": "SotySolar – Painéis solares: preços em 2026 (04.05.2026)",
+      "quelleLink": "https://sotysolar.pt/blog/quanto-custa-colocar-paineis-solares",
+      "quelleDatum": "2026-05-04",
+      "anfrageLink": "https://sotysolar.pt"
+    },
+    {
+      "anbieter": "SotySolar",
+      "paket": "Autoconsumo 10–16 painéis",
+      "moduleAnzahl": "10-16",
+      "wattProModul": null,
+      "speicherKwh": 0,
+      "wechselrichter": "",
+      "mikrowechselrichter": false,
+      "preis": 4600,
+      "preisart": "ab",
+      "ivaEnthalten": null,
+      "fuerVerbrauchKwh": "6000-8000",
+      "garantie": {},
+      "enthalten": [],
+      "quelle": "SotySolar – Painéis solares: preços em 2026 (04.05.2026)",
+      "quelleLink": "https://sotysolar.pt/blog/quanto-custa-colocar-paineis-solares",
+      "quelleDatum": "2026-05-04",
+      "anfrageLink": "https://sotysolar.pt"
+    }
+  ],
+  "hinweise": {
+    "Goldenergy": {
+      "de": "Module mit 450 W, Wechselrichter GoodWe, Behördengänge inklusive. Preis berechnet aus dem veröffentlichten Preis pro Wp von Goldenergy; Aktionsrabatte nicht enthalten.",
+      "en": "450 W panels, GoodWe inverter, paperwork included. Price calculated from Goldenergy’s published price per Wp; campaign discounts not included.",
+      "pt": "Painéis de 450 W, inversor GoodWe, licenciamento incluído. Preço calculado a partir do preço por Wp publicado pela Goldenergy; descontos de campanha não incluídos."
+    },
+    "EDP": {
+      "de": "Beispielangebot von EDP mit Check-up, Modulreinigung und verlängerter Installationsgarantie. Der Barpreis kann niedriger sein.",
+      "en": "Example offer from EDP with check-up, panel cleaning and an extended installation warranty. The cash price may be lower.",
+      "pt": "Exemplo de proposta da EDP com check-up, lavagem dos painéis e extensão da garantia de instalação. O preço a pronto pode ser mais baixo."
+    },
+    "SotySolar": {
+      "de": "Für ein Haus mit rund 100 m² und Süddach. Modulleistung nicht angegeben; der Endpreis hängt vom Haus ab.",
+      "en": "For a house of about 100 m² with a south-facing roof. Panel power not stated; the final price depends on the house.",
+      "pt": "Para uma casa com cerca de 100 m² e telhado virado a sul. Potência dos painéis não indicada; o preço final depende da casa."
+    }
+  },
+  "onlineRechner": [
+    {
+      "name": "Galp",
+      "link": "https://www.galp.com/pt/casa/blog/paineis-solares-para-casa"
+    },
+    {
+      "name": "Iberdrola",
+      "link": "https://www.iberdrola.pt"
+    }
+  ]
+}

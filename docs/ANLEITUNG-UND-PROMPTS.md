@@ -108,6 +108,19 @@ Mach es auf das Niveau der Startseite: gleiche Bausteine, Farben, Schrift und Fl
 Prüfe mit Playwright-Screenshots (iPad quer/hoch, Split View, Handy – hell und dunkel) und erstelle einen Pull Request.
 ```
 
+### Marktpreise aktualisieren (einmal im Monat)
+
+Ohne Claude geht es auch von Hand: siehe `docs/MARKTPREISE-BEARBEITEN.md`.
+
+```
+Lies CLAUDE.md (Abschnitt 4.8) und docs/fachwissen-algarve.md (Abschnitte 4, 14 und 15).
+Recherchiere im Web den aktuellen Stand:
+- öffentlich veröffentlichte Paketpreise von Solaranbietern, die in der Algarve installieren (Goldenergy, EDP, SotySolar, Galp, Iberdrola, Endesa, Repsol und die Installateure aus Abschnitt 11) – nur Preise, die der Anbieter selbst veröffentlicht, mit Quelle, Datum, Preisbasis und IVA-Angabe
+- IVA-Satz, Einspeisepreise, Förderungen (Fundo Ambiental, IFAP, LEADER Vicentina/In Loco)
+Aktualisiere src/data/marktpreise.json („stand“ auf heute, Feldbedeutungen in docs/MARKTPREISE-BEARBEITEN.md), die Abschnitte 4, 14 und 15 im Fachwissen und die Wissen-Texte, wenn sich etwas geändert hat. Entferne Preise, die nicht mehr gelten.
+Tests, Lint und Build grün halten. Erstelle einen Pull Request mit einer kurzen Liste, was sich geändert hat (alt → neu, mit Quelle).
+```
+
 ### Wenn etwas schiefgeht
 ```
 Der GitHub-Actions-Workflow „<Name>“ ist fehlgeschlagen. Hier ist die Fehlermeldung aus dem Log:

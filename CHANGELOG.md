@@ -2,6 +2,28 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.6.0] – 2026-11-29 · Marktpreise & Landwirtschaft
+
+### Neu
+
+- **Marktpreise** (Angebote → Marktpreise): veröffentlichte Richtpreise von Goldenergy (6 Pakete),
+  EDP (2 Beispielangebote) und SotySolar (3 „ab“-Preise), jeweils mit Quelle, Stand-Datum,
+  Preisbasis und IVA-Angabe. Für den eigenen Haushalt durchgerechnet (€/kWp, Amortisation),
+  sortiert nach dem Gewinn über 25 Jahre; das beste Paket ist markiert.
+- **„Was dein Haus braucht“:** Anlagengröße für den Jahresverbrauch, üblicher Preisrahmen, Speicher-
+  Aufpreis und eine €/kWp-Skala, auf der jedes Paket im Marktrahmen liegt.
+- **Übernehmen:** Pakete mit genauer Größe mit einem Tipp in die eigenen Angebote übernehmen
+  (mit Quellenhinweis) – danach wie jedes Angebot bewerten und vergleichen.
+- **Preis auf Anfrage:** Installateure in der Algarve sowie Galp und Iberdrola mit Link.
+- **Wissen: „Solar für Landwirtschaft“** – IFAP-Zuschuss AAC 04/2026, LEADER-Aufrufe der Algarve,
+  größere Anlagen, Solarpumpen.
+- Umschalter „Meine Angebote / Marktpreise“ mit gleitender Markierung.
+- Fachwissen Abschnitte 14 (Richtpreise) und 15 (Landwirtschaft); Prompt für die monatliche
+  Aktualisierung.
+- **Marktpreise ohne Programmieren pflegen:** alle Pakete in `src/data/marktpreise.json` mit
+  deutschen Feldnamen; jede Änderung wird automatisch geprüft (verständliche Fehlermeldungen, bei
+  Fehlern bleibt die alte Version online). Anleitung: `docs/MARKTPREISE-BEARBEITEN.md`.
+
 ## [0.5.0] – 2026-11-28 · Phase 3: Profi-Funktionen & Vertrauen
 
 ### Neu

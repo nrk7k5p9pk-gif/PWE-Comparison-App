@@ -35,3 +35,5 @@ src/
   lib/         Formatierung, Animations-Tokens (motion.ts), Hilfsfunktionen
 scripts/       generate-brand-assets.ts
 ```
+
+- Marktpreise ohne Programmieren bearbeiten: [`docs/MARKTPREISE-BEARBEITEN.md`](docs/MARKTPREISE-BEARBEITEN.md)
