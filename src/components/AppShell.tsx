@@ -12,6 +12,9 @@ import { useSettings } from '../store/settings';
 import { AppIcon } from './Logo';
 import { LockIcon, SidebarIcon } from './icons';
 
+/** Scrollbereich für den Inhalt ab iPad-Breite. */
+export const SCROLL_AREA_ID = 'scroll-area';
+
 interface AppShellProps {
   location: AppLocation;
   children: ReactNode;
@@ -35,11 +38,16 @@ export function AppShell({ location, children }: AppShellProps) {
   const shift = (nav.direction || 1) * (isTablet ? PAGE_SHIFT_PX.tablet : PAGE_SHIFT_PX.phone);
 
   useEffect(() => {
+    // iPad: Es scrollt nur der Inhaltsbereich; Handy: die ganze Seite.
+    const area = document.getElementById(SCROLL_AREA_ID);
+    if (area) area.scrollTop = 0;
     window.scrollTo({ top: 0 });
   }, [location.path]);
 
   return (
-    <div className="tablet:flex min-h-dvh">
+    // Ab iPad-Breite ist die App ein fester Rahmen: Seitenleiste steht still, nur der Inhalt
+    // scrollt. So wackelt beim Scrollen nichts mit (Safari-Leisten, Gummiband-Effekt).
+    <div className="tablet:flex tablet:h-dvh tablet:overflow-hidden print:!block print:!h-auto print:!overflow-visible min-h-dvh">
       <a
         href="#main"
         onClick={(e) => {
@@ -51,7 +59,10 @@ export function AppShell({ location, children }: AppShellProps) {
         {t('nav.skipToContent')}
       </a>
       <Sidebar route={route} />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        id={SCROLL_AREA_ID}
+        className="tablet:overflow-y-auto tablet:overscroll-contain print:!overflow-visible flex min-w-0 flex-1 flex-col"
+      >
         <PhoneHeader route={route} />
         <main
           id="main"
@@ -89,7 +100,7 @@ function Sidebar({ route }: { route: Route }) {
 
   return (
     <aside
-      className={`grain tablet:flex sticky top-0 hidden print:!hidden h-dvh dark:border-r dark:border-white/[0.06] shrink-0 flex-col overflow-hidden bg-[linear-gradient(180deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pl-[env(safe-area-inset-left)] text-[#b9c8da] ${
+      className={`grain tablet:flex hidden print:!hidden h-full overscroll-none dark:border-r dark:border-white/[0.06] shrink-0 flex-col overflow-hidden bg-[linear-gradient(180deg,var(--sc-navy)_0%,var(--sc-navy-deep)_100%)] pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pl-[env(safe-area-inset-left)] text-[#b9c8da] ${
         collapsed ? 'w-[84px]' : 'w-[264px]'
       }`}
     >
