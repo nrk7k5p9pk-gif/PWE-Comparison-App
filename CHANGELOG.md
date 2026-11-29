@@ -2,6 +2,27 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.7.3] – 2026-11-29 · Design- und Fach-Durchsicht
+
+### Geändert
+
+- **Lesbarkeit:** Warnungen in Koralle (Hinweise, „abgelaufen“, „IVA unklar“, Fehlermeldungen)
+  haben jetzt einen eigenen, dunkleren Textton mit ausreichendem Kontrast (WCAG AA) in hell,
+  dunkel und im Druck. Die Kreisfläche der Koralle bleibt unverändert.
+- **Tippziele:** Die ⓘ-Knöpfe sind jetzt 44 × 44 px groß (vorher 40 px), kurze Textknöpfe wie
+  „Print“ mindestens 44 px breit.
+- **Keine abgeschnittenen Namen mehr:** Lange Paketnamen unter „Meine Angebote“ und im Vergleich
+  brechen jetzt sauber um, statt mit „…“ zu enden. Ortsnamen bei den Installateuren werden nicht
+  mehr getrennt.
+- **Handy:** Kopf des Vergleichsberichts bricht ordentlich um („SolarCheck“ wird nicht mehr
+  gestaucht), die Knöpfe in der Vergleichsleiste der Firmenpreise bleiben einzeilig.
+- **Screenreader und Tastatur:** Der Fortschritt im Assistenten hat einen Namen, die Vergleichs-
+  karten auf dem Handy sind als Abschnitte mit Überschrift und Begriffsliste aufgebaut, breite
+  Tabellen (Vergleich, Bericht) lassen sich mit der Tastatur scrollen.
+- **Schneller Start:** Die Startseite lädt zuerst, die übrigen Seiten im Hintergrund. Das
+  Hauptpaket ist dadurch 137 kB kleiner (gzip 240 → 206 kB).
+- Farbwechsel-Übergänge an zwei Stellen entfernt (nur `transform`/`opacity` werden animiert).
+
 ## [0.7.2] – 2026-11-29 · Ruhiges Scrollen auf dem iPad
 
 ### Geändert

@@ -242,7 +242,7 @@ function OfferHeader({ column }: { column: CompareColumn }) {
     <a href={hrefFor('offers', column.offer.id)} className="group flex min-w-0 items-center gap-3">
       {column.score && <ScoreRing score={column.score.total} band={column.score.band} size="sm" />}
       <span className="min-w-0">
-        <span className="block truncate text-[16px] font-semibold group-hover:underline">
+        <span className="block text-[16px] leading-snug font-semibold [text-wrap:balance] [hyphens:manual] group-hover:underline">
           {column.offer.installer || t('offer.unnamed')}
         </span>
         <span className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -271,7 +271,13 @@ function CompareTable({ columns, groups }: { columns: CompareColumn[]; groups: C
   return (
     <div className="bg-surface overflow-hidden rounded-[22px] shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06]">
       {/* relative: hält auch absolut positionierte Screenreader-Texte im Scrollbereich */}
-      <div className="relative overflow-x-auto overscroll-x-contain">
+      {/* tabIndex: Tastatur kann den waagerecht scrollbaren Bereich erreichen und scrollen */}
+      <div
+        className="focus-visible:ring-accent relative overflow-x-auto overscroll-x-contain rounded-[22px] focus-visible:ring-2 focus-visible:outline-none"
+        tabIndex={0}
+        role="region"
+        aria-label={t('compare.tableTitle')}
+      >
         <table className="w-full min-w-max border-separate border-spacing-0 text-left">
           <caption className="sr-only">{t('compare.tableTitle')}</caption>
           <thead>
@@ -365,33 +371,32 @@ function CompareCards({ columns, groups }: { columns: CompareColumn[]; groups: C
               <OfferHeader column={c} />
             </div>
             {groups.map((group) => (
-              <dl
-                key={group.def.key}
-                className="divide-line border-line divide-y border-b last:border-b-0"
-              >
-                <dt className="bg-surface-muted/50 text-ink-muted px-5 pt-3 pb-1.5 text-[12.5px] font-semibold">
+              <section key={group.def.key} className="border-line border-b last:border-b-0">
+                <h3 className="bg-surface-muted/50 text-ink-muted border-line border-b px-5 pt-3 pb-1.5 text-[12.5px] font-semibold">
                   {t(group.def.titleKey)}
-                </dt>
-                {group.rows.map((row) => {
-                  const best = row.best.includes(i);
-                  return (
-                    <div
-                      key={row.def.key}
-                      className={`flex items-baseline justify-between gap-3 px-5 py-2.5 ${
-                        best ? 'bg-accent-soft text-accent-ink' : ''
-                      }`}
-                    >
-                      <dt className="text-[14px]">{t(row.def.labelKey)}</dt>
-                      <dd
-                        className={`text-right text-[15px] tabular-nums ${best ? 'font-semibold' : ''}`}
+                </h3>
+                <dl className="divide-line divide-y">
+                  {group.rows.map((row) => {
+                    const best = row.best.includes(i);
+                    return (
+                      <div
+                        key={row.def.key}
+                        className={`flex items-baseline justify-between gap-3 px-5 py-2.5 ${
+                          best ? 'bg-accent-soft text-accent-ink' : ''
+                        }`}
                       >
-                        {formatValue(row.def.format, row.values[i] ?? null, f, t)}
-                        {best && <span className="sr-only"> ({t('compare.best')})</span>}
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
+                        <dt className="text-[14px]">{t(row.def.labelKey)}</dt>
+                        <dd
+                          className={`text-right text-[15px] tabular-nums ${best ? 'font-semibold' : ''}`}
+                        >
+                          {formatValue(row.def.format, row.values[i] ?? null, f, t)}
+                          {best && <span className="sr-only"> ({t('compare.best')})</span>}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </section>
             ))}
           </li>
         ))}

@@ -17,8 +17,9 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     'bg-sun min-h-12 rounded-full px-6 text-[#0b1b2f] shadow-[0_10px_24px_-10px_rgb(255_179_71/0.9)] hover:brightness-105',
   secondary: 'bg-navy min-h-12 rounded-full px-6 text-white hover:brightness-110 dark:bg-white/10',
-  tertiary: 'text-accent-strong min-h-11 rounded-full px-1 hover:underline underline-offset-4',
-  quiet: 'text-ink-muted hover:text-ink min-h-11 rounded-full px-3',
+  tertiary:
+    'text-accent-strong min-h-11 min-w-11 rounded-full px-1 hover:underline underline-offset-4',
+  quiet: 'text-ink-muted hover:text-ink min-h-11 min-w-11 rounded-full px-3',
 };
 
 interface CommonProps {

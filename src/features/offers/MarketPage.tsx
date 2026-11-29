@@ -291,16 +291,16 @@ export function MarketPage() {
                   </span>
                 )}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={() => chosen.forEach((id) => deleteOffer(id))}
-                  className="press min-h-11 rounded-full px-3 text-[14.5px] font-semibold text-white/80 hover:text-white"
+                  className="press min-h-11 rounded-full px-3 text-[14.5px] font-semibold whitespace-nowrap text-white/80 hover:text-white"
                 >
                   {t('market.clearSelection')}
                 </button>
                 {comparedCount >= 2 && (
-                  <Button href={hrefFor('compare')} chevron className="min-h-11">
+                  <Button href={hrefFor('compare')} chevron className="min-h-11 whitespace-nowrap">
                     {t('market.compareAction')}
                   </Button>
                 )}

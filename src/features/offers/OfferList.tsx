@@ -116,7 +116,7 @@ function OfferRow({ offer }: { offer: Offer }) {
       className="group hover:bg-surface-muted/50 grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-5 py-4"
     >
       <div className="col-start-1 row-start-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="truncate text-[17px] font-semibold">
+        <span className="text-[17px] leading-snug font-semibold [hyphens:manual]">
           {offer.installer || t('offer.unnamed')}
         </span>
         <SourceBadge offer={offer} />

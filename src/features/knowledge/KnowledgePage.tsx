@@ -336,7 +336,7 @@ function Installers() {
               <dl className="text-ink-muted mt-2 flex flex-col gap-1 text-[14px]">
                 <div className="flex gap-2">
                   <dt className="font-medium">{t('knowledge.installers.area')}:</dt>
-                  <dd>{i.area}</dd>
+                  <dd className="[hyphens:manual]">{i.area}</dd>
                 </div>
                 <div className="flex gap-2">
                   <dt className="font-medium">{t('knowledge.installers.website')}:</dt>
