@@ -14,6 +14,7 @@ import { staggerContainer, staggerItem } from '../../lib/motion';
 import { evaluateOffer } from '../../data/evaluate';
 import { useCalcSettings, useData } from '../../store/data';
 import { useMemo } from 'react';
+import { MarketTeaser } from './MarketTeaser';
 import { OffersTabs } from './OffersTabs';
 
 export function DemoBadge() {
@@ -34,6 +35,7 @@ export function OfferList() {
   const removeDemoOffers = useData((s) => s.removeDemoOffers);
   const profileSet = useData((s) => s.profile.updatedAt !== null);
   const hasDemos = offers.some((o) => o.isDemo);
+  const onlyDemos = offers.length > 0 && offers.every((o) => o.isDemo);
 
   return (
     <Narrow>
@@ -43,7 +45,10 @@ export function OfferList() {
       {!hydrated ? (
         <SkeletonRows label={t('common.loading')} />
       ) : offers.length === 0 ? (
-        <EmptyState onLoadDemos={loadDemoOffers} />
+        <div className="flex flex-col gap-6">
+          <MarketTeaser />
+          <EmptyState onLoadDemos={loadDemoOffers} />
+        </div>
       ) : (
         <motion.div
           variants={staggerContainer}
@@ -62,6 +67,12 @@ export function OfferList() {
               </Button>
             )}
           </motion.div>
+
+          {onlyDemos && (
+            <motion.div variants={staggerItem}>
+              <MarketTeaser withDemos />
+            </motion.div>
+          )}
 
           {!profileSet && (
             <motion.p

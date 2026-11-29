@@ -972,6 +972,10 @@
     "farmText": "Landwirte bekommen derzeit einen Zuschuss vom IFAP: 80 % fester Referenzbeträge für Module und Speicher, bis 50.000 € pro Betrieb, solange das Budget reicht. Berechtigt sind nur bestimmte Erzeuger.",
     "farmLink": "Solar für Landwirtschaft",
     "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
-    "notesTitle": "Hinweise und Quellen"
+    "notesTitle": "Hinweise und Quellen",
+    "teaserTitle": "Echte Preise der Firmen",
+    "teaserText": "{{packages}} veröffentlichte Pakete von {{providers}} Anbietern, für deinen Haushalt durchgerechnet. Die Angebote hier unten sind nur Beispiele.",
+    "teaserAction": "Firmenpreise ansehen",
+    "teaserTextEmpty": "{{packages}} veröffentlichte Pakete von {{providers}} Anbietern, für deinen Haushalt durchgerechnet."
   }
 }

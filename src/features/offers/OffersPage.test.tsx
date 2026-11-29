@@ -32,6 +32,12 @@ describe('Angebote', () => {
     // Netto-Angebot erscheint mit Bruttopreis
     expect(within(list).getByText(/18\.204\s€/)).toBeInTheDocument();
     expect(within(list).getAllByText('Beispiel')).toHaveLength(3);
+    // Solange nur Beispiele da sind, führt ein deutlicher Hinweis zu den echten Firmenpreisen
+    expect(screen.getByText(/Angebote hier unten sind nur Beispiele/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Firmenpreise ansehen' })).toHaveAttribute(
+      'href',
+      '#/offers/market',
+    );
   });
 
   it('erstes Angebot: Assistent mit Pflichtfeldern, Speichern führt zu den Kennzahlen', async () => {

@@ -2,6 +2,15 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.6.1] – 2026-11-29 · Firmenpreise sichtbar
+
+### Geändert
+
+- „Meine Angebote“ zeigt oben einen deutlichen Hinweis auf die echten Firmenpreise. Solange nur
+  Beispiele in der Liste stehen, sagt er auch, dass diese nur Beispiele sind.
+- Die installierte App holt sich neue Versionen jetzt selbst: beim Start, beim Zurückwechseln in
+  die App und stündlich. Vorher blieb auf dem iPad oft die alte Version stehen.
+
 ## [0.6.0] – 2026-11-29 · Marktpreise & Landwirtschaft
 
 ### Neu

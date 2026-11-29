@@ -1,4 +1,5 @@
 import { StrictMode } from 'react';
+import { registerSW } from 'virtual:pwa-register';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { isReducedMotionAtBoot, resolveLanguage } from './app/usePreferences';
@@ -15,6 +16,20 @@ startIntro({ reduced: isReducedMotionAtBoot() });
 
 // iOS Safari zeigt :active (Press-Effekt) nur, wenn ein Touch-Listener existiert.
 document.addEventListener('touchstart', () => undefined, { passive: true });
+
+// Neue Version automatisch übernehmen: beim Start, beim Zurückholen der App und stündlich prüfen.
+// Ohne das zeigt die installierte App auf dem iPad oft noch tagelang die alte Version.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, registration) {
+    if (!registration) return;
+    const check = () => void registration.update().catch(() => undefined);
+    setInterval(check, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check();
+    });
+  },
+});
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element #root not found');

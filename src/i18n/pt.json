@@ -972,6 +972,10 @@
     "farmText": "Os agricultores podem neste momento obter um apoio do IFAP: 80 % de valores de referência fixos para painéis e baterias, até 50 000 € por exploração, enquanto houver dotação. Só alguns produtores são elegíveis.",
     "farmLink": "Energia solar na agricultura",
     "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. Preços, campanhas e condições mudam – confirme com a empresa.",
-    "notesTitle": "Notas e fontes"
+    "notesTitle": "Notas e fontes",
+    "teaserTitle": "Preços reais das empresas",
+    "teaserText": "{{packages}} pacotes publicados por {{providers}} fornecedores, calculados para a sua casa. As propostas abaixo são apenas exemplos.",
+    "teaserAction": "Ver preços das empresas",
+    "teaserTextEmpty": "{{packages}} pacotes publicados por {{providers}} fornecedores, calculados para a sua casa."
   }
 }
