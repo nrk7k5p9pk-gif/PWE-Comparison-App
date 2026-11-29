@@ -132,7 +132,7 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
         aria-controls={id}
         aria-label={t('common.infoAbout', { label })}
         onClick={() => setOpen((o) => !o)}
-        className={`press -my-2 grid size-10 place-items-center rounded-full ${
+        className={`press -my-2.5 grid size-11 place-items-center rounded-full ${
           open ? 'text-accent-strong' : 'text-ink-muted hover:text-accent-strong'
         }`}
       >

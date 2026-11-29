@@ -89,7 +89,7 @@ export function Attachments({ offer, update }: { offer: Offer; update: UpdateOff
         <PlusIcon className="size-4" />
         {t('offer.addAttachment')}
       </Button>
-      {error && <p className="text-coral mt-1 text-[13.5px]">{t('offer.attachmentError')}</p>}
+      {error && <p className="text-coral-ink mt-1 text-[13.5px]">{t('offer.attachmentError')}</p>}
     </div>
   );
 }

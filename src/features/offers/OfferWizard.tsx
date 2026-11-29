@@ -102,7 +102,12 @@ export function OfferWizard({ initial, draft }: { initial: Offer; draft?: OfferD
             }}
           />
         )}
-        <SunProgress step={index} total={STEPS.length} label={stepLabel} />
+        <SunProgress
+          step={index}
+          total={STEPS.length}
+          label={stepLabel}
+          name={t('wizard.progress')}
+        />
 
         <form
           noValidate

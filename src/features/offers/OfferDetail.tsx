@@ -63,7 +63,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <SourceBadge offer={offer} />
         {expired && (
-          <span className="bg-coral/12 text-coral rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
+          <span className="bg-coral/12 text-coral-ink rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
             {t('offer.expired')}
           </span>
         )}

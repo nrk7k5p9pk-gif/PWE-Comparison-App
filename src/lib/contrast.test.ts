@@ -41,3 +41,24 @@ describe('Ampel-Tokens: Kontrast WCAG AA (≥ 4,5:1)', () => {
     expect(contrast(token(light, 'coral'), token(light, 'surface'))).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('Koralle als Text (coral-ink)', () => {
+  for (const [scheme, b] of [
+    ['hell', light],
+    ['dunkel', dark],
+  ] as const) {
+    for (const bg of ['surface', 'canvas']) {
+      it(`${scheme}: coral-ink auf ${bg} ≥ 4,5:1`, () => {
+        expect(contrast(token(b, 'coral-ink'), token(b, bg))).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});
+
+describe('Druckfassung', () => {
+  it('nutzt für jeden Farbwert exakt die helle Fassung', () => {
+    const print = css.slice(css.indexOf('@media print'));
+    const names = [...light.matchAll(/--sc-([a-z-]+):\s*#/g)].map((m) => m[1] ?? '');
+    for (const name of names) expect(token(print, name)).toBe(token(light, name));
+  });
+});

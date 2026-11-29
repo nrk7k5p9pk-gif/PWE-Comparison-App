@@ -37,6 +37,8 @@
   --color-navy-deep: var(--sc-navy-deep);
   --color-sea: var(--sc-sea);
   --color-coral: var(--sc-coral);
+  /* Koralle als Textfarbe (WCAG AA) – Punkte, Ränder und Flächen bleiben in --sc-coral */
+  --color-coral-ink: var(--sc-coral-ink);
   --color-sun: var(--sc-sun);
   /* Ampel – nur für Bewertungen */
   --color-good: var(--sc-good);
@@ -70,6 +72,7 @@
   --sc-navy-deep: #06142a;
   --sc-sea: #1f5f9a; /* zweite Datenfarbe */
   --sc-coral: #e8455a;
+  --sc-coral-ink: #c0283e; /* 5,9:1 auf Weiß */
   --sc-sun: #ffb347;
   /* Ampel (WCAG AA ≥ 4,5:1 auf surface und canvas – per Test geprüft) */
   --sc-good: #1b7340;
@@ -98,6 +101,7 @@
   --sc-navy-deep: #040d1a;
   --sc-sea: #5b9bd5;
   --sc-coral: #ff6b7a;
+  --sc-coral-ink: #ff7a87;
   --sc-sun: #ffb347;
   --sc-good: #4cc38a;
   --sc-warn: #f2b84b;
@@ -293,6 +297,7 @@
     --sc-navy-deep: #06142a;
     --sc-sea: #1f5f9a;
     --sc-coral: #e8455a;
+    --sc-coral-ink: #c0283e;
     --sc-sun: #ffb347;
     --sc-good: #1b7340;
     --sc-warn: #8f5300;

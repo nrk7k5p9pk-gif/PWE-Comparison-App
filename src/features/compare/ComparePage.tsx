@@ -255,7 +255,7 @@ function OfferHeader({ column }: { column: CompareColumn }) {
           )}
         </span>
         {!column.analysis && (
-          <span className="text-coral mt-1 block text-[12.5px] font-medium">
+          <span className="text-coral-ink mt-1 block text-[12.5px] font-medium">
             {t('compare.incomplete')}
           </span>
         )}

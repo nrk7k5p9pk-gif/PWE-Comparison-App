@@ -383,7 +383,7 @@ function PackageRow({
           <p className="text-ink-muted text-[12.5px] leading-snug">
             {t(`market.basis.${pkg.basis}`)}
             {pkg.vatIncluded === null && (
-              <span className="text-coral block font-medium">{t('market.vatUnknown')}</span>
+              <span className="text-coral-ink block font-medium">{t('market.vatUnknown')}</span>
             )}
           </p>
         </div>
@@ -422,7 +422,7 @@ function PackageRow({
               name: `${pkg.provider} ${pkg.name}`,
             })}
             onClick={() => onToggle(pkg)}
-            className={`press inline-flex min-h-11 disabled:opacity-45 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors duration-(--duration-fast) ${
+            className={`press inline-flex min-h-11 disabled:opacity-45 items-center gap-2 rounded-full px-4 text-[15px] font-semibold ${
               chosen
                 ? 'bg-sun text-[#0b1b2f] shadow-[0_8px_20px_-10px_rgb(255_179_71/0.9)]'
                 : 'bg-surface-muted text-ink hover:bg-sun/25'

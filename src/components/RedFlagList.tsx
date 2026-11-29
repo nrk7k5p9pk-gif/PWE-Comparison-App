@@ -39,7 +39,7 @@ export function RedFlagList({ flags }: { flags: RedFlag[] }) {
             <p className="text-[15.5px] font-semibold">
               {text(flag, 'title')}
               {flag.severity === 'high' && (
-                <span className="text-coral ml-2 text-[12.5px] font-semibold whitespace-nowrap">
+                <span className="text-coral-ink ml-2 text-[12.5px] font-semibold whitespace-nowrap">
                   {t('flags.important')}
                 </span>
               )}
