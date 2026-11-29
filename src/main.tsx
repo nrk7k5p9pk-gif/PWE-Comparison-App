@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { registerSW } from 'virtual:pwa-register';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { preloadPages } from './app/pages';
 import { isReducedMotionAtBoot, resolveLanguage } from './app/usePreferences';
 import { startIntro } from './features/intro/intro';
 import { initI18n } from './i18n';
@@ -46,3 +47,7 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+
+// Übrige Seiten in einer ruhigen Sekunde vorladen – Seitenwechsel gehen dann sofort.
+const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+idle(() => void preloadPages().catch(() => undefined));
