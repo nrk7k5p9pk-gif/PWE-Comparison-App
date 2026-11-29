@@ -2,6 +2,15 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.7.2] – 2026-11-29 · Ruhiges Scrollen auf dem iPad
+
+### Geändert
+
+- Ab iPad-Breite ist die App ein fester Rahmen: Die Seitenleiste steht still, nur der Inhalt
+  scrollt. Vorher bewegte sich beim Scrollen das ganze Bild mit (Safari-Leisten blendeten ein und
+  aus, die Seite federte nach, die Seitenleiste ruckelte). Auf dem Handy bleibt alles wie gewohnt.
+- Beim Seitenwechsel beginnt der Inhalt wieder oben.
+
 ## [0.7.1] – 2026-11-29 · Nichts geht mehr verloren
 
 ### Geändert

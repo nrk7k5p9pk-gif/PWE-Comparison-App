@@ -114,6 +114,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* iPad-Rahmen: Die Seite selbst federt nicht mehr nach, nur der Inhaltsbereich scrollt. */
+  @media (min-width: 700px) {
+    html,
+    body {
+      overscroll-behavior: none;
+    }
+  }
+
   body {
     @apply bg-canvas text-ink font-sans antialiased;
     min-height: 100dvh;
