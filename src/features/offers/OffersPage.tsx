@@ -13,7 +13,6 @@ import { OfferDetail } from './OfferDetail';
 import { OfferForm } from './OfferForm';
 import { MarketPage } from './MarketPage';
 import { OfferList } from './OfferList';
-import { OfferWizard } from './OfferWizard';
 
 /**
  * Angebote:
@@ -34,16 +33,12 @@ export function OffersPage({ params }: PageProps) {
 
 function NewOffer() {
   const hydrated = useData((s) => s.hydrated);
-  const hasOwnOffers = useData((s) => s.offers.some((o) => !o.isDemo));
   // Ein frisches Angebot pro Besuch der Seite – außer es gibt einen angefangenen Entwurf
   const [initial] = useState(() => emptyOffer());
   const [draft] = useState(() => loadDraft('new'));
   if (!hydrated) return <Loading />;
-  return hasOwnOffers ? (
-    <OfferForm initial={initial} draft={draft} mode="new" />
-  ) : (
-    <OfferWizard initial={initial} draft={draft} />
-  );
+  // Ein kurzes Formular für alle Angebote: das Wichtigste oben, Details aufklappbar.
+  return <OfferForm initial={initial} draft={draft} mode="new" />;
 }
 
 function ExistingOffer({ id, edit }: { id: string; edit: boolean }) {

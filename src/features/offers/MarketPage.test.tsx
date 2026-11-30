@@ -22,6 +22,7 @@ beforeEach(() => {
 
 describe('Marktpreise', () => {
   it('zeigt Bedarf, Pakete mit Preis, Anbieter auf Anfrage und Hinweis für Landwirte', async () => {
+    const user = userEvent.setup();
     render(<App />);
     // Firmenpreise sind die Startansicht unter „Angebote“
     await go('#/offers');
@@ -30,9 +31,18 @@ describe('Marktpreise', () => {
     // 7.000 kWh / 1.600 kWh/kWp ≈ 4,4 kWp
     expect(screen.getByText('4,4')).toBeInTheDocument();
     expect(screen.getByText('Am besten für deinen Haushalt')).toBeInTheDocument();
+    // Übersichtlich: erst drei Pakete, der Rest auf Wunsch
+    expect(screen.getAllByRole('button', { name: /zum Vergleich hinzufügen$/ })).toHaveLength(3);
+    await user.click(screen.getByRole('button', { name: 'Alle 11 Pakete zeigen' }));
     expect(screen.getAllByText('Kit 6 painéis').length).toBeGreaterThan(0);
     expect(screen.getByText(/3\.969\s€/)).toBeInTheDocument();
     expect(screen.getAllByText('IVA nicht angegeben')).toHaveLength(3);
+    expect(
+      screen.getByText(/Niemand kann für eine bessere Platzierung bezahlen/),
+    ).toBeInTheDocument();
+    // Firmen ohne Preise sind zugeklappt
+    expect(screen.queryByText('Tecnisul')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Firmen anzeigen/ }));
     expect(screen.getByText('Tecnisul')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Für landwirtschaftliche Betriebe' }),
@@ -43,6 +53,7 @@ describe('Marktpreise', () => {
     const user = userEvent.setup();
     render(<App />);
     await go('#/offers/market');
+    await user.click(screen.getByRole('button', { name: 'Alle 11 Pakete zeigen' }));
     const buttons = screen.getAllByRole('button', { name: /zum Vergleich hinzufügen$/ });
     // Nur Pakete mit genauer Größe (6 × Goldenergy, 2 × EDP)
     expect(buttons).toHaveLength(8);

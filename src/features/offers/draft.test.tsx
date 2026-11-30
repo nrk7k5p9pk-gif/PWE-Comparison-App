@@ -45,13 +45,11 @@ describe('Entwürfe', () => {
     expect(loadDraft(offer.id)).toBeNull();
   });
 
-  it('Assistent: nach dem Neuladen ist das Eingetippte samt Schritt wieder da', async () => {
+  it('neues Angebot: nach dem Neuladen ist das Eingetippte wieder da', async () => {
     const user = userEvent.setup();
     const first = render(<App />);
     await go('#/offers/new');
     await user.type(screen.getByRole('combobox', { name: 'Anbieter' }), 'Sol Algarve');
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(screen.getByText('Schritt 2 von 5')).toBeInTheDocument();
     first.unmount();
 
     // „Neuladen“: App frisch aufbauen
@@ -59,10 +57,9 @@ describe('Entwürfe', () => {
     render(<App />);
     await go('#/offers/new');
     expect(screen.getByText('Dein angefangener Entwurf ist wieder da.')).toBeInTheDocument();
-    expect(screen.getByText('Schritt 2 von 5')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Anbieter' })).toHaveValue('Sol Algarve');
 
     await user.click(screen.getByRole('button', { name: 'Neu beginnen' }));
-    expect(screen.getByText('Schritt 1 von 5')).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Anbieter' })).toHaveValue('');
     expect(loadDraft('new')).toBeNull();
   });

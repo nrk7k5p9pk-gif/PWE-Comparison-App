@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { hrefFor } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
 import { Button } from '../../components/Button';
-import { FormRow, FormSection, NumberField, RangeField } from '../../components/Form';
+import { Disclosure, FormRow, FormSection, NumberField, RangeField } from '../../components/Form';
 import { Narrow, PageHeader } from '../../components/Page';
 import { SkeletonRows } from '../../components/Skeleton';
 import { SegmentedControl } from '../../components/SegmentedControl';
@@ -24,6 +24,17 @@ import { useData } from '../../store/data';
 
 type PresetKey = keyof typeof DAYTIME_SHARE_PRESETS;
 const PRESET_KEYS = Object.keys(DAYTIME_SHARE_PRESETS) as PresetKey[];
+const PLAN_KEYS = ['electricCar', 'heatPump', 'pool', 'airConditioning'] as const;
+const TARIFF_LABEL: Record<Tariff, string> = {
+  simple: 'profile.tariffSimple',
+  biHourly: 'profile.tariffBi',
+  triHourly: 'profile.tariffTri',
+};
+const SHADING_LABEL: Record<Shading, string> = {
+  none: 'profile.shadingNoneSummary',
+  light: 'profile.shadingLightSummary',
+  heavy: 'profile.shadingHeavySummary',
+};
 
 /** Haushaltsprofil (CLAUDE.md 4.1): einmal ausfüllen, gilt für alle Angebote. Speichert sofort. */
 export function ProfilePage() {
@@ -60,7 +71,10 @@ export function ProfilePage() {
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <FormSection title={t('profile.consumptionTitle')}>
+          <FormSection
+            title={t('profile.essentialsTitle')}
+            description={t('profile.essentialsHint')}
+          >
             <FormRow
               label={t('profile.annualConsumption')}
               htmlFor="annual-consumption"
@@ -88,60 +102,6 @@ export function ProfilePage() {
               value={profile.daytimeShare}
               onChange={(daytimeShare) => update({ daytimeShare })}
             />
-          </FormSection>
-        </motion.div>
-
-        <motion.div variants={staggerItem}>
-          <FormSection title={t('profile.electricityTitle')}>
-            <FormRow
-              label={t('profile.price')}
-              htmlFor="electricity-price"
-              hint={t('profile.priceHint')}
-            >
-              <NumberField
-                id="electricity-price"
-                value={profile.electricityPriceEurPerKwh}
-                onChange={(v) => v !== null && update({ electricityPriceEurPerKwh: v })}
-                unit={t('units.eurPerKwh')}
-                maxFractionDigits={4}
-                min={0}
-              />
-            </FormRow>
-            <div className="px-5 py-4">
-              <SegmentedControl<Tariff>
-                label={t('profile.tariff')}
-                value={profile.tariff}
-                onChange={(tariff) => update({ tariff })}
-                hint={t('profile.tariffHint')}
-                options={[
-                  { value: 'simple', label: t('profile.tariffSimple') },
-                  { value: 'biHourly', label: t('profile.tariffBi') },
-                  { value: 'triHourly', label: t('profile.tariffTri') },
-                ]}
-              />
-            </div>
-            <FormRow
-              label={t('profile.feedIn')}
-              htmlFor="feed-in"
-              hint={t('profile.feedInHint', {
-                value: formatCurrency(DEFAULT_FEED_IN_TARIFF_EUR_PER_KWH, language, 2),
-              })}
-              info={t('profile.feedInInfo')}
-            >
-              <NumberField
-                id="feed-in"
-                value={profile.feedInTariffEurPerKwh}
-                onChange={(v) => v !== null && update({ feedInTariffEurPerKwh: v })}
-                unit={t('units.eurPerKwh')}
-                maxFractionDigits={4}
-                min={0}
-              />
-            </FormRow>
-          </FormSection>
-        </motion.div>
-
-        <motion.div variants={staggerItem}>
-          <FormSection title={t('profile.roofTitle')}>
             <div className="px-5 py-4">
               <SegmentedControl<RoofOrientation>
                 label={t('profile.orientation')}
@@ -152,31 +112,6 @@ export function ProfilePage() {
                   { value: 'southeastSouthwest', label: t('profile.orientationSeSw') },
                   { value: 'eastWest', label: t('profile.orientationEw') },
                   { value: 'flat', label: t('profile.orientationFlat') },
-                ]}
-              />
-            </div>
-            <FormRow label={t('profile.tilt')} htmlFor="roof-tilt" hint={t('profile.tiltHint')}>
-              <NumberField
-                id="roof-tilt"
-                value={profile.roofTiltDeg}
-                onChange={(roofTiltDeg) => update({ roofTiltDeg })}
-                unit="°"
-                maxFractionDigits={0}
-                min={0}
-                max={90}
-                placeholder={t('common.optional')}
-              />
-            </FormRow>
-            <div className="px-5 py-4">
-              <SegmentedControl<Shading>
-                label={t('profile.shading')}
-                value={profile.shading}
-                onChange={(shading) => update({ shading })}
-                hint={t('profile.shadingHint')}
-                options={[
-                  { value: 'none', label: t('profile.shadingNone') },
-                  { value: 'light', label: t('profile.shadingLight') },
-                  { value: 'heavy', label: t('profile.shadingHeavy') },
                 ]}
               />
             </div>
@@ -192,19 +127,113 @@ export function ProfilePage() {
         </motion.div>
 
         <motion.div variants={staggerItem}>
-          <FormSection title={t('profile.plansTitle')} description={t('profile.plansHint')}>
-            {(['electricCar', 'heatPump', 'pool', 'airConditioning'] as const).map((key) => (
-              <div key={key} className="px-5 py-3">
-                <Switch
-                  label={t(`profile.plan.${key}`)}
-                  checked={profile.plans[key]}
-                  onChange={(on) => {
-                    const plans: HouseholdPlans = { ...profile.plans, [key]: on };
-                    update({ plans });
-                  }}
+          <FormSection title={t('profile.moreTitle')} description={t('profile.moreHint')}>
+            <Disclosure
+              title={t('profile.electricityTitle')}
+              summary={t('profile.electricitySummary', {
+                price: formatCurrency(profile.electricityPriceEurPerKwh, language, 2),
+                tariff: t(TARIFF_LABEL[profile.tariff]),
+              })}
+            >
+              <FormRow
+                label={t('profile.price')}
+                htmlFor="electricity-price"
+                hint={t('profile.priceHint')}
+              >
+                <NumberField
+                  id="electricity-price"
+                  value={profile.electricityPriceEurPerKwh}
+                  onChange={(v) => v !== null && update({ electricityPriceEurPerKwh: v })}
+                  unit={t('units.eurPerKwh')}
+                  maxFractionDigits={4}
+                  min={0}
+                />
+              </FormRow>
+              <div className="px-5 py-4">
+                <SegmentedControl<Tariff>
+                  label={t('profile.tariff')}
+                  value={profile.tariff}
+                  onChange={(tariff) => update({ tariff })}
+                  hint={t('profile.tariffHint')}
+                  options={[
+                    { value: 'simple', label: t('profile.tariffSimple') },
+                    { value: 'biHourly', label: t('profile.tariffBi') },
+                    { value: 'triHourly', label: t('profile.tariffTri') },
+                  ]}
                 />
               </div>
-            ))}
+              <FormRow
+                label={t('profile.feedIn')}
+                htmlFor="feed-in"
+                hint={t('profile.feedInHint', {
+                  value: formatCurrency(DEFAULT_FEED_IN_TARIFF_EUR_PER_KWH, language, 2),
+                })}
+                info={t('profile.feedInInfo')}
+              >
+                <NumberField
+                  id="feed-in"
+                  value={profile.feedInTariffEurPerKwh}
+                  onChange={(v) => v !== null && update({ feedInTariffEurPerKwh: v })}
+                  unit={t('units.eurPerKwh')}
+                  maxFractionDigits={4}
+                  min={0}
+                />
+              </FormRow>
+            </Disclosure>
+            <Disclosure
+              title={t('profile.roofDetailsTitle')}
+              summary={t(SHADING_LABEL[profile.shading])}
+            >
+              <div className="px-5 py-4">
+                <SegmentedControl<Shading>
+                  label={t('profile.shading')}
+                  value={profile.shading}
+                  onChange={(shading) => update({ shading })}
+                  hint={t('profile.shadingHint')}
+                  options={[
+                    { value: 'none', label: t('profile.shadingNone') },
+                    { value: 'light', label: t('profile.shadingLight') },
+                    { value: 'heavy', label: t('profile.shadingHeavy') },
+                  ]}
+                />
+              </div>
+              <FormRow label={t('profile.tilt')} htmlFor="roof-tilt" hint={t('profile.tiltHint')}>
+                <NumberField
+                  id="roof-tilt"
+                  value={profile.roofTiltDeg}
+                  onChange={(roofTiltDeg) => update({ roofTiltDeg })}
+                  unit="°"
+                  maxFractionDigits={0}
+                  min={0}
+                  max={90}
+                  placeholder={t('common.optional')}
+                />
+              </FormRow>
+            </Disclosure>
+            <Disclosure
+              title={t('profile.plansTitle')}
+              summary={
+                PLAN_KEYS.filter((key) => profile.plans[key])
+                  .map((key) => t(`profile.plan.${key}`))
+                  .join(', ') || t('profile.plansNone')
+              }
+            >
+              <p className="text-ink-muted px-5 py-3 text-[14.5px] leading-relaxed">
+                {t('profile.plansHint')}
+              </p>
+              {PLAN_KEYS.map((key) => (
+                <div key={key} className="px-5 py-3">
+                  <Switch
+                    label={t(`profile.plan.${key}`)}
+                    checked={profile.plans[key]}
+                    onChange={(on) => {
+                      const plans: HouseholdPlans = { ...profile.plans, [key]: on };
+                      update({ plans });
+                    }}
+                  />
+                </div>
+              ))}
+            </Disclosure>
           </FormSection>
         </motion.div>
 

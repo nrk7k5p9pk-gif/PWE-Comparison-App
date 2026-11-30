@@ -36,13 +36,8 @@ export function LegalPage({ params }: PageProps) {
         className="flex flex-col gap-6"
       >
         {page === 'imprint' && <Imprint operator={OPERATOR} />}
-        {page === 'privacy' && <Sections page="privacy" operator={OPERATOR} />}
-        {page === 'terms' && (
-          <>
-            <Sections page="terms" operator={OPERATOR} />
-            <Neutrality operator={OPERATOR} language={language} />
-          </>
-        )}
+        {page === 'privacy' && <Sections page="privacy" operator={OPERATOR} language={language} />}
+        {page === 'terms' && <Sections page="terms" operator={OPERATOR} language={language} />}
         {page === 'licenses' && <Licenses />}
         {page !== 'licenses' && (
           <motion.p variants={staggerItem} className="text-ink-muted px-1 text-[14px]">
@@ -80,7 +75,15 @@ function operatorLabel(op: Operator, fallback: string): string {
   return op.name || fallback;
 }
 
-function Sections({ page, operator }: { page: 'privacy' | 'terms'; operator: Operator }) {
+function Sections({
+  page,
+  operator,
+  language,
+}: {
+  page: 'privacy' | 'terms';
+  operator: Operator;
+  language: Language;
+}) {
   const { t } = useTranslation();
   const values = {
     operator: operatorLabel(operator, t('legal.operatorFallback')),
@@ -97,6 +100,7 @@ function Sections({ page, operator }: { page: 'privacy' | 'terms'; operator: Ope
               {t('legal.privacy.hostLink', { host: values.host })}
             </ExternalLink>
           )}
+          {page === 'terms' && n === 4 && <Relationship operator={operator} language={language} />}
           {page === 'terms' && n === 7 && operator.complaintsBookUrl && (
             <ExternalLink href={operator.complaintsBookUrl}>
               {t('legal.complaintsBook')}
@@ -108,18 +112,14 @@ function Sections({ page, operator }: { page: 'privacy' | 'terms'; operator: Ope
   );
 }
 
-/** Verbindung des Betreibers zu Anbietern – offen, sobald die Angaben vorliegen. */
-function Neutrality({ operator, language }: { operator: Operator; language: Language }) {
+/** Verbindung des Betreibers zu Anbietern – erscheint, sobald die Angaben vorliegen. */
+function Relationship({ operator, language }: { operator: Operator; language: Language }) {
   const { t } = useTranslation();
   if (operator.sellsSolar === null || operator.receivesCommissions === null) return null;
   const text = hasRelationship(operator)
     ? operator.relationship[language] || operator.relationship.en
     : t('legal.terms.independent', { operator: operatorLabel(operator, '') });
-  return (
-    <Section title={t('legal.terms.relationshipTitle')}>
-      <Paragraphs text={text} />
-    </Section>
-  );
+  return <p className="mt-3 text-[16px] leading-relaxed font-medium">{text}</p>;
 }
 
 function Imprint({ operator }: { operator: Operator }) {
@@ -141,7 +141,11 @@ function Imprint({ operator }: { operator: Operator }) {
     [t('legal.imprint.phone'), operator.phone],
     [
       t('legal.imprint.website'),
-      operator.website && <ExternalLink href={operator.website}>{operator.website}</ExternalLink>,
+      operator.website && (
+        <ExternalLink href={operator.website} inline>
+          {operator.website}
+        </ExternalLink>
+      ),
     ],
   ];
   const filled = rows.filter(([, value]) => Boolean(value));
@@ -198,7 +202,9 @@ function Licenses() {
               <li key={l.name} className="flex items-baseline justify-between gap-4 py-2.5">
                 <span className="min-w-0">
                   {l.url ? (
-                    <ExternalLink href={l.url}>{l.name}</ExternalLink>
+                    <ExternalLink href={l.url} inline>
+                      {l.name}
+                    </ExternalLink>
                   ) : (
                     <span>{l.name}</span>
                   )}{' '}
@@ -214,13 +220,21 @@ function Licenses() {
   );
 }
 
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+function ExternalLink({
+  href,
+  children,
+  inline = false,
+}: {
+  href: string;
+  children: ReactNode;
+  inline?: boolean;
+}) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-accent-strong mt-3 inline-block font-semibold break-words underline-offset-2 hover:underline"
+      className={`text-accent-strong inline-block font-semibold break-words underline-offset-2 hover:underline ${inline ? '' : 'mt-3'}`}
     >
       {children}
     </a>

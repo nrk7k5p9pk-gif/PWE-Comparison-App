@@ -2,7 +2,7 @@
 
 This file explains the project so that another AI assistant (ChatGPT, Cursor, Copilot, Gemini …) or a human developer can take it over and continue. Read it first. Then read the documents listed in section 2.
 
-Status: **v0.7.4, 30 Nov 2026.** 263 automated tests pass, and lint, format and build are clean.
+Status: **v0.8.0, 30 Nov 2026.** About 270 automated tests pass, and lint, format and build are clean.
 
 ---
 
@@ -42,6 +42,7 @@ The app normalises all of this, calculates the economics for the user's own hous
 | `docs/fachwissen-algarve.md`     | **Domain knowledge with sources.** Covers VAT (23 % since 1 Jul 2025), registration (DGEG, comunicação prévia), feed-in, subsidies, yields, price corridors, Algarve specifics, installers, published prices (§14) and agriculture (§15). **All numbers in the app come from here.** | German   |
 | `docs/MARKTPREISE-BEARBEITEN.md` | How a non-programmer edits the installer prices in the GitHub web editor.                                                                                                                                                                                                            | German   |
 | `docs/ANLEITUNG-UND-PROMPTS.md`  | The original setup guide and phase prompts, including the monthly "update market prices" prompt and the sideloading/PWA guides.                                                                                                                                                      | German   |
+| `docs/RECHTLICHES.md`            | Legal pages: which operator details are missing, how to fill `src/data/betreiber.json`, launch checklist (incl. a trademark conflict with the name).                                                                                                                                 | German   |
 | `CHANGELOG.md`                   | What changed in each version.                                                                                                                                                                                                                                                        | German   |
 
 A modern AI can read the German documents directly. **Do not translate or rename German field names in `src/data/marktpreise.json`.** Non-programmers edit that file by hand.
@@ -99,8 +100,10 @@ src/
                 "solarcheck-data"), settings.ts (language, theme, reduce motion, expert mode;
                 localStorage "solarcheck-settings"), idbStorage.ts
   features/     home/ (start page with live sun arc "SkyHero"), profile/, offers/ (installer
-                prices, own offers, wizard, form, drafts), compare/ (table, cards, charts,
-                verdict, printable report), knowledge/, settings/ (expert page, data section)
+                prices, own offers, one short form, drafts), compare/ (table, cards, charts,
+                verdict, printable report), more/ (hub for household, knowledge, settings,
+                legal), knowledge/, settings/ (expert page, data section), legal/ (legal notice,
+                privacy, terms, licences)
   components/   AppShell (sidebar/tab bar, page transitions), Page (PageHeader, Card, Narrow),
                 Button, Form fields, SegmentedControl, Switch, ScoreRing, Metric, icons …
   brand/        Logo geometry, app icon, intro animation (single source for all brand assets)
@@ -109,21 +112,25 @@ src/
   app/          Hash routing and navigation
 ```
 
+**Navigation** has only four items: Home, Offers, Compare, More. The customer asked for the app to be as simple as possible. Keep it that way: essentials first, everything else expandable.
+
 **Routes** use hash routing so that they work on static hosting and offline:
 
-| Route                | Screen                                                  |
-| -------------------- | ------------------------------------------------------- |
-| `#/`                 | Home                                                    |
-| `#/profile`          | Household                                               |
-| `#/offers`           | Installer prices (also reachable as `#/offers/market`)  |
-| `#/offers/mine`      | Own offers                                              |
-| `#/offers/new`       | New offer (wizard for the first offer, form after that) |
-| `#/offers/<id>`      | Offer details                                           |
-| `#/offers/<id>/edit` | Edit offer                                              |
-| `#/compare`          | Comparison                                              |
-| `#/compare/report`   | Printable report                                        |
-| `#/knowledge`        | Knowledge and help topics                               |
-| `#/settings`         | Settings (including expert mode and data backup)        |
+| Route                | Screen                                                 |
+| -------------------- | ------------------------------------------------------ |
+| `#/`                 | Home                                                   |
+| `#/profile`          | Household                                              |
+| `#/offers`           | Installer prices (also reachable as `#/offers/market`) |
+| `#/offers/mine`      | Own offers                                             |
+| `#/offers/new`       | New offer (one short form, details expandable)         |
+| `#/offers/<id>`      | Offer details                                          |
+| `#/offers/<id>/edit` | Edit offer                                             |
+| `#/compare`          | Comparison                                             |
+| `#/compare/report`   | Printable report                                       |
+| `#/knowledge`        | Knowledge and help topics                              |
+| `#/settings`         | Settings (including expert mode and data backup)       |
+| `#/more`             | More: household, knowledge, settings, legal            |
+| `#/legal/<page>`     | `imprint`, `privacy`, `terms`, `licenses`              |
 
 ---
 
@@ -213,6 +220,8 @@ The visible app name ("SolarCheck Algarve") and the icons are set in `vite.confi
 
 | Priority | Item                                                                                                                                                                                                                                                                  |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| High     | **Fill in the operator details** in `src/data/betreiber.json` (see `docs/RECHTLICHES.md`). Publishing under your own domain is blocked until they are complete. Have a Portuguese lawyer review the legal pages.                                                      |
+| High     | **Check the app name.** "SOLARCHECK" is already a registered trademark of Phoenix Contact (classes 9, 37, 42, incl. PV installation services). Verify in the EUIPO/INPI registers and rename if needed before launch.                                                 |
 | High     | **Merge pending pull requests** before continuing, so that `main` contains everything.                                                                                                                                                                                |
 | High     | **Update installer prices monthly.** Follow the prompt in `docs/ANLEITUNG-UND-PROMPTS.md` or edit `src/data/marktpreise.json` by hand. Add more installers whenever they publish prices or price lists. Only three publish prices today (Goldenergy, EDP, SotySolar). |
 | High     | **Verify assumptions** marked `// TODO: Quelle prüfen` in `src/engine/assumptions.ts`.                                                                                                                                                                                |

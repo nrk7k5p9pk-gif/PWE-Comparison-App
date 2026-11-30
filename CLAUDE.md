@@ -101,6 +101,13 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 - Vergleichsbericht als PDF bzw. druckoptimierte Seite (Teilen-Menü von iOS nutzen)
 - **Keine erfundenen Beispiel-Angebote in der App** (seit v0.7.0, Wunsch des Nutzers): Es zählen nur echte Firmenpreise (4.8) und Angebote, die der Nutzer selbst bekommen hat. `src/data/demoOffers.ts` dient nur noch als Testdaten; beim Laden werden alte Beispiele aus dem Gerätespeicher entfernt.
 
+### 4.9 Rechtliches (seit v0.8.0)
+- Unter „Mehr → Rechtliches“ (`#/legal/imprint|privacy|terms|licenses`): Impressum, Datenschutz, Nutzungsbedingungen mit Haftungsausschluss und Neutralitätshinweis, Open-Source-Lizenzen – Texte in `legal.*` (EN/DE/PT).
+- Betreiberangaben nur in **`src/data/betreiber.json`** (deutsche Feldnamen, von Hand pflegbar, Anleitung `docs/RECHTLICHES.md`), geprüft in `src/data/operator.ts`. Bei eigener Domain (`BASE_PATH` gesetzt) blockiert `pages.yml` die Veröffentlichung, solange Pflichtangaben fehlen.
+- Lizenzliste `src/data/licenses.json` mit `npm run licenses` erzeugen, wenn sich Abhängigkeiten ändern (Test prüft das).
+- Die Texte gehen von einem kostenlosen Angebot ohne Werbung und ohne Datenerhebung aus. Ändert sich das (Konten, Analyse, Werbung, Bezahlfunktionen), müssen Datenschutz und Bedingungen angepasst und neu geprüft werden.
+- Markenname: „SOLARCHECK“ ist bereits als Marke eingetragen (Phoenix Contact, Klassen 9/37/42). Vor dem Start klären (siehe `docs/RECHTLICHES.md`).
+
 ### 4.8 Marktpreise (seit v0.6.0)
 - **Startansicht von „Angebote“** ist „Firmenpreise“ (`#/offers`, alter Link `#/offers/market` geht weiter): **öffentlich veröffentlichte** Richtpreise von Anbietern, die in der Algarve installieren, für den eigenen Haushalt durchgerechnet (Amortisation, €/kWp, Gewinn über 25 Jahre). Pakete mit genauer Größe kommen mit einem Tipp auf „Vergleichen“ in den Vergleich (feste Id `market-<paket-id>`, zweiter Tipp nimmt sie heraus); eine Leiste unten führt zum Vergleich. Eigene Angebote liegen unter „Meine Angebote“ (`#/offers/mine`).
 - Daten in **`src/data/marktpreise.json`** (von Hand im Browser bearbeitbar, Anleitung `docs/MARKTPREISE-BEARBEITEN.md`), eingelesen und geprüft in `src/data/marketOffers.ts`. Fehler in der Datei lassen den Test „enthält keine Fehler“ scheitern – dann wird nicht veröffentlicht. Feldnamen und Fehlermeldungen bleiben deutsch und verständlich. Quellen und Regeln in `docs/fachwissen-algarve.md` Abschnitt 14. **Nur Preise aufnehmen, die der Anbieter selbst veröffentlicht hat** (Website, Preisliste, Beispielangebot) – mit Quelle, Stand-Datum, Preisbasis (bar / Raten / „ab“) und Angabe, ob IVA enthalten ist. Nichts schätzen, keine Vergleichsportale als einzige Quelle, keine Preise aus der Zeit mit 6 % IVA (vor 1.7.2025).
@@ -119,7 +126,7 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
   - **Signatur-Element:** der Live-Sonnenbogen über Lagos auf der Startseite (`SkyHero`). Mutige Gestaltung nur dort – drumherum ruhig bleiben.
 - Ampelfarben nur für Bewertungen; Dark Mode
 - iPad-first-Layout mit Seitenleiste, auf dem Handy Tab-Leiste unten
-- Schritt-für-Schritt-Assistent für das erste Angebot; danach Dashboard
+- **So einfach wie möglich (Kundenwunsch seit v0.8.0):** Navigation mit nur vier Punkten (Start, Angebote, Vergleich, Mehr). Haushalt zeigt nur das Wichtigste (Verbrauch, Tagesanteil, Dachrichtung, Meeresnähe), alles andere aufklappbar. Neue Angebote über **ein** kurzes Formular (Firma, Preis, IVA, Module, Speicher), Details aufklappbar – kein mehrstufiger Assistent. Lange Listen zeigen erst das Wichtigste (z. B. drei Firmenpakete) und den Rest auf Wunsch. Neue Funktionen dürfen den ersten Blick nicht voller machen.
 - Jede Fachzahl hat ein ⓘ mit Erklärung in einfacher Sprache
 - Barrierefreiheit: Kontraste WCAG AA, Labels für Screenreader, Safe Areas (Notch) beachten
 - Zahlenformat nach Sprache (z. B. `17.000 €` auf Deutsch, `€17,000` auf Englisch)
@@ -158,7 +165,6 @@ Ziel: Die App soll sich anfühlen wie ein hochwertiges Apple-Produkt. Animatione
 - Die Gesamtbewertung 0–100 ist ein Ring, der sich füllt; die Farbe wandert dabei von grau zur Ampelfarbe
 - Diagramme zeichnen sich beim Erscheinen ein: Linien wachsen von links, Balken von unten
 - Sheets und Modals kommen mit Spring von unten (Handy) bzw. als skalierendes Panel (iPad); Hintergrund weichzeichnen
-- Wizard-Schritte: Fortschrittsbalken mit Sonnen-Punkt, der weiterwandert; Schritte gleiten seitlich
 - Red Flags erscheinen mit einem einzelnen sanften „Pulse“, nicht dauerhaft blinkend
 - Abschluss-Moment: Wenn der Vergleich fertig ist, einmal ein kurzer, warmer Lichtschein („Sun-Burst“) hinter dem besten Angebot. Kein Konfetti-Kitsch.
 - Leere Zustände: kleine animierte Solar-Illustrationen (SVG) statt leerer Flächen
@@ -206,7 +212,7 @@ Referenz für Qualität und Stil ist die **Startseite** (`src/features/home/`). 
 - Gruppierte Felder in einer `Card` mit Trennlinien; Label oben, Hilfetext darunter in `ink-muted`; Einheiten (€, kWh, kWp, %) rechts im Feld in `ink-muted`.
 - Felder: 48 px hoch, Radius 14 px, Hintergrund `surface-muted`, Fokus-Ring in `accent`. Zahlenfelder mit `inputmode="decimal"` und Formatierung nach Sprache.
 - Auswahl mit wenigen Optionen als `SegmentedControl`, Ja/Nein als `Switch`, Checklisten als Liste mit großen Zeilen und Häkchen in `sun`.
-- Assistent (Wizard): Fortschritt als dünne Linie mit einem **Sonnen-Punkt**, der weiterwandert (Bezug zum Sonnenbogen); Schritte gleiten seitlich; „Weiter“ primär, „Zurück“ tertiär.
+- Keine mehrstufigen Assistenten (Kundenwunsch „so einfach wie möglich“): ein Formular, Wichtiges oben, Optionales in aufklappbaren Zeilen (`Disclosure`), die schon zugeklappt den aktuellen Wert zeigen.
 
 **Zahlen & Kennzahlen**
 - Große Zahlen in `headline` mit `tabular-nums`, Einheit kleiner in `ink-muted` daneben; Erklärung per ⓘ (Popover im `Card`-Stil).
@@ -236,7 +242,7 @@ Referenz für Qualität und Stil ist die **Startseite** (`src/features/home/`). 
 src/
   engine/        # reine Rechen-Logik + Tests (*.test.ts)
   data/          # installers.ts, components.ts (Marken-Stufen), defaults.ts
-  features/      # profile/, offers/, compare/, knowledge/, settings/
+  features/      # home/, profile/, offers/, compare/, more/, knowledge/, settings/, legal/
   components/    # wiederverwendbare UI
   i18n/          # en.json, de.json, pt.json
   store/

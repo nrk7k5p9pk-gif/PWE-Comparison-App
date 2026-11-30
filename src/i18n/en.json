@@ -35,7 +35,7 @@
   "home": {
     "stepsTitle": "How it works",
     "step1Title": "Describe your household",
-    "step1Text": "Consumption, electricity price and roof – entered once.",
+    "step1Text": "Four short questions about consumption and roof.",
     "step2Title": "Choose offers",
     "step2Text": "Pick installer packages or enter a quote you received.",
     "step3Title": "Compare",
@@ -70,7 +70,7 @@
   },
   "profile": {
     "title": "Your household",
-    "description": "Consumption, electricity price, roof and plans – entered once and used for every offer.",
+    "description": "Four short questions. They apply to every offer and are saved automatically.",
     "savedAutomatically": "Saved automatically on this device",
     "usingDefaults": "These are typical Algarve values. Replace them with your own – changes are saved automatically.",
     "consumptionTitle": "Electricity use",
@@ -126,7 +126,17 @@
       "airConditioning": "Air conditioning"
     },
     "summary": "Today you pay about {{cost}} a year for electricity. About {{day}} of it is used during the day and {{night}} in the evening and at night.",
-    "toOffers": "See installer prices"
+    "toOffers": "See installer prices",
+    "essentialsTitle": "The essentials",
+    "essentialsHint": "These four answers are enough for a good estimate.",
+    "moreTitle": "More details",
+    "moreHint": "Optional. The default values fit most households in the Algarve.",
+    "electricitySummary": "{{price}} per kWh, {{tariff}}",
+    "roofDetailsTitle": "Roof details",
+    "plansNone": "None planned",
+    "shadingNoneSummary": "No shade",
+    "shadingLightSummary": "Some shade",
+    "shadingHeavySummary": "A lot of shade"
   },
   "offers": {
     "title": "Offers",
@@ -223,9 +233,7 @@
           },
           {
             "title": "The limits at a glance",
-            "text": [
-              "The 800 W limit has applied since 28 August 2026; before that it was 700 W."
-            ],
+            "text": ["The 800 W limit has applied since 28 August 2026; before that it was 700 W."],
             "points": [
               "Up to 800 W without feed-in: no registration",
               "Up to 800 W with feed-in: comunicação prévia",
@@ -291,9 +299,7 @@
           },
           {
             "title": "Taxes",
-            "text": [
-              "There is no IRS tax deduction for solar systems."
-            ]
+            "text": ["There is no IRS tax deduction for solar systems."]
           },
           {
             "title": "In SolarCheck",
@@ -354,9 +360,7 @@
           },
           {
             "title": "Wind",
-            "text": [
-              "In exposed locations, ask about the structural design and fixings."
-            ]
+            "text": ["In exposed locations, ask about the structural design and fixings."]
           }
         ]
       },
@@ -477,21 +481,6 @@
     "percentPerYear": "%/year",
     "eurPerYear": "€/year",
     "perYear": "/year"
-  },
-  "wizard": {
-    "stepOf": "Step {{step}} of {{total}}",
-    "installerTitle": "Who made the offer?",
-    "installerText": "Company name and date – so you can tell the offers apart later.",
-    "priceTitle": "What does the system cost?",
-    "priceText": "Enter the price exactly as it appears in the offer. SolarCheck converts it into the final price including VAT.",
-    "systemTitle": "How big is the system?",
-    "systemText": "The panel output and number of panels are in the offer, for example “16 × 450 W”.",
-    "batteryTitle": "Is a battery included?",
-    "batteryText": "A battery saves solar power from the day for the evening.",
-    "reviewTitle": "All correct?",
-    "reviewText": "Next you’ll see straight away what the offer means for your household.",
-    "reviewHint": "You can add warranties, scope and components afterwards under “Edit”.",
-    "progress": "Progress"
   },
   "offer": {
     "newTitle": "New offer",
@@ -617,7 +606,9 @@
     "warrantySummary_one": "Installation {{count}} year",
     "warrantySummary_other": "Installation {{count}} years",
     "draftRestored": "Your unfinished draft is back.",
-    "draftDiscard": "Start over"
+    "draftDiscard": "Start over",
+    "datesTitle": "Date and validity",
+    "validUntilSummary": "valid until {{date}}"
   },
   "offerDetail": {
     "keyFigures": "Key figures",
@@ -951,7 +942,7 @@
     "scaleTitle": "Price per kWp of the packages compared with the usual market range",
     "scaleCorridor": "Usual market range",
     "pricedTitle": "Packages with a published price",
-    "pricedText": "Sorted by what they bring your household over 25 years. Tap “Compare” to put packages side by side, also together with quotes you received yourself.",
+    "pricedText": "Sorted by what they bring your household over 25 years. Tap “Compare” to put packages side by side, also together with quotes you received yourself. Nobody can pay for a better position.",
     "bestBadge": "Best for your household",
     "fromPrice": "from {{price}}",
     "basis": {
@@ -989,7 +980,10 @@
     "compareBar_other": "{{count}} offers in the comparison",
     "compareBarHint": "Pick one more to compare.",
     "compareAction": "View comparison",
-    "clearSelection": "Clear selection"
+    "clearSelection": "Clear selection",
+    "showAll": "Show all {{count}} packages",
+    "requestShow": "Show {{count}} companies",
+    "termsLink": "Terms of use"
   },
   "more": {
     "title": "More",
@@ -1027,7 +1021,7 @@
       "s1Title": "In short",
       "s1Text": "Everything you enter in SolarCheck stays on your device. We have no servers for your data, no accounts, no cookies and no analytics or advertising services.",
       "s2Title": "Controller",
-      "s2Text": "This app is provided by {{operator}}. Contact: {{email}}.",
+      "s2Text": "Responsible for this app: {{operator}}\n\nContact: {{email}}",
       "s3Title": "What is stored on your device",
       "s3Text": "The app stores your household details, your offers with attachments, unfinished drafts and your settings in your browser’s storage (IndexedDB and localStorage). This is necessary for the app to work and therefore needs no consent.\n\nYou can delete everything by clearing the website data in your browser or removing the app. A backup you export yourself stays with you only.",
       "s4Title": "Hosting",
@@ -1046,10 +1040,9 @@
       "s2Title": "Estimates, not advice",
       "s2Text": "All results are estimates. They are based on what you enter and on average values for the Algarve. Real production, savings and costs can differ.\n\nSolarCheck is not legal, tax, financial or technical advice. Only an installer’s written offer is binding, usually after a site visit. Please confirm important points with the installer or a professional.",
       "s3Title": "Installer prices",
-      "s3Text": "Installer prices come from sources the installers published themselves (website, price list, sample offer). Every entry names its source and date. Prices and conditions may have changed since then.\n\nThese prices are not offers from {{operator}}. Any contract is always made directly with the installer.",
+      "s3Text": "Installer prices come from sources the installers published themselves (website, price list, sample offer). Every entry names its source and date. Prices and conditions may have changed since then.\n\nThese prices are not offers from the operator of this app. Any contract is always made directly with the installer.",
       "s4Title": "Independence and ranking",
       "s4Text": "Installer prices are ranked only by the calculation for your household (profit after 25 years). Nobody can pay for a better position. Installers without published prices are listed under “Price on request”.",
-      "relationshipTitle": "Relationship with installers",
       "independent": "{{operator}} does not sell or install solar systems and receives no commissions or referral fees from the listed installers.",
       "s5Title": "Trademarks",
       "s5Text": "Company, product and brand names belong to their owners. They are mentioned only to describe offers. This implies no affiliation with or endorsement by these companies.",

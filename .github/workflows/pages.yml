@@ -42,6 +42,13 @@ jobs:
       - name: Tests
         run: npm test
 
+      # Eigene Domain = echte Veröffentlichung: nur mit vollständigem Impressum (docs/RECHTLICHES.md)
+      - name: Rechtliches vollständig?
+        if: vars.BASE_PATH != ''
+        run: npx vitest run src/data/operator.test.ts
+        env:
+          RELEASE: '1'
+
       - name: Build
         run: npm run build
         env:

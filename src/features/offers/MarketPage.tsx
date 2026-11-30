@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { hrefFor } from '../../app/routes';
 import { useLanguage } from '../../app/usePreferences';
 import { Button } from '../../components/Button';
+import { Disclosure } from '../../components/Form';
 import { Narrow, PageHeader } from '../../components/Page';
 import { CheckIcon, ChevronRightIcon, PlusIcon } from '../../components/icons';
 import { evaluateOffer } from '../../data/evaluate';
@@ -42,6 +43,9 @@ interface Evaluated {
  * Marktübersicht (CLAUDE.md 4.8): veröffentlichte Richtpreise, für den eigenen Haushalt durchgerechnet.
  * #/offers (auch #/offers/market)
  */
+/** Zahl der Pakete, die ohne „Alle zeigen“ sichtbar sind. */
+const TOP_COUNT = 3;
+
 export function MarketPage() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -86,6 +90,9 @@ export function MarketPage() {
     .sort((a, b) => (b.profit25 ?? -Infinity) - (a.profit25 ?? -Infinity));
   const fromPrices = evaluated.filter((e) => !isExactPackage(e.pkg));
   const bestId = exact[0]?.profit25 !== null ? exact[0]?.pkg.id : undefined;
+  // Übersichtlich: erst die besten drei, der Rest auf Wunsch. Ausgewählte bleiben immer sichtbar.
+  const [showAll, setShowAll] = useState(false);
+  const allPackages = [...exact, ...fromPrices];
 
   const chosen = new Set(offers.filter(isMarketOffer).map((o) => o.id));
   const comparedCount = selectCompareOffers(offers, compareIds).length;
@@ -108,6 +115,11 @@ export function MarketPage() {
 
   const eur = (n: number) => formatCurrency(n, language);
   const corridor = MARKET_PRICE_CORRIDOR_EUR_PER_KWP;
+
+  const visible = showAll
+    ? allPackages
+    : allPackages.filter((e, i) => i < TOP_COUNT || chosen.has(marketOfferId(e.pkg)));
+  const hidden = allPackages.length - visible.length;
 
   return (
     <Narrow>
@@ -183,7 +195,7 @@ export function MarketPage() {
             {t('market.pricedText')}
           </p>
           <ul className={SURFACE}>
-            {exact.map((e) => (
+            {visible.map((e) => (
               <li key={e.pkg.id}>
                 <PackageRow
                   item={e}
@@ -194,17 +206,18 @@ export function MarketPage() {
                 />
               </li>
             ))}
-            {fromPrices.map((e) => (
-              <li key={e.pkg.id}>
-                <PackageRow
-                  item={e}
-                  best={false}
-                  chosen={false}
-                  ready={hydrated}
-                  onToggle={toggleCompare}
-                />
+            {hidden > 0 && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  className="text-accent-strong hover:bg-surface-muted/50 flex min-h-14 w-full items-center justify-center gap-1.5 px-5 py-3 text-[15.5px] font-semibold"
+                >
+                  {t('market.showAll', { count: allPackages.length })}
+                  <ChevronRightIcon className="size-4 rotate-90" />
+                </button>
               </li>
-            ))}
+            )}
           </ul>
           <SourceNotes />
         </motion.section>
@@ -222,31 +235,40 @@ export function MarketPage() {
               {t('market.questionsLink')}
             </a>
           </p>
-          <ul className={SURFACE}>
-            {REQUEST_ONLY_PROVIDERS.map((p) => (
-              <li key={p.id}>
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group hover:bg-surface-muted/50 flex items-center gap-3 px-5 py-4"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{p.name}</span>
-                    <span className="text-ink-muted block text-[14px] leading-snug">
-                      {p.kind === 'installer'
-                        ? t('market.installerLocal', { area: p.area })
-                        : t('market.simulator')}
-                    </span>
-                  </span>
-                  <span className="text-accent-strong shrink-0 text-[14.5px] font-semibold">
-                    {t('market.website')}
-                  </span>
-                  <ChevronRightIcon className="text-accent-strong ease-ios size-4 shrink-0 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className={SURFACE}>
+            <Disclosure
+              title={t('market.requestShow', { count: REQUEST_ONLY_PROVIDERS.length })}
+              summary={REQUEST_ONLY_PROVIDERS.slice(0, 3)
+                .map((p) => p.name)
+                .join(', ')}
+            >
+              <ul className="divide-line divide-y">
+                {REQUEST_ONLY_PROVIDERS.map((p) => (
+                  <li key={p.id}>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group hover:bg-surface-muted/50 flex items-center gap-3 px-5 py-4"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{p.name}</span>
+                        <span className="text-ink-muted block text-[14px] leading-snug">
+                          {p.kind === 'installer'
+                            ? t('market.installerLocal', { area: p.area })
+                            : t('market.simulator')}
+                        </span>
+                      </span>
+                      <span className="text-accent-strong shrink-0 text-[14.5px] font-semibold">
+                        {t('market.website')}
+                      </span>
+                      <ChevronRightIcon className="text-accent-strong ease-ios size-4 shrink-0 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Disclosure>
+          </div>
         </motion.section>
 
         <motion.section
@@ -264,7 +286,13 @@ export function MarketPage() {
         </motion.section>
 
         <motion.p variants={staggerItem} className="text-ink-muted text-[13.5px] leading-relaxed">
-          {t('market.disclaimer', { date: formatDate(MARKET_DATA_AS_OF, language) })}
+          {t('market.disclaimer', { date: formatDate(MARKET_DATA_AS_OF, language) })}{' '}
+          <a
+            href={hrefFor('legal', 'terms')}
+            className="text-accent-strong font-semibold underline-offset-2 hover:underline"
+          >
+            {t('market.termsLink')}
+          </a>
         </motion.p>
       </motion.div>
       <AnimatePresence>
@@ -455,31 +483,32 @@ function SourceNotes() {
     groups.set(p.provider, sources);
   }
   return (
-    <div className="mt-5">
-      <h3 className="mb-2 text-[15px] font-semibold">{t('market.notesTitle')}</h3>
-      <dl className="text-ink-muted flex flex-col gap-3 text-[13.5px] leading-relaxed">
-        {[...groups.entries()].map(([provider, sources]) => (
-          <div key={provider}>
-            <dt className="text-ink font-semibold">{provider}</dt>
-            <dd>
-              {providerNote(provider, language)}{' '}
-              {sources.map((s, i) => (
-                <span key={s.url}>
-                  {i > 0 && ', '}
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2"
-                  >
-                    {s.label}
-                  </a>
-                </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <div className={`${SURFACE} mt-5`}>
+      <Disclosure title={t('market.notesTitle')} summary={[...groups.keys()].join(', ')}>
+        <dl className="text-ink-muted flex flex-col gap-3 px-5 py-4 text-[13.5px] leading-relaxed">
+          {[...groups.entries()].map(([provider, sources]) => (
+            <div key={provider}>
+              <dt className="text-ink font-semibold">{provider}</dt>
+              <dd>
+                {providerNote(provider, language)}{' '}
+                {sources.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && ', '}
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      {s.label}
+                    </a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Disclosure>
     </div>
   );
 }

@@ -14,9 +14,27 @@ beforeEach(() => {
 });
 
 describe('Haushaltsprofil', () => {
-  it('zeigt die Standardwerte im deutschen Zahlenformat', () => {
+  it('zeigt nur das Wichtigste offen, Weiteres ist aufklappbar', async () => {
+    const user = userEvent.setup();
+    render(<ProfilePage />);
+    expect(screen.getByLabelText('Jahresverbrauch')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Süden' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Weniger als 1 km zum Meer' })).toBeInTheDocument();
+    // Optional und zugeklappt
+    expect(screen.queryByLabelText('Preis pro kWh')).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'E-Auto' })).not.toBeInTheDocument();
+    const prices = screen.getByRole('button', { name: /Strompreis/ });
+    expect(prices).toHaveAttribute('aria-expanded', 'false');
+    expect(prices).toHaveTextContent('0,21 € pro kWh, Einheitstarif');
+    await user.click(prices);
+    expect(screen.getByLabelText('Preis pro kWh')).toBeInTheDocument();
+  });
+
+  it('zeigt die Standardwerte im deutschen Zahlenformat', async () => {
+    const user = userEvent.setup();
     render(<ProfilePage />);
     expect(screen.getByLabelText('Jahresverbrauch')).toHaveValue('7.000');
+    await user.click(screen.getByRole('button', { name: /Strompreis/ }));
     expect(screen.getByLabelText('Preis pro kWh')).toHaveValue('0,21');
     expect(screen.getByText(/typische Werte für die Algarve/)).toBeInTheDocument();
   });
@@ -24,6 +42,7 @@ describe('Haushaltsprofil', () => {
   it('speichert Eingaben sofort (deutsches Komma)', async () => {
     const user = userEvent.setup();
     render(<ProfilePage />);
+    await user.click(screen.getByRole('button', { name: /Strompreis/ }));
     const price = screen.getByLabelText('Preis pro kWh');
     await user.clear(price);
     await user.type(price, '0,245');
@@ -53,7 +72,9 @@ describe('Haushaltsprofil', () => {
     const user = userEvent.setup();
     render(<ProfilePage />);
     await user.click(screen.getByRole('switch', { name: 'Weniger als 1 km zum Meer' }));
+    await user.click(screen.getByRole('button', { name: /Pläne/ }));
     await user.click(screen.getByRole('switch', { name: 'E-Auto' }));
+    expect(screen.getByRole('button', { name: /Pläne/ })).toHaveTextContent('E-Auto');
     const { profile } = useData.getState();
     expect(profile.nearCoast).toBe(true);
     expect(profile.plans.electricCar).toBe(true);
@@ -62,6 +83,7 @@ describe('Haushaltsprofil', () => {
   it('erklärt Fachbegriffe per ⓘ', async () => {
     const user = userEvent.setup();
     render(<ProfilePage />);
+    await user.click(screen.getByRole('button', { name: /Strompreis/ }));
     await user.click(screen.getByRole('button', { name: 'Erklärung: Preis für Überschuss' }));
     expect(screen.getByRole('note')).toHaveTextContent('kein Net-Metering');
   });

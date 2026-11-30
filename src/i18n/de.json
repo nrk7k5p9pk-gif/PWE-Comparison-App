@@ -35,7 +35,7 @@
   "home": {
     "stepsTitle": "So funktioniert’s",
     "step1Title": "Haushalt beschreiben",
-    "step1Text": "Verbrauch, Strompreis und Dach – einmal eingeben.",
+    "step1Text": "Vier kurze Fragen zu Verbrauch und Dach.",
     "step2Title": "Angebote auswählen",
     "step2Text": "Pakete der Firmen auswählen oder ein Angebot eintragen, das du bekommen hast.",
     "step3Title": "Vergleichen",
@@ -70,7 +70,7 @@
   },
   "profile": {
     "title": "Dein Haushalt",
-    "description": "Verbrauch, Strompreis, Dach und Pläne – einmal eingeben, gilt für alle Angebote.",
+    "description": "Vier kurze Fragen. Sie gelten für alle Angebote und werden automatisch gespeichert.",
     "savedAutomatically": "Automatisch auf diesem Gerät gespeichert",
     "usingDefaults": "Das sind typische Werte für die Algarve. Ersetze sie durch deine eigenen – Änderungen werden automatisch gespeichert.",
     "consumptionTitle": "Stromverbrauch",
@@ -126,7 +126,17 @@
       "airConditioning": "Klimaanlage"
     },
     "summary": "Heute zahlst du rund {{cost}} im Jahr für Strom. Davon verbrauchst du etwa {{day}} tagsüber und {{night}} abends und nachts.",
-    "toOffers": "Firmenpreise ansehen"
+    "toOffers": "Firmenpreise ansehen",
+    "essentialsTitle": "Das Wichtigste",
+    "essentialsHint": "Diese vier Angaben reichen für eine gute Rechnung.",
+    "moreTitle": "Weitere Angaben",
+    "moreHint": "Optional. Die Standardwerte passen für die meisten Haushalte in der Algarve.",
+    "electricitySummary": "{{price}} pro kWh, {{tariff}}",
+    "roofDetailsTitle": "Dach im Detail",
+    "plansNone": "Keine geplant",
+    "shadingNoneSummary": "Kein Schatten",
+    "shadingLightSummary": "Etwas Schatten",
+    "shadingHeavySummary": "Viel Schatten"
   },
   "offers": {
     "title": "Angebote",
@@ -223,9 +233,7 @@
           },
           {
             "title": "Die Grenzen im Überblick",
-            "text": [
-              "Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."
-            ],
+            "text": ["Die 800-W-Grenze gilt seit dem 28. August 2026, vorher lag sie bei 700 W."],
             "points": [
               "Bis 800 W ohne Einspeisung: keine Anmeldung",
               "Bis 800 W mit Einspeisung: comunicação prévia",
@@ -291,9 +299,7 @@
           },
           {
             "title": "Steuern",
-            "text": [
-              "Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."
-            ]
+            "text": ["Einen Steuerabzug bei der IRS für Solaranlagen gibt es nicht."]
           },
           {
             "title": "In SolarCheck",
@@ -354,9 +360,7 @@
           },
           {
             "title": "Wind",
-            "text": [
-              "In exponierten Lagen nach Statik und Befestigung fragen."
-            ]
+            "text": ["In exponierten Lagen nach Statik und Befestigung fragen."]
           }
         ]
       },
@@ -477,21 +481,6 @@
     "percentPerYear": "%/Jahr",
     "eurPerYear": "€/Jahr",
     "perYear": "/Jahr"
-  },
-  "wizard": {
-    "stepOf": "Schritt {{step}} von {{total}}",
-    "installerTitle": "Von wem ist das Angebot?",
-    "installerText": "Name der Firma und Datum – damit du die Angebote später auseinanderhältst.",
-    "priceTitle": "Was kostet die Anlage?",
-    "priceText": "Trag den Preis so ein, wie er im Angebot steht. SolarCheck rechnet ihn in den Endpreis mit IVA um.",
-    "systemTitle": "Wie groß ist die Anlage?",
-    "systemText": "Leistung und Anzahl der Module stehen im Angebot, zum Beispiel „16 × 450 W“.",
-    "batteryTitle": "Gehört ein Speicher dazu?",
-    "batteryText": "Ein Speicher hebt Solarstrom vom Tag für den Abend auf.",
-    "reviewTitle": "Alles richtig?",
-    "reviewText": "Danach siehst du sofort, was das Angebot für deinen Haushalt bedeutet.",
-    "reviewHint": "Garantien, Leistungsumfang und Komponenten kannst du danach unter „Bearbeiten“ ergänzen.",
-    "progress": "Fortschritt"
   },
   "offer": {
     "newTitle": "Neues Angebot",
@@ -617,7 +606,9 @@
     "warrantySummary_one": "Montage {{count}} Jahr",
     "warrantySummary_other": "Montage {{count}} Jahre",
     "draftRestored": "Dein angefangener Entwurf ist wieder da.",
-    "draftDiscard": "Neu beginnen"
+    "draftDiscard": "Neu beginnen",
+    "datesTitle": "Datum und Gültigkeit",
+    "validUntilSummary": "gültig bis {{date}}"
   },
   "offerDetail": {
     "keyFigures": "Wichtigste Kennzahlen",
@@ -951,7 +942,7 @@
     "scaleTitle": "Preis pro kWp der Pakete im Vergleich zum üblichen Marktrahmen",
     "scaleCorridor": "Üblicher Marktrahmen",
     "pricedTitle": "Pakete mit veröffentlichtem Preis",
-    "pricedText": "Sortiert danach, was sie deinem Haushalt in 25 Jahren bringen. Tippe auf „Vergleichen“, um Pakete nebeneinanderzustellen, auch zusammen mit Angeboten, die du selbst bekommen hast.",
+    "pricedText": "Sortiert danach, was sie deinem Haushalt in 25 Jahren bringen. Tippe auf „Vergleichen“, um Pakete nebeneinanderzustellen, auch zusammen mit Angeboten, die du selbst bekommen hast. Niemand kann für eine bessere Platzierung bezahlen.",
     "bestBadge": "Am besten für deinen Haushalt",
     "fromPrice": "ab {{price}}",
     "basis": {
@@ -989,7 +980,10 @@
     "compareBar_other": "{{count}} Angebote im Vergleich",
     "compareBarHint": "Wähle noch eins aus, um zu vergleichen.",
     "compareAction": "Vergleich ansehen",
-    "clearSelection": "Auswahl leeren"
+    "clearSelection": "Auswahl leeren",
+    "showAll": "Alle {{count}} Pakete zeigen",
+    "requestShow": "{{count}} Firmen anzeigen",
+    "termsLink": "Nutzungsbedingungen"
   },
   "more": {
     "title": "Mehr",
@@ -1027,7 +1021,7 @@
       "s1Title": "Kurz gesagt",
       "s1Text": "Alles, was du in SolarCheck eingibst, bleibt auf deinem Gerät. Wir haben keine Server für deine Daten, keine Konten, keine Cookies und keine Analyse- oder Werbedienste.",
       "s2Title": "Verantwortlich",
-      "s2Text": "Verantwortlich für diese App ist {{operator}}. Kontakt: {{email}}.",
+      "s2Text": "Verantwortlich für diese App: {{operator}}\n\nKontakt: {{email}}",
       "s3Title": "Was auf deinem Gerät gespeichert wird",
       "s3Text": "Deine Angaben zum Haushalt, deine Angebote samt Anhängen, angefangene Entwürfe und deine Einstellungen speichert die App im Speicher deines Browsers (IndexedDB und localStorage). Das ist nötig, damit die App funktioniert, und braucht deshalb keine Einwilligung.\n\nDu löschst alles, indem du die Websitedaten im Browser löschst oder die App entfernst. Eine Datensicherung, die du selbst exportierst, liegt nur bei dir.",
       "s4Title": "Hosting",
@@ -1046,10 +1040,9 @@
       "s2Title": "Schätzungen, keine Beratung",
       "s2Text": "Alle Ergebnisse sind Schätzungen. Sie beruhen auf deinen Angaben und auf Durchschnittswerten für die Algarve. Ertrag, Ersparnis und Kosten können in Wirklichkeit abweichen.\n\nSolarCheck ist keine Rechts-, Steuer-, Finanz- oder technische Beratung. Verbindlich ist nur das schriftliche Angebot einer Firma, meist nach einer Besichtigung. Bitte bestätige wichtige Punkte beim Anbieter oder bei einer Fachperson.",
       "s3Title": "Firmenpreise",
-      "s3Text": "Die Firmenpreise stammen aus Quellen, die die Firmen selbst veröffentlicht haben (Website, Preisliste, Beispielangebot). Jede Angabe nennt Quelle und Datum. Preise und Bedingungen können sich seitdem geändert haben.\n\nDie Preise sind keine Angebote von {{operator}}. Einen Vertrag schließt du immer direkt mit der Firma.",
+      "s3Text": "Die Firmenpreise stammen aus Quellen, die die Firmen selbst veröffentlicht haben (Website, Preisliste, Beispielangebot). Jede Angabe nennt Quelle und Datum. Preise und Bedingungen können sich seitdem geändert haben.\n\nDie Preise sind keine Angebote des Betreibers dieser App. Einen Vertrag schließt du immer direkt mit der Firma.",
       "s4Title": "Unabhängigkeit und Reihenfolge",
       "s4Text": "Die Reihenfolge der Firmenpreise ergibt sich nur aus der Berechnung für deinen Haushalt (Gewinn nach 25 Jahren). Niemand kann sich eine bessere Platzierung kaufen. Firmen ohne veröffentlichte Preise stehen unter „Preis auf Anfrage“.",
-      "relationshipTitle": "Verbindung zu Anbietern",
       "independent": "{{operator}} verkauft und installiert selbst keine Solaranlagen und erhält keine Provisionen oder Vermittlungsgebühren von den aufgeführten Firmen.",
       "s5Title": "Marken",
       "s5Text": "Firmen-, Produkt- und Markennamen gehören ihren Inhabern. Sie werden nur genannt, um Angebote zu beschreiben. Daraus folgt keine Verbindung zu diesen Firmen und keine Empfehlung durch sie.",

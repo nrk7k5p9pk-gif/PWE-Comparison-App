@@ -74,27 +74,34 @@ export function InstallerFields({ offer, update, errors, autoFocus }: FieldProps
         </datalist>
         <ErrorText show={errors.installer}>{t('offer.errorInstaller')}</ErrorText>
       </FormRow>
-      <div className="@container px-5 py-4">
-        <FieldPair>
-          <SubField label={t('offer.offerDate')} htmlFor="offer-date">
-            <TextField
-              id="offer-date"
-              type="date"
-              value={offer.offerDate ?? ''}
-              onChange={(v) => update((o) => ({ ...o, offerDate: v || null }))}
-            />
-          </SubField>
-          <SubField label={t('offer.validUntil')} htmlFor="valid-until">
-            <TextField
-              id="valid-until"
-              type="date"
-              value={offer.validUntil ?? ''}
-              onChange={(v) => update((o) => ({ ...o, validUntil: v || null }))}
-            />
-          </SubField>
-        </FieldPair>
-      </div>
     </>
+  );
+}
+
+/** Angebotsdatum und „gültig bis“ – optional, steht in den Details. */
+export function DateFields({ offer, update }: Pick<FieldProps, 'offer' | 'update'>) {
+  const { t } = useTranslation();
+  return (
+    <div className="@container px-5 py-4">
+      <FieldPair>
+        <SubField label={t('offer.offerDate')} htmlFor="offer-date">
+          <TextField
+            id="offer-date"
+            type="date"
+            value={offer.offerDate ?? ''}
+            onChange={(v) => update((o) => ({ ...o, offerDate: v || null }))}
+          />
+        </SubField>
+        <SubField label={t('offer.validUntil')} htmlFor="valid-until">
+          <TextField
+            id="valid-until"
+            type="date"
+            value={offer.validUntil ?? ''}
+            onChange={(v) => update((o) => ({ ...o, validUntil: v || null }))}
+          />
+        </SubField>
+      </FieldPair>
+    </div>
   );
 }
 

@@ -14,7 +14,7 @@ beforeEach(() => {
 describe('Wissen & Hilfe', () => {
   it('Übersicht listet alle Themen und die Hilfen', () => {
     render(<KnowledgePage params={[]} />);
-    expect(screen.getAllByRole('link')).toHaveLength(TOPICS.length + 2);
+    expect(screen.getAllByRole('link')).toHaveLength(TOPICS.length + 3); // Themen, zwei Hilfen, „Mehr“;
     expect(screen.getByRole('link', { name: /IVA – die Mehrwertsteuer/ })).toHaveAttribute(
       'href',
       '#/knowledge/vat',

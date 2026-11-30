@@ -11,7 +11,10 @@ export function PageHeader({
 }) {
   return (
     <header className="tablet:mb-10 tablet:pt-2 mb-7">
-      <h1 id={id} className="headline tablet:text-[44px] text-[34px] leading-[1.05] font-[680]">
+      <h1
+        id={id}
+        className="headline tablet:text-[44px] text-[34px] leading-[1.05] font-[680] [hyphens:auto]"
+      >
         {title}
       </h1>
       {description && (

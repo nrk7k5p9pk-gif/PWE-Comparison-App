@@ -66,12 +66,14 @@ describe('App-Hülle', () => {
       );
     }
     // Unterseiten von „Mehr“ markieren „Mehr“ in der Navigation
+    const navLink = (name: string) =>
+      screen
+        .getAllByRole('navigation', { name: 'Main navigation' })
+        .map((nav) => within(nav).getByRole('link', { name }));
     await navigate('#/settings');
-    for (const link of screen.getAllByRole('link', { name: 'More' }))
-      expect(link).toHaveAttribute('aria-current', 'page');
+    for (const link of navLink('More')) expect(link).toHaveAttribute('aria-current', 'page');
     await navigate('#/profile');
-    for (const link of screen.getAllByRole('link', { name: 'Home' }))
-      expect(link).toHaveAttribute('aria-current', 'page');
+    for (const link of navLink('Home')) expect(link).toHaveAttribute('aria-current', 'page');
   });
 
   it('zeigt die Rechtsseiten mit Hinweis, solange Betreiberdaten fehlen', async () => {
