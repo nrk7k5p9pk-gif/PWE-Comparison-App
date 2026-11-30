@@ -7,7 +7,7 @@
   },
   "nav": {
     "label": "Main navigation",
-    "home": "Overview",
+    "home": "Home",
     "profile": "Household",
     "offers": "Offers",
     "compare": "Compare",
@@ -16,12 +16,13 @@
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "skipToContent": "Skip to content",
-    "privacyNote": "Your data stays on this device."
+    "privacyNote": "Your data stays on this device.",
+    "more": "More"
   },
   "common": {
     "comingSoon": "Coming soon",
     "comingSoonText": "This section is being built and will be available in one of the next updates.",
-    "backHome": "Back to overview",
+    "backHome": "Back to home",
     "optional": "Optional",
     "infoAbout": "Explain: {{label}}",
     "save": "Save",
@@ -222,7 +223,9 @@
           },
           {
             "title": "The limits at a glance",
-            "text": ["The 800 W limit has applied since 28 August 2026; before that it was 700 W."],
+            "text": [
+              "The 800 W limit has applied since 28 August 2026; before that it was 700 W."
+            ],
             "points": [
               "Up to 800 W without feed-in: no registration",
               "Up to 800 W with feed-in: comunicação prévia",
@@ -288,7 +291,9 @@
           },
           {
             "title": "Taxes",
-            "text": ["There is no IRS tax deduction for solar systems."]
+            "text": [
+              "There is no IRS tax deduction for solar systems."
+            ]
           },
           {
             "title": "In SolarCheck",
@@ -349,7 +354,9 @@
           },
           {
             "title": "Wind",
-            "text": ["In exposed locations, ask about the structural design and fixings."]
+            "text": [
+              "In exposed locations, ask about the structural design and fixings."
+            ]
           }
         ]
       },
@@ -983,5 +990,79 @@
     "compareBarHint": "Pick one more to compare.",
     "compareAction": "View comparison",
     "clearSelection": "Clear selection"
+  },
+  "more": {
+    "title": "More",
+    "profile": "Your household",
+    "profileHint": "Change consumption, roof and plans",
+    "knowledge": "Knowledge and help",
+    "knowledgeHint": "VAT, registration, subsidies and questions for installers",
+    "settings": "Settings",
+    "settingsHint": "Language, appearance and backup",
+    "legal": "Legal"
+  },
+  "legal": {
+    "asOf": "Last updated: {{date}}",
+    "operatorFallback": "the operator (see legal notice)",
+    "hostFallback": "the hosting provider",
+    "complaintsBook": "Complaints book (Livro de Reclamações)",
+    "complaintsBookLink": "Open the electronic complaints book",
+    "imprint": {
+      "title": "Legal notice",
+      "intro": "Who provides this app and how to reach them.",
+      "pending": "The operator details will be added before publication.",
+      "name": "Operator",
+      "legalForm": "Legal form",
+      "taxId": "Tax number (NIF/NIPC)",
+      "address": "Address",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "contentTitle": "Content",
+      "contentText": "SolarCheck is a free tool for comparing solar offers in the Algarve. Installer prices come from sources the installers published themselves. Every entry names its source and date.\n\nThe operators of linked websites are responsible for their content."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "What happens to your data. In short: it stays with you.",
+      "s1Title": "In short",
+      "s1Text": "Everything you enter in SolarCheck stays on your device. We have no servers for your data, no accounts, no cookies and no analytics or advertising services.",
+      "s2Title": "Controller",
+      "s2Text": "This app is provided by {{operator}}. Contact: {{email}}.",
+      "s3Title": "What is stored on your device",
+      "s3Text": "The app stores your household details, your offers with attachments, unfinished drafts and your settings in your browser’s storage (IndexedDB and localStorage). This is necessary for the app to work and therefore needs no consent.\n\nYou can delete everything by clearing the website data in your browser or removing the app. A backup you export yourself stays with you only.",
+      "s4Title": "Hosting",
+      "s4Text": "The app is delivered by {{host}}. When you open it, your browser sends technically necessary data such as your IP address, the time and the browser type. The hosting provider stores this data to keep the service secure. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR). The provider may also process data outside the EU.",
+      "hostLink": "Privacy policy of {{host}}",
+      "s5Title": "Links to other websites",
+      "s5Text": "When you tap a link to an installer or a source, you leave SolarCheck. The privacy rules of that website apply there.",
+      "s6Title": "Your rights",
+      "s6Text": "You have the right to access, rectification, erasure, restriction of processing and objection. As we store no data about you, we can usually only confirm that we hold nothing. Write to {{email}}.\n\nYou can also complain to the Portuguese data protection authority: Comissão Nacional de Proteção de Dados (CNPD), www.cnpd.pt."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "What SolarCheck can and cannot do, and what nobody can be held liable for.",
+      "s1Title": "What this is",
+      "s1Text": "SolarCheck is a free tool for comparing solar offers in the Algarve. You don’t need an account. By using it, you accept these terms.",
+      "s2Title": "Estimates, not advice",
+      "s2Text": "All results are estimates. They are based on what you enter and on average values for the Algarve. Real production, savings and costs can differ.\n\nSolarCheck is not legal, tax, financial or technical advice. Only an installer’s written offer is binding, usually after a site visit. Please confirm important points with the installer or a professional.",
+      "s3Title": "Installer prices",
+      "s3Text": "Installer prices come from sources the installers published themselves (website, price list, sample offer). Every entry names its source and date. Prices and conditions may have changed since then.\n\nThese prices are not offers from {{operator}}. Any contract is always made directly with the installer.",
+      "s4Title": "Independence and ranking",
+      "s4Text": "Installer prices are ranked only by the calculation for your household (profit after 25 years). Nobody can pay for a better position. Installers without published prices are listed under “Price on request”.",
+      "relationshipTitle": "Relationship with installers",
+      "independent": "{{operator}} does not sell or install solar systems and receives no commissions or referral fees from the listed installers.",
+      "s5Title": "Trademarks",
+      "s5Text": "Company, product and brand names belong to their owners. They are mentioned only to describe offers. This implies no affiliation with or endorsement by these companies.",
+      "s6Title": "Liability",
+      "s6Text": "We check the content carefully but cannot guarantee that everything is complete, correct and up to date. As far as the law allows, we are not liable for decisions you make based on the results. Liability for intent and gross negligence remains unaffected.",
+      "s7Title": "Applicable law and complaints",
+      "s7Text": "Portuguese law applies. Please send questions and complaints to {{email}}."
+    },
+    "licenses": {
+      "title": "Open-source licences",
+      "intro": "SolarCheck uses free software. Thanks to everyone who builds it.",
+      "fontTitle": "Font",
+      "fontText": "Headings use “Bricolage Grotesque” under the SIL Open Font License 1.1. The font is included in the app and is not loaded from third-party servers."
+    }
   }
 }

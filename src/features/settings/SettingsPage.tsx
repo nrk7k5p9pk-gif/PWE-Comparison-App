@@ -12,6 +12,7 @@ import { hrefFor } from '../../app/routes';
 import { ChevronRightIcon } from '../../components/icons';
 import { countOverrides } from '../../data/evaluate';
 import { useData } from '../../store/data';
+import { BackLink } from '../../components/LinkList';
 import { DataSection } from './DataSection';
 import { ExpertPage } from './ExpertPage';
 
@@ -47,6 +48,7 @@ function SettingsOverview() {
 
   return (
     <Narrow>
+      <BackLink href={hrefFor('more')} label={t('nav.more')} />
       <PageHeader title={t('settings.title')} />
       <div className="flex flex-col gap-4">
         <Card>

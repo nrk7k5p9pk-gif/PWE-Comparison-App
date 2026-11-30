@@ -1,0 +1,266 @@
+[
+  {
+    "name": "@fontsource-variable/bricolage-grotesque",
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "url": "https://github.com/fontsource/font-files"
+  },
+  {
+    "name": "@reduxjs/toolkit",
+    "version": "2.15.0",
+    "license": "MIT",
+    "url": "https://github.com/reduxjs/redux-toolkit"
+  },
+  {
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT",
+    "url": "https://github.com/standard-schema/standard-schema"
+  },
+  {
+    "name": "@standard-schema/utils",
+    "version": "0.3.0",
+    "license": "MIT",
+    "url": "https://github.com/standard-schema/standard-schema"
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "license": "MIT",
+    "url": "https://github.com/lukeed/clsx"
+  },
+  {
+    "name": "d3-array",
+    "version": "3.2.5",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-array"
+  },
+  {
+    "name": "d3-color",
+    "version": "3.1.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-color"
+  },
+  {
+    "name": "d3-ease",
+    "version": "3.0.2",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/d3/d3-ease"
+  },
+  {
+    "name": "d3-format",
+    "version": "3.1.3",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-format"
+  },
+  {
+    "name": "d3-interpolate",
+    "version": "3.0.2",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-interpolate"
+  },
+  {
+    "name": "d3-path",
+    "version": "3.1.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-path"
+  },
+  {
+    "name": "d3-scale",
+    "version": "4.0.3",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-scale"
+  },
+  {
+    "name": "d3-shape",
+    "version": "3.2.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-shape"
+  },
+  {
+    "name": "d3-time",
+    "version": "3.1.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-time"
+  },
+  {
+    "name": "d3-time-format",
+    "version": "4.1.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-time-format"
+  },
+  {
+    "name": "d3-timer",
+    "version": "3.0.2",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-timer"
+  },
+  {
+    "name": "decimal.js-light",
+    "version": "2.5.1",
+    "license": "MIT",
+    "url": "https://github.com/MikeMcl/decimal.js-light"
+  },
+  {
+    "name": "es-toolkit",
+    "version": "1.53.2",
+    "license": "MIT",
+    "url": "https://github.com/toss/es-toolkit"
+  },
+  {
+    "name": "eventemitter3",
+    "version": "5.0.4",
+    "license": "MIT",
+    "url": "https://github.com/primus/eventemitter3"
+  },
+  {
+    "name": "framer-motion",
+    "version": "14.14.0",
+    "license": "MIT",
+    "url": "https://github.com/motiondivision/motion/"
+  },
+  {
+    "name": "html-parse-stringify",
+    "version": "4.0.1",
+    "license": "MIT",
+    "url": "https://github.com/i18next/html-parse-stringify"
+  },
+  {
+    "name": "i18next",
+    "version": "27.2.10",
+    "license": "MIT",
+    "url": "https://github.com/i18next/i18next"
+  },
+  {
+    "name": "idb-keyval",
+    "version": "6.3.0",
+    "license": "Apache-2.0",
+    "url": "https://github.com/jakearchibald/idb-keyval"
+  },
+  {
+    "name": "immer",
+    "version": "11.2.13",
+    "license": "MIT",
+    "url": "https://github.com/immerjs/immer"
+  },
+  {
+    "name": "internmap",
+    "version": "2.0.3",
+    "license": "ISC",
+    "url": "https://github.com/mbostock/internmap"
+  },
+  {
+    "name": "motion",
+    "version": "14.14.0",
+    "license": "MIT",
+    "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "motion-dom",
+    "version": "14.14.0",
+    "license": "MIT",
+    "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "motion-utils",
+    "version": "14.7.0",
+    "license": "MIT",
+    "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "react-i18next",
+    "version": "18.0.3",
+    "license": "MIT",
+    "url": "https://github.com/i18next/react-i18next"
+  },
+  {
+    "name": "react-is",
+    "version": "19.3.1",
+    "license": "MIT",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "react-redux",
+    "version": "9.3.1",
+    "license": "MIT",
+    "url": "https://github.com/reduxjs/react-redux"
+  },
+  {
+    "name": "recharts",
+    "version": "3.10.1",
+    "license": "MIT",
+    "url": "https://github.com/recharts/recharts"
+  },
+  {
+    "name": "redux",
+    "version": "5.0.1",
+    "license": "MIT",
+    "url": "https://github.com/reduxjs/redux"
+  },
+  {
+    "name": "redux-thunk",
+    "version": "3.1.0",
+    "license": "MIT",
+    "url": "https://github.com/reduxjs/redux-thunk"
+  },
+  {
+    "name": "reselect",
+    "version": "5.2.0",
+    "license": "MIT",
+    "url": "https://github.com/reduxjs/reselect"
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "tiny-invariant",
+    "version": "1.3.3",
+    "license": "MIT",
+    "url": "https://github.com/alexreardon/tiny-invariant"
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "license": "0BSD",
+    "url": "https://github.com/Microsoft/tslib"
+  },
+  {
+    "name": "use-sync-external-store",
+    "version": "1.7.0",
+    "license": "MIT",
+    "url": "https://github.com/react/react"
+  },
+  {
+    "name": "victory-vendor",
+    "version": "37.4.1",
+    "license": "MIT AND ISC AND BSD-3-Clause",
+    "url": "https://github.com/FormidableLabs/victory"
+  },
+  {
+    "name": "workbox-window",
+    "version": "7.4.1",
+    "license": "MIT",
+    "url": "https://github.com/googlechrome/workbox"
+  },
+  {
+    "name": "zustand",
+    "version": "5.1.0",
+    "license": "MIT",
+    "url": "https://github.com/pmndrs/zustand"
+  }
+]

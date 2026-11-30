@@ -33,6 +33,8 @@ const lazyPages = {
     import('../features/knowledge/KnowledgePage').then((m) => m.KnowledgePage),
   ),
   settings: lazyPage(() => import('../features/settings/SettingsPage').then((m) => m.SettingsPage)),
+  more: lazyPage(() => import('../features/more/MorePage').then((m) => m.MorePage)),
+  legal: lazyPage(() => import('../features/legal/LegalPage').then((m) => m.LegalPage)),
 };
 
 /** Startseite sofort, alle anderen Seiten bei Bedarf (kleineres Startpaket). */
@@ -43,6 +45,8 @@ export const PAGES: Readonly<Record<Route, ComponentType<PageProps>>> = {
   compare: lazyPages.compare.Page,
   knowledge: lazyPages.knowledge.Page,
   settings: lazyPages.settings.Page,
+  more: lazyPages.more.Page,
+  legal: lazyPages.legal.Page,
 };
 
 /** Lädt alle Seiten im Voraus – nach dem Start in einer ruhigen Sekunde, damit Wechsel sofort gehen. */

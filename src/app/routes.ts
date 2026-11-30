@@ -1,4 +1,13 @@
-export const ROUTES = ['home', 'profile', 'offers', 'compare', 'knowledge', 'settings'] as const;
+export const ROUTES = [
+  'home',
+  'profile',
+  'offers',
+  'compare',
+  'more',
+  'knowledge',
+  'settings',
+  'legal',
+] as const;
 export type Route = (typeof ROUTES)[number];
 
 /** Aktuelle Adresse: Hauptbereich + weitere Pfadteile (z. B. #/offers/abc/edit → offers, [abc, edit]). */
