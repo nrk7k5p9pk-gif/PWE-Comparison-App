@@ -2,6 +2,17 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.7.4] – 2026-11-30 · Übergabe
+
+### Neu
+
+- **`HANDOVER.md`** (Englisch): Zusammenfassung des ganzen Projekts für eine andere KI oder einen
+  Entwickler – Zweck, Code-Übersicht, Rechenlogik, Design-Regeln, Veröffentlichung auf eigener
+  Domain, offene Punkte. Dazu `AGENTS.md` als Einstieg für andere KI-Werkzeuge.
+- **Eigene Domain:** Der Pfad der App ist jetzt einstellbar (`BASE_PATH`). Für eine Subdomain wie
+  `solar.example.pt` reicht die Repository-Variable `BASE_PATH` = `/`; ohne sie bleibt alles wie
+  bisher.
+
 ## [0.7.3] – 2026-11-29 · Design- und Fach-Durchsicht
 
 ### Geändert

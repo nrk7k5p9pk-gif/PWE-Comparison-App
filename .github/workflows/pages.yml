@@ -44,6 +44,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Eigene Domain (z. B. solar.example.pt): Repository-Variable BASE_PATH auf / setzen
+          # (Settings → Secrets and variables → Actions → Variables). Leer = /PWE-Comparison-App/
+          BASE_PATH: ${{ vars.BASE_PATH }}
 
       - name: 404-Fallback für Unterseiten
         run: cp dist/index.html dist/404.html

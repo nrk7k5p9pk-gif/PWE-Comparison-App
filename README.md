@@ -37,3 +37,4 @@ scripts/       generate-brand-assets.ts
 ```
 
 - Marktpreise ohne Programmieren bearbeiten: [`docs/MARKTPREISE-BEARBEITEN.md`](docs/MARKTPREISE-BEARBEITEN.md)
+- Übergabe an andere KI oder Entwickler (Englisch): [`HANDOVER.md`](HANDOVER.md)
