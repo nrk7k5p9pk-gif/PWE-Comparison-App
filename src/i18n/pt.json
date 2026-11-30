@@ -483,7 +483,8 @@
     "batteryText": "Uma bateria guarda a energia solar do dia para a noite.",
     "reviewTitle": "Está tudo certo?",
     "reviewText": "A seguir vê de imediato o que a proposta significa para a sua casa.",
-    "reviewHint": "Garantias, âmbito e componentes podem ser acrescentados depois em «Editar»."
+    "reviewHint": "Garantias, âmbito e componentes podem ser acrescentados depois em «Editar».",
+    "progress": "Progresso"
   },
   "offer": {
     "newTitle": "Nova proposta",

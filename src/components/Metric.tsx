@@ -59,7 +59,7 @@ interface MetricProps {
 function Value({ value, format, unit, tone, size }: MetricProps & { size: string }) {
   return (
     <span
-      className={`headline leading-none font-[650] ${size} ${tone === 'warn' ? 'text-coral' : ''}`}
+      className={`headline leading-none font-[650] ${size} ${tone === 'warn' ? 'text-coral-ink' : ''}`}
     >
       {value === null ? '–' : <CountUp value={value} format={format} />}
       {unit && value !== null && (

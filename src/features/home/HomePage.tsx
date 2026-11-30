@@ -113,7 +113,7 @@ function Steps() {
         <li key={step.key} className="min-w-0">
           <a
             href={step.href}
-            className="group hover:bg-surface-muted/60 ease-ios flex h-full gap-4 p-6 transition-colors duration-(--duration-base) @3xl:flex-col @3xl:gap-5 @3xl:p-7"
+            className="group hover:bg-surface-muted/60 flex h-full gap-4 p-6 @3xl:flex-col @3xl:gap-5 @3xl:p-7"
           >
             {/* Echte Reihenfolge – deshalb Nummern */}
             <span

@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { MotionGlobalConfig } from 'motion/react';
 import { afterEach } from 'vitest';
+import { preloadPages } from '../app/pages';
 
 // Animationen in Tests sofort abschließen.
 MotionGlobalConfig.skipAnimations = true;
@@ -51,3 +52,6 @@ afterEach(() => {
   sessionStorage.clear();
   window.location.hash = '';
 });
+
+// Seiten werden in der App bei Bedarf geladen; in Tests sofort verfügbar machen.
+await preloadPages();

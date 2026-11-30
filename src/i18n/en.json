@@ -483,7 +483,8 @@
     "batteryText": "A battery saves solar power from the day for the evening.",
     "reviewTitle": "All correct?",
     "reviewText": "Next you’ll see straight away what the offer means for your household.",
-    "reviewHint": "You can add warranties, scope and components afterwards under “Edit”."
+    "reviewHint": "You can add warranties, scope and components afterwards under “Edit”.",
+    "progress": "Progress"
   },
   "offer": {
     "newTitle": "New offer",

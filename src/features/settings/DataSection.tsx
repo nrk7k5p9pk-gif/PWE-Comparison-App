@@ -104,7 +104,7 @@ export function DataSection() {
             <Ok text={t('backup.imported', { count: status.count })} />
           )}
           {status.kind === 'error' && (
-            <p className="text-coral text-[14.5px] font-medium">
+            <p className="text-coral-ink text-[14.5px] font-medium">
               {t(`backup.error.${status.error}`)}
             </p>
           )}

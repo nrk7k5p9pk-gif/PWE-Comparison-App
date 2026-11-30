@@ -483,7 +483,8 @@
     "batteryText": "Ein Speicher hebt Solarstrom vom Tag für den Abend auf.",
     "reviewTitle": "Alles richtig?",
     "reviewText": "Danach siehst du sofort, was das Angebot für deinen Haushalt bedeutet.",
-    "reviewHint": "Garantien, Leistungsumfang und Komponenten kannst du danach unter „Bearbeiten“ ergänzen."
+    "reviewHint": "Garantien, Leistungsumfang und Komponenten kannst du danach unter „Bearbeiten“ ergänzen.",
+    "progress": "Fortschritt"
   },
   "offer": {
     "newTitle": "Neues Angebot",

@@ -51,18 +51,18 @@ export function ReportPage() {
       </div>
 
       <article className="report bg-surface overflow-hidden rounded-[24px] shadow-[var(--shadow-card)] print:rounded-none print:shadow-none dark:ring-1 dark:ring-white/[0.06] print:dark:ring-0">
-        <header className="flex items-center gap-4 px-7 pt-7 pb-5 print:px-0 print:pt-0">
+        <header className="flex flex-wrap items-center tablet:px-7 tablet:pt-7 gap-x-4 gap-y-2 px-5 pt-5 pb-5 print:px-0 print:pt-0">
           <AppIcon className="size-12" />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[9rem] flex-1">
             <p className="headline text-[20px] leading-6 font-[650]">{t('app.name')}</p>
             <p className="text-ink-muted text-[13px]">{t('app.region')}</p>
           </div>
-          <p className="text-ink-muted text-right text-[13px]">
+          <p className="text-ink-muted text-[13px] whitespace-nowrap">
             {t('report.created', { date: formatDate(today, f.language) })}
           </p>
         </header>
 
-        <div className="px-7 pb-7 print:px-0">
+        <div className="tablet:px-7 tablet:pb-7 px-5 pb-6 print:px-0">
           <h1 className="headline text-[34px] leading-[1.08] font-[680] print:text-[26pt]">
             {t('report.title')}
           </h1>
@@ -120,7 +120,12 @@ export function ReportPage() {
 
               <section className="mt-8">
                 <h2 className="headline mb-3 text-[22px] font-[650]">{t('compare.tableTitle')}</h2>
-                <div className="relative overflow-x-auto print:overflow-visible">
+                <div
+                  className="focus-visible:ring-accent relative overflow-x-auto rounded-[12px] focus-visible:ring-2 focus-visible:outline-none print:overflow-visible"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={t('compare.tableTitle')}
+                >
                   <table className="w-full min-w-max border-separate border-spacing-0 text-left text-[14px] print:min-w-0 print:text-[9.5pt]">
                     <thead>
                       <tr>

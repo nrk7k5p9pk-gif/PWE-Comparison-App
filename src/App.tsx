@@ -1,30 +1,18 @@
 import { MotionConfig } from 'motion/react';
-import type { ComponentType } from 'react';
-import type { Route } from './app/routes';
+import { Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
+import { PAGES } from './app/pages';
 import { useApplyPreferences, useReducedMotion } from './app/usePreferences';
 import { useLocation } from './app/useRoute';
 import { AppShell } from './components/AppShell';
-import { ComparePage } from './features/compare/ComparePage';
-import { HomePage } from './features/home/HomePage';
-import { KnowledgePage } from './features/knowledge/KnowledgePage';
-import { OffersPage } from './features/offers/OffersPage';
-import { ProfilePage } from './features/profile/ProfilePage';
-import { SettingsPage } from './features/settings/SettingsPage';
+import { Narrow } from './components/Page';
+import { SkeletonRows } from './components/Skeleton';
 import { EASE_IOS, DURATION } from './lib/motion';
 
 /** Seiten erhalten die weiteren Pfadteile (z. B. Angebots-ID). */
 export interface PageProps {
   params: string[];
 }
-
-const PAGES: Readonly<Record<Route, ComponentType<PageProps>>> = {
-  home: HomePage,
-  profile: ProfilePage,
-  offers: OffersPage,
-  compare: ComparePage,
-  knowledge: KnowledgePage,
-  settings: SettingsPage,
-};
 
 export function App() {
   useApplyPreferences();
@@ -38,8 +26,21 @@ export function App() {
       transition={{ duration: DURATION.base, ease: EASE_IOS }}
     >
       <AppShell location={location}>
-        <Page params={location.params} />
+        <Suspense fallback={<PageLoading />}>
+          <Page params={location.params} />
+        </Suspense>
       </AppShell>
     </MotionConfig>
+  );
+}
+
+/** Ladezustand, falls eine Seite noch nicht vorgeladen ist: warmer Schimmer statt Spinner. */
+function PageLoading() {
+  const { t } = useTranslation();
+  return (
+    <Narrow>
+      <div className="shimmer tablet:mb-10 mb-7 h-11 w-2/3 rounded-full" />
+      <SkeletonRows label={t('common.loading')} rows={4} />
+    </Narrow>
   );
 }

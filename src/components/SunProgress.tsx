@@ -9,15 +9,20 @@ export function SunProgress({
   step,
   total,
   label,
+  name,
 }: {
   step: number;
   total: number;
+  /** Fortschritt als Text, z. B. „Schritt 2 von 5“. */
   label: string;
+  /** Name für Screenreader, z. B. „Fortschritt“. */
+  name: string;
 }) {
   const progress = total > 1 ? step / (total - 1) : 1;
   return (
     <div
       role="progressbar"
+      aria-label={name}
       aria-valuemin={1}
       aria-valuemax={total}
       aria-valuenow={step + 1}

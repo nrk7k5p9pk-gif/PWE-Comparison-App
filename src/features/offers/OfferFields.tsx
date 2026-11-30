@@ -49,7 +49,7 @@ export function SubField({
 
 function ErrorText({ show, children }: { show: boolean | undefined; children: ReactNode }) {
   if (!show) return null;
-  return <p className="text-coral mt-2 text-[13.5px] font-medium">{children}</p>;
+  return <p className="text-coral-ink mt-2 text-[13.5px] font-medium">{children}</p>;
 }
 
 export function InstallerFields({ offer, update, errors, autoFocus }: FieldProps) {
