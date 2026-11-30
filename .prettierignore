@@ -8,3 +8,4 @@ docs/
 
 # Von Hand bearbeitete Datendatei – Formatierung darf das Veröffentlichen nicht blockieren
 src/data/marktpreise.json
+src/data/betreiber.json

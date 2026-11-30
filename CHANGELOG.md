@@ -2,6 +2,29 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.8.0] – 2026-11-30 · Einfacher und rechtlich vorbereitet
+
+### Geändert (einfacher)
+
+- **Nur noch vier Menüpunkte:** Start, Angebote, Vergleich, Mehr. Haushalt erreicht man über
+  Start, Wissen, Einstellungen und Rechtliches über „Mehr“. Das Zahnrad oben auf dem Handy entfällt.
+- **Haushalt:** Nur noch vier Fragen offen (Verbrauch, wann du Strom brauchst, Dachrichtung,
+  Meeresnähe). Strompreis, Tarif, Schatten, Dachneigung und Pläne sind aufklappbar und zeigen
+  den aktuellen Wert schon zugeklappt.
+- **Neues Angebot:** Ein kurzes Formular statt Assistent mit fünf Schritten. Oben das Wichtigste
+  (Firma, Preis, IVA, Module, Speicher), Datum, Zahlung, Garantien usw. aufklappbar.
+- **Firmenpreise:** Erst die drei besten Pakete, „Alle 11 Pakete zeigen“ auf Wunsch. Quellen und
+  Firmen mit „Preis auf Anfrage“ sind zugeklappt.
+
+### Neu (rechtlich)
+
+- **Rechtliches** unter „Mehr“: Impressum, Datenschutz, Nutzungsbedingungen mit
+  Haftungsausschluss und Neutralitätshinweis, Open-Source-Lizenzen – in EN, DE und PT.
+- Betreiberangaben in `src/data/betreiber.json` (Anleitung `docs/RECHTLICHES.md`). Bei eigener
+  Domain wird ohne vollständige Angaben nicht veröffentlicht.
+- Hinweis bei den Firmenpreisen: Niemand kann für eine bessere Platzierung bezahlen; Link zu den
+  Nutzungsbedingungen.
+
 ## [0.7.4] – 2026-11-30 · Übergabe
 
 ### Neu

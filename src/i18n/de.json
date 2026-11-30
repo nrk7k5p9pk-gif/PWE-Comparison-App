@@ -7,7 +7,7 @@
   },
   "nav": {
     "label": "Hauptnavigation",
-    "home": "Übersicht",
+    "home": "Start",
     "profile": "Haushalt",
     "offers": "Angebote",
     "compare": "Vergleich",
@@ -16,12 +16,13 @@
     "collapseSidebar": "Seitenleiste einklappen",
     "expandSidebar": "Seitenleiste ausklappen",
     "skipToContent": "Zum Inhalt springen",
-    "privacyNote": "Deine Daten bleiben auf diesem Gerät."
+    "privacyNote": "Deine Daten bleiben auf diesem Gerät.",
+    "more": "Mehr"
   },
   "common": {
     "comingSoon": "Kommt bald",
     "comingSoonText": "Dieser Bereich wird gerade gebaut und ist in einem der nächsten Updates verfügbar.",
-    "backHome": "Zur Übersicht",
+    "backHome": "Zum Start",
     "optional": "Optional",
     "infoAbout": "Erklärung: {{label}}",
     "save": "Speichern",
@@ -34,7 +35,7 @@
   "home": {
     "stepsTitle": "So funktioniert’s",
     "step1Title": "Haushalt beschreiben",
-    "step1Text": "Verbrauch, Strompreis und Dach – einmal eingeben.",
+    "step1Text": "Vier kurze Fragen zu Verbrauch und Dach.",
     "step2Title": "Angebote auswählen",
     "step2Text": "Pakete der Firmen auswählen oder ein Angebot eintragen, das du bekommen hast.",
     "step3Title": "Vergleichen",
@@ -69,7 +70,7 @@
   },
   "profile": {
     "title": "Dein Haushalt",
-    "description": "Verbrauch, Strompreis, Dach und Pläne – einmal eingeben, gilt für alle Angebote.",
+    "description": "Vier kurze Fragen. Sie gelten für alle Angebote und werden automatisch gespeichert.",
     "savedAutomatically": "Automatisch auf diesem Gerät gespeichert",
     "usingDefaults": "Das sind typische Werte für die Algarve. Ersetze sie durch deine eigenen – Änderungen werden automatisch gespeichert.",
     "consumptionTitle": "Stromverbrauch",
@@ -125,7 +126,17 @@
       "airConditioning": "Klimaanlage"
     },
     "summary": "Heute zahlst du rund {{cost}} im Jahr für Strom. Davon verbrauchst du etwa {{day}} tagsüber und {{night}} abends und nachts.",
-    "toOffers": "Firmenpreise ansehen"
+    "toOffers": "Firmenpreise ansehen",
+    "essentialsTitle": "Das Wichtigste",
+    "essentialsHint": "Diese vier Angaben reichen für eine gute Rechnung.",
+    "moreTitle": "Weitere Angaben",
+    "moreHint": "Optional. Die Standardwerte passen für die meisten Haushalte in der Algarve.",
+    "electricitySummary": "{{price}} pro kWh, {{tariff}}",
+    "roofDetailsTitle": "Dach im Detail",
+    "plansNone": "Keine geplant",
+    "shadingNoneSummary": "Kein Schatten",
+    "shadingLightSummary": "Etwas Schatten",
+    "shadingHeavySummary": "Viel Schatten"
   },
   "offers": {
     "title": "Angebote",
@@ -471,21 +482,6 @@
     "eurPerYear": "€/Jahr",
     "perYear": "/Jahr"
   },
-  "wizard": {
-    "stepOf": "Schritt {{step}} von {{total}}",
-    "installerTitle": "Von wem ist das Angebot?",
-    "installerText": "Name der Firma und Datum – damit du die Angebote später auseinanderhältst.",
-    "priceTitle": "Was kostet die Anlage?",
-    "priceText": "Trag den Preis so ein, wie er im Angebot steht. SolarCheck rechnet ihn in den Endpreis mit IVA um.",
-    "systemTitle": "Wie groß ist die Anlage?",
-    "systemText": "Leistung und Anzahl der Module stehen im Angebot, zum Beispiel „16 × 450 W“.",
-    "batteryTitle": "Gehört ein Speicher dazu?",
-    "batteryText": "Ein Speicher hebt Solarstrom vom Tag für den Abend auf.",
-    "reviewTitle": "Alles richtig?",
-    "reviewText": "Danach siehst du sofort, was das Angebot für deinen Haushalt bedeutet.",
-    "reviewHint": "Garantien, Leistungsumfang und Komponenten kannst du danach unter „Bearbeiten“ ergänzen.",
-    "progress": "Fortschritt"
-  },
   "offer": {
     "newTitle": "Neues Angebot",
     "newDescription": "Erst das Wichtigste – Details kannst du jederzeit ergänzen.",
@@ -610,7 +606,9 @@
     "warrantySummary_one": "Montage {{count}} Jahr",
     "warrantySummary_other": "Montage {{count}} Jahre",
     "draftRestored": "Dein angefangener Entwurf ist wieder da.",
-    "draftDiscard": "Neu beginnen"
+    "draftDiscard": "Neu beginnen",
+    "datesTitle": "Datum und Gültigkeit",
+    "validUntilSummary": "gültig bis {{date}}"
   },
   "offerDetail": {
     "keyFigures": "Wichtigste Kennzahlen",
@@ -944,7 +942,7 @@
     "scaleTitle": "Preis pro kWp der Pakete im Vergleich zum üblichen Marktrahmen",
     "scaleCorridor": "Üblicher Marktrahmen",
     "pricedTitle": "Pakete mit veröffentlichtem Preis",
-    "pricedText": "Sortiert danach, was sie deinem Haushalt in 25 Jahren bringen. Tippe auf „Vergleichen“, um Pakete nebeneinanderzustellen, auch zusammen mit Angeboten, die du selbst bekommen hast.",
+    "pricedText": "Sortiert danach, was sie deinem Haushalt in 25 Jahren bringen. Tippe auf „Vergleichen“, um Pakete nebeneinanderzustellen, auch zusammen mit Angeboten, die du selbst bekommen hast. Niemand kann für eine bessere Platzierung bezahlen.",
     "bestBadge": "Am besten für deinen Haushalt",
     "fromPrice": "ab {{price}}",
     "basis": {
@@ -982,6 +980,82 @@
     "compareBar_other": "{{count}} Angebote im Vergleich",
     "compareBarHint": "Wähle noch eins aus, um zu vergleichen.",
     "compareAction": "Vergleich ansehen",
-    "clearSelection": "Auswahl leeren"
+    "clearSelection": "Auswahl leeren",
+    "showAll": "Alle {{count}} Pakete zeigen",
+    "requestShow": "{{count}} Firmen anzeigen",
+    "termsLink": "Nutzungsbedingungen"
+  },
+  "more": {
+    "title": "Mehr",
+    "profile": "Dein Haushalt",
+    "profileHint": "Verbrauch, Dach und Pläne ändern",
+    "knowledge": "Wissen und Hilfe",
+    "knowledgeHint": "IVA, Anmeldung, Förderungen und Fragen an Anbieter",
+    "settings": "Einstellungen",
+    "settingsHint": "Sprache, Darstellung und Datensicherung",
+    "legal": "Rechtliches"
+  },
+  "legal": {
+    "asOf": "Stand: {{date}}",
+    "operatorFallback": "dem Betreiber (siehe Impressum)",
+    "hostFallback": "dem Hosting-Anbieter",
+    "complaintsBook": "Beschwerdebuch (Livro de Reclamações)",
+    "complaintsBookLink": "Elektronisches Beschwerdebuch öffnen",
+    "imprint": {
+      "title": "Impressum",
+      "intro": "Wer diese App anbietet und wie du ihn erreichst.",
+      "pending": "Die Angaben zum Betreiber werden vor der Veröffentlichung ergänzt.",
+      "name": "Betreiber",
+      "legalForm": "Rechtsform",
+      "taxId": "Steuernummer (NIF/NIPC)",
+      "address": "Anschrift",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "website": "Website",
+      "contentTitle": "Inhalte",
+      "contentText": "SolarCheck ist ein kostenloses Hilfsmittel, um Angebote für Solaranlagen in der Algarve zu vergleichen. Die Firmenpreise stammen aus Quellen, die die Firmen selbst veröffentlicht haben. Jede Angabe nennt Quelle und Datum.\n\nFür die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "intro": "Was mit deinen Daten passiert – kurz gesagt: Sie bleiben bei dir.",
+      "s1Title": "Kurz gesagt",
+      "s1Text": "Alles, was du in SolarCheck eingibst, bleibt auf deinem Gerät. Wir haben keine Server für deine Daten, keine Konten, keine Cookies und keine Analyse- oder Werbedienste.",
+      "s2Title": "Verantwortlich",
+      "s2Text": "Verantwortlich für diese App: {{operator}}\n\nKontakt: {{email}}",
+      "s3Title": "Was auf deinem Gerät gespeichert wird",
+      "s3Text": "Deine Angaben zum Haushalt, deine Angebote samt Anhängen, angefangene Entwürfe und deine Einstellungen speichert die App im Speicher deines Browsers (IndexedDB und localStorage). Das ist nötig, damit die App funktioniert, und braucht deshalb keine Einwilligung.\n\nDu löschst alles, indem du die Websitedaten im Browser löschst oder die App entfernst. Eine Datensicherung, die du selbst exportierst, liegt nur bei dir.",
+      "s4Title": "Hosting",
+      "s4Text": "Die App wird von {{host}} ausgeliefert. Beim Aufruf überträgt dein Browser technisch notwendige Daten wie IP-Adresse, Zeitpunkt und Browsertyp. Der Hosting-Anbieter speichert sie zur Sicherheit des Dienstes. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Der Anbieter kann Daten auch außerhalb der EU verarbeiten.",
+      "hostLink": "Datenschutzerklärung von {{host}}",
+      "s5Title": "Links zu anderen Seiten",
+      "s5Text": "Tippst du auf einen Link zu einer Firma oder Quelle, verlässt du SolarCheck. Dort gelten die Datenschutzregeln der jeweiligen Seite.",
+      "s6Title": "Deine Rechte",
+      "s6Text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Da wir keine Daten von dir speichern, können wir dir in der Regel nur bestätigen, dass nichts vorliegt. Schreib uns an {{email}}.\n\nDu kannst dich außerdem bei der portugiesischen Datenschutzbehörde beschweren: Comissão Nacional de Proteção de Dados (CNPD), www.cnpd.pt."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "intro": "Was SolarCheck kann, was nicht – und wofür niemand haftet.",
+      "s1Title": "Worum es geht",
+      "s1Text": "SolarCheck ist ein kostenloses Hilfsmittel, mit dem du Angebote für Solaranlagen in der Algarve vergleichen kannst. Du brauchst kein Konto. Mit der Nutzung akzeptierst du diese Bedingungen.",
+      "s2Title": "Schätzungen, keine Beratung",
+      "s2Text": "Alle Ergebnisse sind Schätzungen. Sie beruhen auf deinen Angaben und auf Durchschnittswerten für die Algarve. Ertrag, Ersparnis und Kosten können in Wirklichkeit abweichen.\n\nSolarCheck ist keine Rechts-, Steuer-, Finanz- oder technische Beratung. Verbindlich ist nur das schriftliche Angebot einer Firma, meist nach einer Besichtigung. Bitte bestätige wichtige Punkte beim Anbieter oder bei einer Fachperson.",
+      "s3Title": "Firmenpreise",
+      "s3Text": "Die Firmenpreise stammen aus Quellen, die die Firmen selbst veröffentlicht haben (Website, Preisliste, Beispielangebot). Jede Angabe nennt Quelle und Datum. Preise und Bedingungen können sich seitdem geändert haben.\n\nDie Preise sind keine Angebote des Betreibers dieser App. Einen Vertrag schließt du immer direkt mit der Firma.",
+      "s4Title": "Unabhängigkeit und Reihenfolge",
+      "s4Text": "Die Reihenfolge der Firmenpreise ergibt sich nur aus der Berechnung für deinen Haushalt (Gewinn nach 25 Jahren). Niemand kann sich eine bessere Platzierung kaufen. Firmen ohne veröffentlichte Preise stehen unter „Preis auf Anfrage“.",
+      "independent": "{{operator}} verkauft und installiert selbst keine Solaranlagen und erhält keine Provisionen oder Vermittlungsgebühren von den aufgeführten Firmen.",
+      "s5Title": "Marken",
+      "s5Text": "Firmen-, Produkt- und Markennamen gehören ihren Inhabern. Sie werden nur genannt, um Angebote zu beschreiben. Daraus folgt keine Verbindung zu diesen Firmen und keine Empfehlung durch sie.",
+      "s6Title": "Haftung",
+      "s6Text": "Wir prüfen die Inhalte sorgfältig, können aber nicht garantieren, dass alles vollständig, richtig und aktuell ist. Soweit gesetzlich zulässig, haften wir nicht für Entscheidungen, die du aufgrund der Ergebnisse triffst. Die Haftung für Vorsatz und grobe Fahrlässigkeit bleibt unberührt.",
+      "s7Title": "Anwendbares Recht und Beschwerden",
+      "s7Text": "Es gilt portugiesisches Recht. Fragen und Beschwerden richtest du an {{email}}."
+    },
+    "licenses": {
+      "title": "Open-Source-Lizenzen",
+      "intro": "SolarCheck nutzt freie Software. Danke an alle, die sie entwickeln.",
+      "fontTitle": "Schrift",
+      "fontText": "Die Überschriften nutzen „Bricolage Grotesque“ unter der SIL Open Font License 1.1. Die Schrift ist in der App enthalten und wird nicht von fremden Servern geladen."
+    }
   }
 }

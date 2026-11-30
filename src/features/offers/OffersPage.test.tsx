@@ -36,28 +36,25 @@ describe('Angebote', () => {
     expect(screen.queryByText(/Beispiel/)).not.toBeInTheDocument();
   });
 
-  it('erstes Angebot: Assistent mit Pflichtfeldern, Speichern führt zu den Kennzahlen', async () => {
+  it('erstes Angebot: ein kurzes Formular, Speichern führt zu den Kennzahlen', async () => {
     const user = userEvent.setup();
     render(<App />);
     await go('#/offers/new');
-    expect(screen.getByText('Schritt 1 von 5')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Neues Angebot' })).toBeInTheDocument();
+    // Kein mehrstufiger Assistent mehr; Datum und Details sind aufklappbar
+    expect(screen.queryByText(/Schritt 1 von/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Angebotsdatum')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
+    await user.click(screen.getByRole('button', { name: 'Angebot speichern' }));
     expect(screen.getByText('Bitte gib den Anbieter ein.')).toBeInTheDocument();
 
     await user.type(screen.getByRole('combobox', { name: 'Anbieter' }), 'Testsolar');
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
     await user.type(screen.getByRole('textbox', { name: 'Preis laut Angebot' }), '14800');
     await user.click(screen.getByRole('radio', { name: 'Kommt dazu' }));
     expect(screen.getByText(/18\.204\s€/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
-
     await user.type(screen.getByRole('textbox', { name: 'Leistung pro Modul' }), '450');
     await user.type(screen.getByRole('textbox', { name: 'Anzahl der Module' }), '12');
     expect(screen.getByText('5,40')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
-    await user.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(screen.getByRole('heading', { name: 'Alles richtig?' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Angebot speichern' }));
 
     const [saved] = useData.getState().offers;

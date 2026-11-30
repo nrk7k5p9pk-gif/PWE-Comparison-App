@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { PageProps } from '../../App';
 import { hrefFor } from '../../app/routes';
 import { Button } from '../../components/Button';
+import { BackLink as SharedBackLink } from '../../components/LinkList';
 import { Narrow, PageHeader } from '../../components/Page';
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from '../../components/icons';
 import { ALGARVE_INSTALLERS, BROKER_PLATFORMS, NATIONAL_PROVIDERS } from '../../data/installers';
@@ -55,6 +56,7 @@ function Overview() {
   ];
   return (
     <Narrow>
+      <MoreBackLink />
       <PageHeader title={t('knowledge.title')} description={t('knowledge.description')} />
       <motion.div
         variants={staggerContainer}
@@ -123,6 +125,11 @@ function AsOf({ withDisclaimer = true }: { withDisclaimer?: boolean }) {
       {withDisclaimer && <>. {t('knowledge.disclaimer')}</>}
     </p>
   );
+}
+
+function MoreBackLink() {
+  const { t } = useTranslation();
+  return <SharedBackLink href={hrefFor('more')} label={t('nav.more')} />;
 }
 
 function BackLink() {

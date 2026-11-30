@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NavItem } from '../app/navigation';
-import { MAIN_NAV, SETTINGS_NAV } from '../app/navigation';
+import { MAIN_NAV, navRouteFor } from '../app/navigation';
 import type { AppLocation, Route } from '../app/routes';
 import { hrefFor, navigationDirection } from '../app/routes';
 import { PAGE_SHIFT_PX, SPRING_UI, pageVariants } from '../lib/motion';
@@ -63,7 +63,7 @@ export function AppShell({ location, children }: AppShellProps) {
         id={SCROLL_AREA_ID}
         className="tablet:overflow-y-auto tablet:overscroll-contain print:!overflow-visible flex min-w-0 flex-1 flex-col"
       >
-        <PhoneHeader route={route} />
+        <PhoneHeader />
         <main
           id="main"
           tabIndex={-1}
@@ -135,7 +135,11 @@ function Sidebar({ route }: { route: Route }) {
         <ul className="flex flex-col gap-1">
           {MAIN_NAV.map((item) => (
             <li key={item.route}>
-              <SidebarLink item={item} active={route === item.route} collapsed={collapsed} />
+              <SidebarLink
+                item={item}
+                active={navRouteFor(route) === item.route}
+                collapsed={collapsed}
+              />
             </li>
           ))}
         </ul>
@@ -146,11 +150,6 @@ function Sidebar({ route }: { route: Route }) {
               {t('nav.privacyNote')}
             </p>
           )}
-          <SidebarLink
-            item={SETTINGS_NAV}
-            active={route === SETTINGS_NAV.route}
-            collapsed={collapsed}
-          />
         </div>
       </nav>
     </aside>
@@ -193,23 +192,12 @@ function SidebarLink({
   );
 }
 
-function PhoneHeader({ route }: { route: Route }) {
+function PhoneHeader() {
   const { t } = useTranslation();
-  const active = route === SETTINGS_NAV.route;
   return (
     <header className="print:hidden bg-canvas/80 tablet:hidden sticky top-0 z-20 flex items-center gap-2.5 pt-[env(safe-area-inset-top)] pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur-xl backdrop-saturate-150">
       <AppIcon className="size-8" />
       <span className="headline flex-1 truncate py-3 text-[19px] font-[650]">{t('app.name')}</span>
-      <a
-        href={hrefFor(SETTINGS_NAV.route)}
-        aria-current={active ? 'page' : undefined}
-        aria-label={t(SETTINGS_NAV.labelKey)}
-        className={`press grid size-11 place-items-center rounded-xl ${
-          active ? 'text-accent-strong' : 'text-ink-muted hover:text-ink'
-        }`}
-      >
-        <SETTINGS_NAV.Icon />
-      </a>
     </header>
   );
 }
@@ -223,7 +211,7 @@ function TabBar({ route }: { route: Route }) {
     >
       <ul className="isolate mx-auto flex max-w-xl rounded-[26px] bg-[color-mix(in_oklab,var(--sc-navy)_88%,transparent)] p-1.5 shadow-[0_18px_40px_-12px_rgb(6_20_42/0.55)] ring-1 ring-white/10 backdrop-blur-xl">
         {MAIN_NAV.map((item) => {
-          const active = route === item.route;
+          const active = navRouteFor(route) === item.route;
           return (
             <li key={item.route} className="min-w-0 flex-1">
               <a

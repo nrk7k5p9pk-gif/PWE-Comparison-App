@@ -27,12 +27,13 @@ import type {
   OfferWarranties,
 } from '../../data/types';
 import { SCOPE_ITEMS } from '../../data/types';
-import { formatNumber } from '../../lib/format';
+import { formatDate, formatNumber } from '../../lib/format';
 import { useData } from '../../store/data';
 import { Attachments } from './Attachments';
 import type { UpdateOffer } from './OfferFields';
 import {
   BatteryFields,
+  DateFields,
   FieldPair,
   InstallerFields,
   PriceFields,
@@ -147,6 +148,23 @@ function Details({ offer, update }: { offer: Offer; update: UpdateOffer }) {
 
   return (
     <>
+      <Disclosure
+        title={t('offer.datesTitle')}
+        summary={
+          offer.offerDate || offer.validUntil
+            ? [
+                offer.offerDate && formatDate(offer.offerDate, language),
+                offer.validUntil &&
+                  t('offer.validUntilSummary', { date: formatDate(offer.validUntil, language) }),
+              ]
+                .filter(Boolean)
+                .join(', ')
+            : t('offer.notYetEntered')
+        }
+      >
+        <DateFields offer={offer} update={update} />
+      </Disclosure>
+
       <Disclosure
         title={t('offer.paymentTitle')}
         summary={

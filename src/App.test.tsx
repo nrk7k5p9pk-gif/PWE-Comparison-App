@@ -34,15 +34,59 @@ describe('App-Hülle', () => {
     expect(n(screen.getByTestId('vat-example').textContent)).toContain('€18,204');
   });
 
-  it('hat Navigation für Seitenleiste und Tab-Leiste mit allen Hauptbereichen', () => {
+  it('hat Navigation für Seitenleiste und Tab-Leiste mit nur vier Hauptbereichen', () => {
     render(<App />);
     const navs = screen.getAllByRole('navigation', { name: 'Main navigation' });
     expect(navs).toHaveLength(2);
     for (const nav of navs) {
-      for (const name of ['Overview', 'Household', 'Offers', 'Compare', 'Knowledge']) {
-        expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
-      }
+      expect(
+        within(nav)
+          .getAllByRole('link')
+          .map((l) => l.textContent),
+      ).toEqual(['Home', 'Offers', 'Compare', 'More']);
     }
+  });
+
+  it('„Mehr“ führt zu Haushalt, Wissen, Einstellungen und allen Rechtsseiten', async () => {
+    render(<App />);
+    await navigate('#/more');
+    expect(screen.getByRole('heading', { level: 1, name: 'More' })).toBeVisible();
+    for (const [name, href] of [
+      ['Your household', '#/profile'],
+      ['Knowledge and help', '#/knowledge'],
+      ['Settings', '#/settings'],
+      ['Legal notice', '#/legal/imprint'],
+      ['Privacy policy', '#/legal/privacy'],
+      ['Terms of use', '#/legal/terms'],
+      ['Open-source licences', '#/legal/licenses'],
+    ]) {
+      expect(screen.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute(
+        'href',
+        href,
+      );
+    }
+    // Unterseiten von „Mehr“ markieren „Mehr“ in der Navigation
+    const navLink = (name: string) =>
+      screen
+        .getAllByRole('navigation', { name: 'Main navigation' })
+        .map((nav) => within(nav).getByRole('link', { name }));
+    await navigate('#/settings');
+    for (const link of navLink('More')) expect(link).toHaveAttribute('aria-current', 'page');
+    await navigate('#/profile');
+    for (const link of navLink('Home')) expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('zeigt die Rechtsseiten mit Hinweis, solange Betreiberdaten fehlen', async () => {
+    render(<App />);
+    await navigate('#/legal/imprint');
+    expect(screen.getByRole('heading', { level: 1, name: 'Legal notice' })).toBeVisible();
+    expect(screen.getByRole('note')).toHaveTextContent(/added before publication/);
+    await navigate('#/legal/privacy');
+    expect(screen.getByRole('heading', { name: 'In short' })).toBeVisible();
+    await navigate('#/legal/terms');
+    expect(screen.getByRole('heading', { name: 'Independence and ranking' })).toBeVisible();
+    await navigate('#/legal/licenses');
+    expect(screen.getByRole('link', { name: 'react' })).toBeInTheDocument();
   });
 
   it('wechselt die Seite über den Hash und markiert den aktiven Eintrag', async () => {

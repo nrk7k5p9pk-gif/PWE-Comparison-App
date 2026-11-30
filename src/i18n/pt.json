@@ -7,7 +7,7 @@
   },
   "nav": {
     "label": "Navegação principal",
-    "home": "Visão geral",
+    "home": "Início",
     "profile": "Casa",
     "offers": "Propostas",
     "compare": "Comparar",
@@ -16,12 +16,13 @@
     "collapseSidebar": "Recolher barra lateral",
     "expandSidebar": "Expandir barra lateral",
     "skipToContent": "Saltar para o conteúdo",
-    "privacyNote": "Os seus dados ficam neste dispositivo."
+    "privacyNote": "Os seus dados ficam neste dispositivo.",
+    "more": "Mais"
   },
   "common": {
     "comingSoon": "Em breve",
     "comingSoonText": "Esta secção está a ser construída e ficará disponível numa das próximas atualizações.",
-    "backHome": "Voltar à visão geral",
+    "backHome": "Voltar ao início",
     "optional": "Opcional",
     "infoAbout": "Explicação: {{label}}",
     "save": "Guardar",
@@ -34,7 +35,7 @@
   "home": {
     "stepsTitle": "Como funciona",
     "step1Title": "Descrever a casa",
-    "step1Text": "Consumo, preço da eletricidade e telhado – introduzidos uma vez.",
+    "step1Text": "Quatro perguntas curtas sobre consumo e telhado.",
     "step2Title": "Escolher propostas",
     "step2Text": "Escolha pacotes das empresas ou registe um orçamento que recebeu.",
     "step3Title": "Comparar",
@@ -69,7 +70,7 @@
   },
   "profile": {
     "title": "A sua casa",
-    "description": "Consumo, preço da eletricidade, telhado e planos – introduzidos uma vez e usados em todas as propostas.",
+    "description": "Quatro perguntas curtas. Aplicam-se a todas as propostas e são guardadas automaticamente.",
     "savedAutomatically": "Guardado automaticamente neste dispositivo",
     "usingDefaults": "Estes são valores típicos do Algarve. Substitua-os pelos seus – as alterações são guardadas automaticamente.",
     "consumptionTitle": "Consumo de eletricidade",
@@ -125,7 +126,17 @@
       "airConditioning": "Ar condicionado"
     },
     "summary": "Hoje paga cerca de {{cost}} por ano de eletricidade. Cerca de {{day}} são consumidos durante o dia e {{night}} ao fim do dia e à noite.",
-    "toOffers": "Ver preços das empresas"
+    "toOffers": "Ver preços das empresas",
+    "essentialsTitle": "O essencial",
+    "essentialsHint": "Estas quatro respostas chegam para um bom cálculo.",
+    "moreTitle": "Mais dados",
+    "moreHint": "Opcional. Os valores predefinidos servem para a maioria das casas no Algarve.",
+    "electricitySummary": "{{price}} por kWh, {{tariff}}",
+    "roofDetailsTitle": "Telhado em detalhe",
+    "plansNone": "Nenhum planeado",
+    "shadingNoneSummary": "Sem sombra",
+    "shadingLightSummary": "Alguma sombra",
+    "shadingHeavySummary": "Muita sombra"
   },
   "offers": {
     "title": "Propostas",
@@ -471,21 +482,6 @@
     "eurPerYear": "€/ano",
     "perYear": "/ano"
   },
-  "wizard": {
-    "stepOf": "Passo {{step}} de {{total}}",
-    "installerTitle": "De quem é a proposta?",
-    "installerText": "Nome da empresa e data – para distinguir as propostas mais tarde.",
-    "priceTitle": "Quanto custa o sistema?",
-    "priceText": "Introduza o preço tal como consta da proposta. O SolarCheck converte-o no preço final com IVA.",
-    "systemTitle": "Qual é o tamanho do sistema?",
-    "systemText": "A potência e o número de painéis constam da proposta, por exemplo «16 × 450 W».",
-    "batteryTitle": "Inclui bateria?",
-    "batteryText": "Uma bateria guarda a energia solar do dia para a noite.",
-    "reviewTitle": "Está tudo certo?",
-    "reviewText": "A seguir vê de imediato o que a proposta significa para a sua casa.",
-    "reviewHint": "Garantias, âmbito e componentes podem ser acrescentados depois em «Editar».",
-    "progress": "Progresso"
-  },
   "offer": {
     "newTitle": "Nova proposta",
     "newDescription": "Primeiro o essencial – os detalhes podem ser acrescentados a qualquer momento.",
@@ -610,7 +606,9 @@
     "warrantySummary_one": "Instalação {{count}} ano",
     "warrantySummary_other": "Instalação {{count}} anos",
     "draftRestored": "O seu rascunho por terminar foi recuperado.",
-    "draftDiscard": "Recomeçar"
+    "draftDiscard": "Recomeçar",
+    "datesTitle": "Data e validade",
+    "validUntilSummary": "válida até {{date}}"
   },
   "offerDetail": {
     "keyFigures": "Indicadores principais",
@@ -944,7 +942,7 @@
     "scaleTitle": "Preço por kWp dos pacotes comparado com o intervalo habitual do mercado",
     "scaleCorridor": "Intervalo habitual do mercado",
     "pricedTitle": "Pacotes com preço publicado",
-    "pricedText": "Ordenados pelo que trazem à sua casa em 25 anos. Toque em «Comparar» para pôr pacotes lado a lado, também com orçamentos que recebeu.",
+    "pricedText": "Ordenados pelo que trazem à sua casa em 25 anos. Toque em «Comparar» para pôr pacotes lado a lado, também com orçamentos que recebeu. Ninguém pode pagar por uma posição melhor.",
     "bestBadge": "O melhor para a sua casa",
     "fromPrice": "desde {{price}}",
     "basis": {
@@ -982,6 +980,82 @@
     "compareBar_other": "{{count}} propostas na comparação",
     "compareBarHint": "Escolha mais uma para comparar.",
     "compareAction": "Ver comparação",
-    "clearSelection": "Limpar seleção"
+    "clearSelection": "Limpar seleção",
+    "showAll": "Mostrar os {{count}} pacotes",
+    "requestShow": "Mostrar {{count}} empresas",
+    "termsLink": "Termos de utilização"
+  },
+  "more": {
+    "title": "Mais",
+    "profile": "A sua casa",
+    "profileHint": "Alterar consumo, telhado e planos",
+    "knowledge": "Informação e ajuda",
+    "knowledgeHint": "IVA, registo, apoios e perguntas aos instaladores",
+    "settings": "Definições",
+    "settingsHint": "Idioma, aspeto e cópia de segurança",
+    "legal": "Informação legal"
+  },
+  "legal": {
+    "asOf": "Atualizado em: {{date}}",
+    "operatorFallback": "o operador (ver informações legais)",
+    "hostFallback": "o fornecedor de alojamento",
+    "complaintsBook": "Livro de Reclamações",
+    "complaintsBookLink": "Abrir o Livro de Reclamações Eletrónico",
+    "imprint": {
+      "title": "Informações legais",
+      "intro": "Quem disponibiliza esta aplicação e como o contactar.",
+      "pending": "Os dados do operador serão completados antes da publicação.",
+      "name": "Operador",
+      "legalForm": "Forma jurídica",
+      "taxId": "NIF/NIPC",
+      "address": "Morada",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "website": "Website",
+      "contentTitle": "Conteúdos",
+      "contentText": "O SolarCheck é uma ferramenta gratuita para comparar propostas de sistemas solares no Algarve. Os preços das empresas vêm de fontes publicadas pelas próprias empresas. Cada preço indica a fonte e a data.\n\nOs operadores dos sites para onde remetemos são responsáveis pelos respetivos conteúdos."
+    },
+    "privacy": {
+      "title": "Política de privacidade",
+      "intro": "O que acontece aos seus dados. Em resumo: ficam consigo.",
+      "s1Title": "Em resumo",
+      "s1Text": "Tudo o que introduz no SolarCheck fica no seu dispositivo. Não temos servidores para os seus dados, nem contas, nem cookies, nem serviços de análise ou publicidade.",
+      "s2Title": "Responsável",
+      "s2Text": "Responsável por esta aplicação: {{operator}}\n\nContacto: {{email}}",
+      "s3Title": "O que fica guardado no seu dispositivo",
+      "s3Text": "A aplicação guarda os dados da sua casa, as suas propostas com anexos, rascunhos por terminar e as suas definições na memória do navegador (IndexedDB e localStorage). Isto é necessário para a aplicação funcionar e, por isso, não requer consentimento.\n\nPode apagar tudo eliminando os dados do site no navegador ou removendo a aplicação. Uma cópia de segurança que exporte fica apenas consigo.",
+      "s4Title": "Alojamento",
+      "s4Text": "A aplicação é disponibilizada por {{host}}. Ao abri-la, o seu navegador envia dados técnicos necessários, como o endereço IP, a hora e o tipo de navegador. O fornecedor de alojamento guarda estes dados para a segurança do serviço. A base legal é o nosso interesse legítimo num funcionamento seguro (art. 6.º, n.º 1, al. f) do RGPD). O fornecedor pode tratar dados também fora da UE.",
+      "hostLink": "Política de privacidade de {{host}}",
+      "s5Title": "Ligações para outros sites",
+      "s5Text": "Ao tocar numa ligação para uma empresa ou fonte, sai do SolarCheck. Aí aplicam-se as regras de privacidade desse site.",
+      "s6Title": "Os seus direitos",
+      "s6Text": "Tem direito de acesso, retificação, apagamento, limitação do tratamento e oposição. Como não guardamos dados seus, em regra só podemos confirmar que nada existe. Escreva para {{email}}.\n\nPode também apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), www.cnpd.pt."
+    },
+    "terms": {
+      "title": "Termos de utilização",
+      "intro": "O que o SolarCheck faz, o que não faz e pelo que ninguém responde.",
+      "s1Title": "Do que se trata",
+      "s1Text": "O SolarCheck é uma ferramenta gratuita para comparar propostas de sistemas solares no Algarve. Não precisa de conta. Ao utilizá-lo, aceita estes termos.",
+      "s2Title": "Estimativas, não aconselhamento",
+      "s2Text": "Todos os resultados são estimativas. Baseiam-se nos dados que introduz e em valores médios para o Algarve. A produção, a poupança e os custos reais podem ser diferentes.\n\nO SolarCheck não é aconselhamento jurídico, fiscal, financeiro ou técnico. Só é vinculativa a proposta escrita de uma empresa, normalmente após uma visita. Confirme os pontos importantes com a empresa ou com um profissional.",
+      "s3Title": "Preços das empresas",
+      "s3Text": "Os preços das empresas vêm de fontes publicadas pelas próprias empresas (website, tabela de preços, proposta de exemplo). Cada preço indica a fonte e a data. Os preços e as condições podem ter mudado desde então.\n\nEstes preços não são propostas do operador desta aplicação. Qualquer contrato é celebrado diretamente com a empresa.",
+      "s4Title": "Independência e ordenação",
+      "s4Text": "Os preços das empresas são ordenados apenas pelo cálculo para a sua casa (ganho ao fim de 25 anos). Ninguém pode pagar por uma posição melhor. As empresas sem preços publicados aparecem em «Preço sob consulta».",
+      "independent": "{{operator}} não vende nem instala sistemas solares e não recebe comissões nem taxas de angariação das empresas indicadas.",
+      "s5Title": "Marcas",
+      "s5Text": "Os nomes de empresas, produtos e marcas pertencem aos respetivos titulares. São referidos apenas para descrever propostas. Isto não implica qualquer ligação a estas empresas nem recomendação por parte delas.",
+      "s6Title": "Responsabilidade",
+      "s6Text": "Verificamos os conteúdos com cuidado, mas não podemos garantir que tudo esteja completo, correto e atualizado. Na medida permitida por lei, não respondemos por decisões tomadas com base nos resultados. Mantém-se a responsabilidade por dolo e culpa grave.",
+      "s7Title": "Lei aplicável e reclamações",
+      "s7Text": "Aplica-se a lei portuguesa. Envie perguntas e reclamações para {{email}}."
+    },
+    "licenses": {
+      "title": "Licenças de código aberto",
+      "intro": "O SolarCheck usa software livre. Obrigado a quem o desenvolve.",
+      "fontTitle": "Tipo de letra",
+      "fontText": "Os títulos usam «Bricolage Grotesque» sob a SIL Open Font License 1.1. O tipo de letra está incluído na aplicação e não é carregado de servidores de terceiros."
+    }
   }
 }
