@@ -1,6 +1,7 @@
 # SolarCheck Algarve – Projekt-Brief für Claude Code
 
 > Diese Datei liest Claude Code automatisch zu Beginn jeder Sitzung.
+> Übergabe-Zusammenfassung auf Englisch (für andere KIs/Entwickler): `HANDOVER.md`.
 > Fachwissen (Preise, Regeln, Anbieter, Quellen) steht in `docs/fachwissen-algarve.md`. **Lies diese Datei, bevor du Berechnungen, Texte oder Anbieterdaten anfasst.**
 
 ## 1. Ziel
@@ -250,7 +251,7 @@ docs/
 
 ### GitHub Pages (Vorschau)
 - Workflow `pages.yml`: bei Push auf `main` → `npm ci`, `npm test`, `npm run build` → Deploy via `actions/deploy-pages`.
-- `vite.config.ts`: `base` auf den Repo-Namen setzen (`/PWE-Comparison-App/`).
+- `vite.config.ts`: `base` kommt aus der Umgebungsvariable `BASE_PATH` (Standard `/PWE-Comparison-App/`; eigene Domain: Repository-Variable `BASE_PATH` = `/`, siehe `HANDOVER.md` Abschnitt 8).
 - Hash-Routing oder 404-Fallback, damit Unterseiten auf Pages funktionieren.
 
 ### iOS (unsignierte IPA)

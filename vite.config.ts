@@ -7,8 +7,15 @@ import pkg from './package.json' with { type: 'json' };
 import { introCss, introMarkup } from './src/brand/intro.ts';
 import { startupImageLinks } from './src/brand/startupImages.ts';
 
-// GitHub Pages liefert die App unter https://<user>.github.io/PWE-Comparison-App/ aus.
-const base = '/PWE-Comparison-App/';
+// Pfad, unter dem die App ausgeliefert wird. Standard: GitHub Pages unter
+// https://<user>.github.io/PWE-Comparison-App/. Eigene (Sub-)Domain wie https://solar.example.pt/:
+// BASE_PATH=/ setzen (in .github/workflows/pages.yml oder beim Hoster). Siehe HANDOVER.md.
+const base = normalizeBase(process.env.BASE_PATH || '/PWE-Comparison-App/');
+
+function normalizeBase(path: string): string {
+  const trimmed = path.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
 
 export default defineConfig({
   base,
