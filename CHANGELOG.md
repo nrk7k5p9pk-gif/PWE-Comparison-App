@@ -2,6 +2,24 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.12.0] – 2026-12-02 · Android-App
+
+### Neu
+
+- **Android-App:** Dieselbe App als installierbare Android-App (Capacitor 8, Android 16 / API 36).
+  GitHub baut sie über „Android-App bauen“: `SolarCheck-play.aab` für Google Play und
+  `SolarCheck.apk` zum Ausprobieren. Den Upload-Schlüssel erzeugt einmalig „Android-Schlüssel
+  erstellen“. Schritt-für-Schritt-Anleitung in `docs/ANDROID-VEROEFFENTLICHEN.md`.
+- **Store-Eintrag vorbereitet:** App-Symbol, Titelbild, vier Handy-Screenshots sowie Texte und
+  Antworten für die Play Console auf Englisch, Deutsch und Portugiesisch (`store/`).
+- **In der Android-App funktionieren:** Bericht drucken bzw. als PDF sichern, Datensicherung über
+  das Teilen-Menü, Anhänge mit einer passenden App öffnen, die Zurück-Taste führt innerhalb der
+  App zurück. Startbild und Icon im Sonnen-Design (auch als einfarbiges Icon für Android 13+).
+
+### Geändert
+
+- **Datenschutz:** Hinweis zur Android-App aus Google Play ergänzt (EN/DE/PT).
+
 ## [0.11.0] – 2026-12-02 · Kurze Einführung
 
 ### Neu

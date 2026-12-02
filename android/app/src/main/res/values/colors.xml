@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hintergrund von Startbild und Intro (gleich wie background_color im Web-Manifest). -->
+    <color name="splash_background">#06142a</color>
+    <color name="colorPrimary">#0a1f38</color>
+    <color name="colorPrimaryDark">#06142a</color>
+    <color name="colorAccent">#ffb347</color>
+</resources>

@@ -6,6 +6,7 @@ import { OffersIcon, PlusIcon, TrashIcon } from '../../components/icons';
 import { ACCEPTED_ATTACHMENTS, loadAttachment, storeAttachment } from '../../data/attachments';
 import type { Offer } from '../../data/types';
 import { formatNumber } from '../../lib/format';
+import { openBlob } from '../../lib/native';
 import type { UpdateOffer } from './OfferFields';
 
 /** Foto/PDF des Angebots anhängen – bleibt lokal im Gerät (CLAUDE.md 4.2). */
@@ -23,7 +24,8 @@ export function Attachments({ offer, update }: { offer: Offer; update: UpdateOff
   const open = async (id: string) => {
     const blob = await loadAttachment(id);
     if (!blob) return setError(true);
-    window.open(URL.createObjectURL(blob), '_blank', 'noopener');
+    const name = offer.attachments.find((a) => a.id === id)?.name ?? 'attachment';
+    await openBlob(blob, name).catch(() => setError(true));
   };
 
   return (

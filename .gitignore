@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Android-Upload-Schlüssel niemals einchecken (gehört in die GitHub-Secrets)
+*.jks
+*.keystore

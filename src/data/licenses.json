@@ -1,5 +1,23 @@
 [
   {
+    "name": "@capacitor/android",
+    "version": "8.6.3",
+    "license": "MIT",
+    "url": "https://github.com/ionic-team/capacitor"
+  },
+  {
+    "name": "@capacitor/core",
+    "version": "8.6.3",
+    "license": "MIT",
+    "url": "https://github.com/ionic-team/capacitor"
+  },
+  {
+    "name": "@capacitor/splash-screen",
+    "version": "8.0.2",
+    "license": "MIT",
+    "url": "https://github.com/ionic-team/capacitor-plugins"
+  },
+  {
     "name": "@fontsource-variable/bricolage-grotesque",
     "version": "5.3.0",
     "license": "OFL-1.1",
@@ -166,6 +184,18 @@
     "version": "14.7.0",
     "license": "MIT",
     "url": "https://github.com/motiondivision/motion"
+  },
+  {
+    "name": "playwright",
+    "version": "1.65.2",
+    "license": "Apache-2.0",
+    "url": "https://github.com/microsoft/playwright"
+  },
+  {
+    "name": "playwright-core",
+    "version": "1.65.2",
+    "license": "Apache-2.0",
+    "url": "https://github.com/microsoft/playwright"
   },
   {
     "name": "react",
