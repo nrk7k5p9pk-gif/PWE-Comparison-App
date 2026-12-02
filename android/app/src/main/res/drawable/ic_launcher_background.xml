@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kachel des App-Icons: Atlantik bei Nacht (gleiche Farben wie src/brand/geometry.ts). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#143a66" android:endColor="#081a30" />
+</shape>

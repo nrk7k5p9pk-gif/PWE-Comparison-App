@@ -19,7 +19,7 @@ Das Kernproblem: Angebote sind unterschiedlich aufgebaut (mit/ohne IVA, verschie
 1. **Web-App (PWA)** ist die Basis: React + Vite + TypeScript. Läuft im Browser, installierbar auf iPad/iPhone über „Zum Home-Bildschirm“, funktioniert offline.
 2. **Vorschau:** Jeder Push auf `main` deployt automatisch auf **GitHub Pages**. Der Nutzer testet dort auf iPad/Handy. Es gibt keinen lokalen Rechner im Workflow.
 3. **iOS-App:** Dieselbe Web-App wird mit **Capacitor** in eine native iOS-Hülle verpackt. Ein GitHub-Actions-Workflow auf einem **macOS-Runner** baut daraus eine **unsignierte `.ipa`**, die als Workflow-Artefakt heruntergeladen und per Sideloadly/SideStore (mit Apple-ID) auf das iPad geladen wird.
-4. Android ist später möglich (Capacitor), aber nicht Teil der ersten Phasen.
+4. **Android zuerst (seit v0.12.0, Wunsch des Auftraggebers):** Dieselbe Web-App in einer Capacitor-8-Hülle (`android/`, eingecheckt). Workflow `android.yml` (von Hand) baut `SolarCheck-play.aab` für Google Play und `SolarCheck.apk` zum Testen; signiert mit dem Upload-Schlüssel aus den Secrets `ANDROID_KEYSTORE_BASE64`/`ANDROID_KEYSTORE_PASSWORD` (einmalig erzeugt über `android-key.yml`). Ziel-API 36. Store-Texte, Bilder und Play-Console-Antworten in `store/`, Anleitung `docs/ANDROID-VEROEFFENTLICHEN.md`. Was die Android-WebView nicht kann (Drucken, Teilen, Anhänge öffnen, Zurück-Taste), läuft über `src/lib/native.ts` + `SolarCheckNativePlugin.java` – neue Funktionen mit Download/Teilen/Drucken immer darüber. iOS folgt danach.
 
 ## 3. Tech-Stack
 
@@ -254,7 +254,11 @@ docs/
   fachwissen-algarve.md
 .github/workflows/
   pages.yml      # Web-Vorschau auf GitHub Pages
-  ios.yml        # unsignierte IPA bauen
+  android.yml    # AAB (Play) + APK bauen
+  android-key.yml # Upload-Schlüssel einmalig erzeugen
+  ios.yml        # unsignierte IPA bauen (später)
+android/         # Capacitor-Android-Projekt
+store/           # Play-Store-Texte und -Bilder
 ```
 
 ## 7. Build & Deploy

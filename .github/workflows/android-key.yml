@@ -1,0 +1,48 @@
+# Einmalig: Upload-Schlüssel für Google Play erzeugen (Anleitung: docs/ANDROID-VEROEFFENTLICHEN.md).
+# Vorher das Secret ANDROID_KEYSTORE_PASSWORD anlegen. Der Schlüssel ist mit diesem Passwort
+# verschlüsselt und liegt nur 1 Tag zum Herunterladen bereit – danach sicher aufbewahren und das
+# Ergebnis in GitHub löschen.
+name: Android-Schlüssel erstellen (einmalig)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    name: Upload-Schlüssel erzeugen
+    runs-on: ubuntu-latest
+    env:
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+    steps:
+      - name: Passwort vorhanden?
+        run: |
+          if [ "${#KEY_PASSWORD}" -lt 12 ]; then
+            echo "::error::Zuerst das Secret ANDROID_KEYSTORE_PASSWORD anlegen (mindestens 12 Zeichen). Siehe docs/ANDROID-VEROEFFENTLICHEN.md."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Schlüssel erzeugen
+        run: |
+          mkdir out
+          keytool -genkeypair -noprompt -storetype PKCS12 -keystore out/solarcheck-upload.jks \
+            -alias upload -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass "$KEY_PASSWORD" -keypass "$KEY_PASSWORD" \
+            -dname "CN=SolarCheck Upload, C=PT"
+          base64 -w0 out/solarcheck-upload.jks > out/ANDROID_KEYSTORE_BASE64.txt
+          keytool -list -v -keystore out/solarcheck-upload.jks -storepass "$KEY_PASSWORD" \
+            | grep -E 'SHA1|SHA256' > out/fingerabdruck.txt
+
+      - name: Zum Herunterladen bereitstellen (1 Tag)
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-upload-schluessel
+          path: out/
+          retention-days: 1

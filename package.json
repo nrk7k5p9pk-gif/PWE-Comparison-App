@@ -1,7 +1,7 @@
 {
   "name": "solarcheck-algarve",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "type": "module",
   "engines": {
     "node": ">=22.13"
@@ -17,9 +17,14 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b",
     "brand": "node scripts/generate-brand-assets.ts",
-    "licenses": "node scripts/generate-licenses.ts"
+    "licenses": "node scripts/generate-licenses.ts",
+    "android:sync": "BASE_PATH=/ npm run build && cap sync android",
+    "android:assets": "node scripts/generate-android-assets.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "i18next": "^27.2.10",
     "idb-keyval": "^6.3.0",
@@ -32,6 +37,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",

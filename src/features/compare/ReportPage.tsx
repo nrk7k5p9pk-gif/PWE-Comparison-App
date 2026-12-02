@@ -8,6 +8,7 @@ import { useFlagText } from '../../components/flagText';
 import { ChevronLeftIcon } from '../../components/icons';
 import { KNOWLEDGE_DATE } from '../../data/knowledge';
 import { formatDate } from '../../lib/format';
+import { printPage } from '../../lib/native';
 import { useFormatters } from '../../lib/useFormatters';
 import { selectCompareOffers, useCalcSettings, useData } from '../../store/data';
 import { buildColumns, buildGroups, buildVerdict } from './compareModel';
@@ -45,7 +46,7 @@ export function ReportPage() {
           <ChevronLeftIcon className="size-4" />
           {t('compare.title')}
         </Button>
-        <Button onClick={() => window.print()} disabled={columns.length === 0}>
+        <Button onClick={() => void printPage()} disabled={columns.length === 0}>
           {t('report.print')}
         </Button>
       </div>

@@ -5,6 +5,7 @@ import { CheckIcon } from '../../components/icons';
 import { loadAttachment, putAttachment } from '../../data/attachments';
 import type { Backup, ParseError } from '../../data/backup';
 import { backupFileName, createBackup, dataUrlToBlob, parseBackup } from '../../data/backup';
+import { isNativeApp, shareNativeFile } from '../../lib/native';
 import { useData } from '../../store/data';
 
 type Status =
@@ -32,8 +33,11 @@ export function DataSection() {
       const file = new File([JSON.stringify(backup, null, 2)], backupFileName(), {
         type: 'application/json',
       });
-      // iPad/iPhone: Teilen-Menü („In Dateien sichern“, AirDrop …); sonst Download.
-      if (navigator.canShare?.({ files: [file] })) {
+      // Android-App: Teilen-Menü des Geräts. iPad/iPhone: Teilen-Menü („In Dateien sichern“,
+      // AirDrop …). Sonst Download.
+      if (isNativeApp()) {
+        await shareNativeFile(file);
+      } else if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: file.name }).catch(() => undefined);
       } else {
         const url = URL.createObjectURL(file);

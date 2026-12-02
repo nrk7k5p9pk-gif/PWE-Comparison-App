@@ -14,6 +14,7 @@ import { INSTALLER_SOURCES, KNOWLEDGE_DATE, TOPICS } from '../../data/knowledge'
 import { LOCALES } from '../../i18n/languages';
 import { formatDate } from '../../lib/format';
 import { staggerContainer, staggerItem } from '../../lib/motion';
+import { printPage } from '../../lib/native';
 import { useFormatters } from '../../lib/useFormatters';
 
 interface Section {
@@ -282,7 +283,7 @@ function Questions() {
             {copied && <CheckIcon className="size-4" strokeWidth={2.4} />}
             {copied ? t('knowledge.questions.copied') : t('knowledge.questions.copy')}
           </Button>
-          <Button variant="tertiary" chevron={false} onClick={() => window.print()}>
+          <Button variant="tertiary" chevron={false} onClick={() => void printPage()}>
             {t('knowledge.questions.print')}
           </Button>
         </motion.div>
