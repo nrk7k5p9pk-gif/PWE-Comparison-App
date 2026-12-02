@@ -5,6 +5,7 @@ import { PAGES } from './app/pages';
 import { useApplyPreferences, useReducedMotion } from './app/usePreferences';
 import { useLocation } from './app/useRoute';
 import { AppShell } from './components/AppShell';
+import { Onboarding } from './features/onboarding/Onboarding';
 import { Narrow } from './components/Page';
 import { SkeletonRows } from './components/Skeleton';
 import { EASE_IOS, DURATION } from './lib/motion';
@@ -30,6 +31,7 @@ export function App() {
           <Page params={location.params} />
         </Suspense>
       </AppShell>
+      <Onboarding />
     </MotionConfig>
   );
 }

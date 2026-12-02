@@ -1100,5 +1100,28 @@
       "fontTitle": "Tipo de letra",
       "fontText": "Os títulos usam «Bricolage Grotesque» sob a SIL Open Font License 1.1. O tipo de letra está incluído na aplicação e não é carregado de servidores de terceiros."
     }
+  },
+  "onboarding": {
+    "label": "Introdução rápida, {{current}} de {{total}}",
+    "next": "Seguinte",
+    "skip": "Saltar",
+    "start": "Descrever a casa",
+    "later": "Mais tarde",
+    "goTo": "Passo {{step}}",
+    "household": {
+      "title": "Fale-nos da sua casa",
+      "text": "Quatro perguntas sobre consumo de eletricidade e telhado. A aplicação calcula o resto por si.",
+      "hint": "Demora cerca de um minuto"
+    },
+    "choose": {
+      "title": "Escolha propostas",
+      "text": "Toque em «Comparar» nos preços das empresas. Se recebeu uma proposta, registe-a em «As minhas propostas»."
+    },
+    "result": {
+      "title": "Veja o que compensa",
+      "text": "A comparação mostra a melhor proposta com preço, retorno e ganho – e aquilo a que deve estar atento."
+    },
+    "reopen": "Introdução rápida",
+    "reopenHint": "Como comparar propostas em três passos"
   }
 }

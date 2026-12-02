@@ -42,6 +42,40 @@ export function ListLink({
   );
 }
 
+/** Wie `ListLink`, aber als Knopf (öffnet etwas auf derselben Seite). */
+export function ListButton({
+  onClick,
+  title,
+  summary,
+  Icon,
+}: {
+  onClick: () => void;
+  title: string;
+  summary?: ReactNode;
+  Icon?: ComponentType<SVGProps<SVGSVGElement>>;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group hover:bg-surface-muted/50 flex min-h-16 w-full items-center gap-4 px-5 py-4 text-left"
+    >
+      {Icon && (
+        <span className="bg-surface-muted text-accent-strong grid size-10 shrink-0 place-items-center rounded-[12px]">
+          <Icon className="size-[22px]" />
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[17px] font-semibold">{title}</span>
+        {summary && (
+          <span className="text-ink-muted mt-0.5 block text-[14.5px] leading-snug">{summary}</span>
+        )}
+      </span>
+      <ChevronRightIcon className="text-ink-muted ease-ios size-5 shrink-0 transition-transform duration-(--duration-base) group-hover:translate-x-0.5" />
+    </button>
+  );
+}
+
 /** „Zurück“-Link über dem Seitentitel. */
 export function BackLink({ href, label }: { href: string; label: string }) {
   return (

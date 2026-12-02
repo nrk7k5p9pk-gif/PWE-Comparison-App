@@ -130,6 +130,7 @@ Beispiele (Schwellen aus dem Fachwissen, editierbar):
 - Ampelfarben nur für Bewertungen; Dark Mode
 - iPad-first-Layout mit Seitenleiste, auf dem Handy Tab-Leiste unten
 - **So einfach wie möglich (Kundenwunsch seit v0.8.0):** Navigation mit nur vier Punkten (Start, Angebote, Vergleich, Mehr). Haushalt zeigt nur das Wichtigste (Verbrauch, Tagesanteil, Dachrichtung, Meeresnähe), alles andere aufklappbar. Neue Angebote über **ein** kurzes Formular (Firma, Preis, IVA, Module, Speicher), Details aufklappbar – kein mehrstufiger Assistent. Lange Listen zeigen erst das Wichtigste (z. B. drei Firmenpakete) und den Rest auf Wunsch. Neue Funktionen dürfen den ersten Blick nicht voller machen.
+- **Kurze Einführung (seit v0.11.0):** Beim ersten Start nach dem Intro ein Dialog mit drei Schritten (Haushalt beschreiben, Angebote auswählen, Ergebnis lesen) – `src/features/onboarding/Onboarding.tsx`, Merker `onboardingSeen` in den Einstellungen, über „Mehr → Kurze Einführung“ wieder aufrufbar. Kurz halten: höchstens drei Schritte, je ein Satz.
 - Jede Fachzahl hat ein ⓘ mit Erklärung in einfacher Sprache
 - Barrierefreiheit: Kontraste WCAG AA, Labels für Screenreader, Safe Areas (Notch) beachten
 - Zahlenformat nach Sprache (z. B. `17.000 €` auf Deutsch, `€17,000` auf Englisch)

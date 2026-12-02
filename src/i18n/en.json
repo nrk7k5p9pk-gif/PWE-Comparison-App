@@ -1100,5 +1100,28 @@
       "fontTitle": "Font",
       "fontText": "Headings use “Bricolage Grotesque” under the SIL Open Font License 1.1. The font is included in the app and is not loaded from third-party servers."
     }
+  },
+  "onboarding": {
+    "label": "Quick intro, {{current}} of {{total}}",
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Describe your household",
+    "later": "Later",
+    "goTo": "Step {{step}}",
+    "household": {
+      "title": "Tell us about your home",
+      "text": "Four questions about electricity use and your roof. The app works out everything else for you.",
+      "hint": "Takes about a minute"
+    },
+    "choose": {
+      "title": "Pick offers",
+      "text": "Tap “Compare” on the installer prices. If you received a quote yourself, add it under “My offers”."
+    },
+    "result": {
+      "title": "See what pays off",
+      "text": "The comparison shows the best offer with price, payback and profit – and what to watch out for."
+    },
+    "reopen": "Quick intro",
+    "reopenHint": "How to compare offers in three steps"
   }
 }

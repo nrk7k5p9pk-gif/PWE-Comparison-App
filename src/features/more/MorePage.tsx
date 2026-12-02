@@ -10,14 +10,17 @@ import {
   ScaleIcon,
   SettingsIcon,
   ShieldIcon,
+  SunIcon,
 } from '../../components/icons';
-import { LIST_SURFACE, ListLink } from '../../components/LinkList';
+import { LIST_SURFACE, ListButton, ListLink } from '../../components/LinkList';
+import { useSettings } from '../../store/settings';
 import { Narrow, PageHeader } from '../../components/Page';
 import { staggerContainer, staggerItem } from '../../lib/motion';
 
 /** „Mehr“: alles, was man nicht bei jedem Besuch braucht – an einem Ort. */
 export function MorePage() {
   const { t } = useTranslation();
+  const setOnboardingSeen = useSettings((s) => s.setOnboardingSeen);
   const general = [
     {
       href: hrefFor('profile'),
@@ -59,6 +62,14 @@ export function MorePage() {
               <ListLink {...item} />
             </li>
           ))}
+          <li>
+            <ListButton
+              onClick={() => setOnboardingSeen(false)}
+              title={t('onboarding.reopen')}
+              summary={t('onboarding.reopenHint')}
+              Icon={SunIcon}
+            />
+          </li>
         </motion.ul>
         <motion.section variants={staggerItem} aria-labelledby="legal-title">
           <h2 id="legal-title" className="headline mb-3 px-1 text-[22px] font-[650]">
