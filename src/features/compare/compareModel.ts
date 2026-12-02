@@ -5,6 +5,16 @@ import type { HouseholdProfile, Offer } from '../../data/types';
 import type { Better, OfferAnalysis, RedFlag, ScoreResult } from '../../engine';
 import { bestIndices } from '../../engine';
 
+/** Zeilen, die der Vergleich zuerst zeigt – der Rest unter „Alle Kennzahlen“. */
+export const KEY_ROWS: readonly string[] = [
+  'score',
+  'flags',
+  'gross',
+  'kwp',
+  'payback',
+  'profit25',
+];
+
 export interface CompareColumn {
   offer: Offer;
   analysis: OfferAnalysis | null;

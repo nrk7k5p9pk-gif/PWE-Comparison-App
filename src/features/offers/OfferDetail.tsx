@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useToast } from '../../store/toast';
 import { hrefFor, navigate } from '../../app/routes';
 import { Button } from '../../components/Button';
 import { FormSection } from '../../components/Form';
@@ -359,6 +360,7 @@ function Actions({ offer, canCompare }: { offer: Offer; canCompare: boolean }) {
             onClick={() => {
               for (const a of offer.attachments) void deleteAttachment(a.id);
               deleteOffer(offer.id);
+              useToast.getState().show(t('offer.deletedToast'));
               navigate('offers', 'mine');
             }}
             className="press bg-coral inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold text-white"

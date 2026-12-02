@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NavItem } from '../app/navigation';
 import { MAIN_NAV, navRouteFor } from '../app/navigation';
+import { ToastHost } from './Toast';
 import type { AppLocation, Route } from '../app/routes';
 import { hrefFor, navigationDirection } from '../app/routes';
 import { PAGE_SHIFT_PX, SPRING_UI, pageVariants } from '../lib/motion';
@@ -87,6 +88,7 @@ export function AppShell({ location, children }: AppShellProps) {
         </main>
       </div>
       <TabBar route={route} />
+      <ToastHost />
     </div>
   );
 }

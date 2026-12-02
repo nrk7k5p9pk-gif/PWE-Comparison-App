@@ -56,6 +56,8 @@ describe('Angebote', () => {
     await user.type(screen.getByRole('textbox', { name: 'Anzahl der Module' }), '12');
     expect(screen.getByText('5,40')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Angebot speichern' }));
+    // Kurze Bestätigung über der Tab-Leiste
+    expect(screen.getByText('Angebot gespeichert')).toBeInTheDocument();
 
     const [saved] = useData.getState().offers;
     expect(saved).toMatchObject({ installer: 'Testsolar', price: 14800, vatMode: 'excluded' });

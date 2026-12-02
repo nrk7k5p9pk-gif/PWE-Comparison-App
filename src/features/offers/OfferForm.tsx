@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useToast } from '../../store/toast';
 import { DraftNotice } from './DraftNotice';
 import type { OfferDraft } from './draft';
 import { clearDraft, useDraftAutosave } from './draft';
@@ -72,6 +73,7 @@ export function OfferForm({
     }
     clearDraft(draftKey);
     saveOffer({ ...offer, installer: offer.installer.trim() });
+    useToast.getState().show(t('offer.savedToast'));
     navigate('offers', offer.id);
   };
 
