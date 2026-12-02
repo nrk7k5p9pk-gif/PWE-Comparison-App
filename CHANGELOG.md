@@ -2,6 +2,15 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.11.0] – 2026-12-02 · Kurze Einführung
+
+### Neu
+
+- **Kurze Einführung beim ersten Start:** Nach der Sonnen-Animation erklären drei kurze Schritte,
+  wie man vergleicht: Haushalt beschreiben, Angebote auswählen („Vergleichen“ antippen), Ergebnis
+  lesen. Am Ende führt „Haushalt beschreiben“ direkt los; „Überspringen“ oder Escape schließt.
+  Erscheint nur einmal und lässt sich unter „Mehr → Kurze Einführung“ jederzeit wieder öffnen.
+
 ## [0.10.0] – 2026-12-02 · Vergleich fürs Handy
 
 ### Geändert

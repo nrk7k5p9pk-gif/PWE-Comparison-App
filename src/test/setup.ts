@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { MotionGlobalConfig } from 'motion/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import { preloadPages } from '../app/pages';
+import { useSettings } from '../store/settings';
 
 // Animationen in Tests sofort abschließen.
 MotionGlobalConfig.skipAnimations = true;
@@ -45,6 +46,11 @@ if (!('ResizeObserver' in window)) {
 
 // jsdom implementiert scrollTo nicht.
 window.scrollTo = () => undefined;
+
+// Die kurze Einführung würde sonst in jedem App-Test erscheinen; eigene Tests schalten sie ein.
+beforeEach(() => {
+  useSettings.setState({ onboardingSeen: true });
+});
 
 afterEach(() => {
   cleanup();

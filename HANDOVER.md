@@ -2,7 +2,7 @@
 
 This file explains the project so that another AI assistant (ChatGPT, Cursor, Copilot, Gemini …) or a human developer can take it over and continue. Read it first. Then read the documents listed in section 2.
 
-Status: **v0.10.0, 30 Nov 2026.** About 270 automated tests pass, and lint, format and build are clean.
+Status: **v0.11.0, 30 Nov 2026.** About 270 automated tests pass, and lint, format and build are clean.
 
 ---
 

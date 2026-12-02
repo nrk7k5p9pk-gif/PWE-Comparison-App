@@ -14,11 +14,14 @@ interface SettingsState {
   reduceMotion: boolean;
   /** Experten-Modus: alle Annahmen, Formeln und Detailkennzahlen sichtbar und editierbar. */
   expertMode: boolean;
+  /** Kurze Einführung beim ersten Start schon gesehen (oder übersprungen). */
+  onboardingSeen: boolean;
   setLanguage: (language: LanguagePreference) => void;
   setTheme: (theme: ThemePreference) => void;
   toggleSidebar: () => void;
   setReduceMotion: (reduceMotion: boolean) => void;
   setExpertMode: (expertMode: boolean) => void;
+  setOnboardingSeen: (onboardingSeen: boolean) => void;
 }
 
 /** Schlüssel im lokalen Speicher – auch vom Inline-Skript in index.html gelesen (Theme ohne Flackern). */
@@ -36,22 +39,32 @@ export const useSettings = create<SettingsState>()(
       sidebarCollapsed: false,
       reduceMotion: false,
       expertMode: false,
+      onboardingSeen: false,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setReduceMotion: (reduceMotion) => set({ reduceMotion }),
       setExpertMode: (expertMode) => set({ expertMode }),
+      setOnboardingSeen: (onboardingSeen) => set({ onboardingSeen }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ language, theme, sidebarCollapsed, reduceMotion, expertMode }) => ({
+      partialize: ({
         language,
         theme,
         sidebarCollapsed,
         reduceMotion,
         expertMode,
+        onboardingSeen,
+      }) => ({
+        language,
+        theme,
+        sidebarCollapsed,
+        reduceMotion,
+        expertMode,
+        onboardingSeen,
       }),
     },
   ),

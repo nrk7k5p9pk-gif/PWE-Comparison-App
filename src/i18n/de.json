@@ -1100,5 +1100,28 @@
       "fontTitle": "Schrift",
       "fontText": "Die Überschriften nutzen „Bricolage Grotesque“ unter der SIL Open Font License 1.1. Die Schrift ist in der App enthalten und wird nicht von fremden Servern geladen."
     }
+  },
+  "onboarding": {
+    "label": "Kurze Einführung, {{current}} von {{total}}",
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "start": "Haushalt beschreiben",
+    "later": "Später",
+    "goTo": "Schritt {{step}}",
+    "household": {
+      "title": "Erzähl kurz von deinem Haus",
+      "text": "Vier Fragen zu Stromverbrauch und Dach. Damit rechnet die App alles für dich aus.",
+      "hint": "Dauert etwa eine Minute"
+    },
+    "choose": {
+      "title": "Wähle Angebote aus",
+      "text": "Tippe bei den Firmenpreisen auf „Vergleichen“. Hast du selbst ein Angebot bekommen, trag es unter „Meine Angebote“ ein."
+    },
+    "result": {
+      "title": "Sieh, was sich lohnt",
+      "text": "Der Vergleich zeigt das beste Angebot mit Preis, Amortisation und Gewinn – und worauf du achten solltest."
+    },
+    "reopen": "Kurze Einführung",
+    "reopenHint": "So vergleichst du Angebote in drei Schritten"
   }
 }
