@@ -2,6 +2,21 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.9.0] – 2026-12-02 · Firmen und Preise auf einen Blick
+
+### Geändert
+
+- **Firmenname zuerst:** Jede Paketzeile beginnt mit dem Namen der Firma und einem runden
+  Kürzel in eigener Farbe (keine echten Logos). Sichtbar sind nur Preis, Größe und
+  Amortisation; Module, Wechselrichter, Garantie, Preis pro kWp und Website unter „Details“.
+- **Filter und Sortierung:** Über der Liste „Alle“, je Firma, „Passt zu meinem Haus“ (und „Mit
+  Speicher“, sobald es solche Pakete gibt); sortieren nach Gewinn, Preis oder Amortisation.
+  „Am besten für deinen Haushalt“ bleibt immer beim Paket mit dem höchsten Gewinn.
+- **Bedarf kompakt:** „Was dein Haus braucht“ ist jetzt eine Zeile (etwa 4,4 kWp, üblicher
+  Preis); Erklärung und Preisskala unter „Mehr dazu“. Die Pakete stehen dadurch auf dem Handy
+  deutlich weiter oben.
+- Firmen mit „Preis auf Anfrage“ zeigen ebenfalls ein Kürzel.
+
 ## [0.8.0] – 2026-11-30 · Einfacher und rechtlich vorbereitet
 
 ### Geändert (einfacher)
