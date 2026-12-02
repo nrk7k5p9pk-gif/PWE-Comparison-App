@@ -182,7 +182,21 @@
     "today": "Today",
     "yearShort": "Yr {{year}}",
     "afterYears": "After {{year}} years",
-    "groupRating": "Rating"
+    "groupRating": "Rating",
+    "allRows": "All figures ({{count}} more)",
+    "fewerRows": "Essentials only",
+    "chartsTitle": "Charts",
+    "showCharts": "Show charts",
+    "hideCharts": "Hide charts",
+    "figurePrice": "Price incl. VAT",
+    "figurePayback": "Pays back in",
+    "figureNever": "over 25 years",
+    "figureProfit": "Profit after 25 years",
+    "why": "Why",
+    "whyWithHints_one": "Why, and {{count}} warning",
+    "whyWithHints_other": "Why, and {{count}} warnings",
+    "whyLess": "Less",
+    "cardTabs": "Choose offer"
   },
   "knowledge": {
     "title": "Knowledge and help",
@@ -608,7 +622,9 @@
     "draftRestored": "Your unfinished draft is back.",
     "draftDiscard": "Start over",
     "datesTitle": "Date and validity",
-    "validUntilSummary": "valid until {{date}}"
+    "validUntilSummary": "valid until {{date}}",
+    "savedToast": "Offer saved",
+    "deletedToast": "Offer deleted"
   },
   "offerDetail": {
     "keyFigures": "Key figures",
@@ -932,7 +948,7 @@
     "tabMarket": "Installer prices",
     "tabsLabel": "Offers",
     "title": "Installer prices",
-    "description": "Published guide prices from providers that install in the Algarve – worked out for your household. The real price is only fixed after a site visit.",
+    "description": "Published installer prices, worked out for your household.",
     "needTitle": "What your home needs",
     "needPriceLabel": "Usual price for that size, incl. VAT",
     "needBatteryLabel": "A battery adds about",
@@ -964,7 +980,7 @@
     "farmTitle": "For farms",
     "farmText": "Farmers can currently get a grant from IFAP: 80 % of fixed reference amounts for panels and batteries, up to €50,000 per farm, while the budget lasts. Only some producers qualify.",
     "farmLink": "Solar for farms",
-    "disclaimer": "Guide prices from public sources, checked on {{date}}. Not a recommendation and not complete. Prices, campaigns and conditions change – please confirm with the provider.",
+    "disclaimer": "Guide prices from public sources, checked on {{date}}. Not a recommendation and not complete. The real price is only fixed after a site visit; prices, campaigns and conditions change – please confirm with the provider.",
     "notesTitle": "Notes and sources",
     "addToCompare": "Compare",
     "inCompare": "In comparison",

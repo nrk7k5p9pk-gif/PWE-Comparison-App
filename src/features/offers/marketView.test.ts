@@ -5,6 +5,7 @@ import {
   NO_FILTER,
   fitsHome,
   isFiltered,
+  offerProvider,
   providerInitials,
   providersOf,
   viewPackages,
@@ -93,5 +94,22 @@ describe('Firmenpreise filtern und sortieren', () => {
     expect(providerInitials('Goldenergy')).toBe('G');
     expect(providerInitials('sotysolar')).toBe('S');
     expect(packageSizeKwp(pkg('goldenergy-kit-10-paineis'))).toBeCloseTo(4.5);
+  });
+});
+
+describe('offerProvider', () => {
+  it('erkennt Firmenpakete an der festen Id und eigene Angebote am Namen', () => {
+    expect(
+      offerProvider({ id: 'market-edp-kit-energia-solar-edp-6-paineis', installer: 'egal' }),
+    ).toMatchObject({ name: 'EDP', initials: 'EDP', tone: 1, kwp: 2.7 });
+    expect(offerProvider({ id: 'x', installer: 'Goldenergy Angebot' })).toMatchObject({
+      name: 'Goldenergy',
+      tone: 0,
+      kwp: null,
+    });
+    expect(offerProvider({ id: 'x', installer: 'Sol Algarve' })).toMatchObject({
+      initials: 'S',
+      tone: 3,
+    });
   });
 });

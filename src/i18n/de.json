@@ -182,7 +182,21 @@
     "today": "Heute",
     "yearShort": "J. {{year}}",
     "afterYears": "Nach {{year}} Jahren",
-    "groupRating": "Bewertung"
+    "groupRating": "Bewertung",
+    "allRows": "Alle Kennzahlen ({{count}} weitere)",
+    "fewerRows": "Nur das Wichtigste",
+    "chartsTitle": "Diagramme",
+    "showCharts": "Diagramme zeigen",
+    "hideCharts": "Diagramme ausblenden",
+    "figurePrice": "Preis inkl. IVA",
+    "figurePayback": "Amortisiert in",
+    "figureNever": "über 25 Jahre",
+    "figureProfit": "Gewinn nach 25 Jahren",
+    "why": "Begründung",
+    "whyWithHints_one": "Begründung und {{count}} Hinweis",
+    "whyWithHints_other": "Begründung und {{count}} Hinweise",
+    "whyLess": "Weniger",
+    "cardTabs": "Angebot wählen"
   },
   "knowledge": {
     "title": "Wissen und Hilfe",
@@ -608,7 +622,9 @@
     "draftRestored": "Dein angefangener Entwurf ist wieder da.",
     "draftDiscard": "Neu beginnen",
     "datesTitle": "Datum und Gültigkeit",
-    "validUntilSummary": "gültig bis {{date}}"
+    "validUntilSummary": "gültig bis {{date}}",
+    "savedToast": "Angebot gespeichert",
+    "deletedToast": "Angebot gelöscht"
   },
   "offerDetail": {
     "keyFigures": "Wichtigste Kennzahlen",
@@ -932,7 +948,7 @@
     "tabMarket": "Firmenpreise",
     "tabsLabel": "Angebote",
     "title": "Firmenpreise",
-    "description": "Veröffentlichte Richtpreise von Anbietern, die in der Algarve installieren – für deinen Haushalt durchgerechnet. Der echte Preis steht erst nach der Besichtigung fest.",
+    "description": "Veröffentlichte Preise der Firmen, für deinen Haushalt durchgerechnet.",
     "needTitle": "Was dein Haus braucht",
     "needPriceLabel": "Üblicher Preis für diese Größe, inkl. IVA",
     "needBatteryLabel": "Ein Speicher kostet zusätzlich etwa",
@@ -964,7 +980,7 @@
     "farmTitle": "Für landwirtschaftliche Betriebe",
     "farmText": "Landwirte bekommen derzeit einen Zuschuss vom IFAP: 80 % fester Referenzbeträge für Module und Speicher, bis 50.000 € pro Betrieb, solange das Budget reicht. Berechtigt sind nur bestimmte Erzeuger.",
     "farmLink": "Solar für Landwirtschaft",
-    "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
+    "disclaimer": "Richtpreise aus öffentlichen Quellen, geprüft am {{date}}. Keine Empfehlung und nicht vollständig. Der echte Preis steht erst nach der Besichtigung fest; Preise, Aktionen und Bedingungen ändern sich – bitte beim Anbieter bestätigen.",
     "notesTitle": "Hinweise und Quellen",
     "addToCompare": "Vergleichen",
     "inCompare": "Im Vergleich",

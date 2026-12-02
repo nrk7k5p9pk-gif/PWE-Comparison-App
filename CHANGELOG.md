@@ -2,6 +2,23 @@
 
 Alle wichtigen Änderungen an SolarCheck Algarve. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.10.0] – 2026-12-02 · Vergleich fürs Handy
+
+### Geändert
+
+- **Vergleich kürzer:** Oben steht der Gewinner mit drei Zahlen (Preis inkl. IVA, Amortisation,
+  Gewinn nach 25 Jahren) und einem Satz. Begründung und Hinweise zu den anderen Angeboten öffnet
+  „Begründung und N Hinweise“.
+- **Nur das Wichtigste nebeneinander:** Bewertung, Hinweise, Preis, Größe, Amortisation und Gewinn;
+  alle weiteren Kennzahlen mit „Alle Kennzahlen“. Diagramme sind zugeklappt und laden erst beim
+  Öffnen.
+- **Handy:** Über den Wischkarten stehen Reiter mit Firmenkürzel und Namen (z. B. „EDP, 2,7 kWp“)
+  statt kleiner Punkte; Antippen springt zur Karte, beim Wischen wandert der Reiter mit. Die
+  Auswahl „Im Vergleich“ scrollt seitlich statt drei Zeilen zu belegen.
+- **Bestätigungen:** „Angebot gespeichert“ bzw. „Angebot gelöscht“ erscheint kurz über der
+  Tab-Leiste.
+- Kürzere Beschreibung bei den Firmenpreisen; der Hinweis zur Besichtigung steht im Kleingedruckten.
+
 ## [0.9.0] – 2026-12-02 · Firmen und Preise auf einen Blick
 
 ### Geändert

@@ -1,6 +1,6 @@
 import type { ProviderTone } from '../../components/ProviderMark';
 import type { MarketPackage } from '../../data/marketOffers';
-import { MARKET_PACKAGES, isExactPackage } from '../../data/marketOffers';
+import { MARKET_PACKAGES, isExactPackage, packageSizeKwp } from '../../data/marketOffers';
 
 /** Ein Paket mit den Werten, die für den eigenen Haushalt gerechnet wurden. */
 export interface Evaluated {
@@ -106,3 +106,24 @@ export const SCALE_DOT: Record<ProviderTone, string> = {
   2: 'bg-white',
   3: 'bg-white/50',
 };
+
+/** Firma eines Angebots für Kürzel und Farbe – Firmenpakete über ihre feste Id, sonst der Name. */
+export function offerProvider(offer: { id: string; installer: string }): {
+  name: string;
+  /** Firmenpaket: Größe in kWp (für kurze, eindeutige Reiter). */
+  kwp: number | null;
+  initials: string;
+  tone: ProviderTone;
+} {
+  const pkg = MARKET_PACKAGES.find((p) => `market-${p.id}` === offer.id);
+  const known = MARKET_PROVIDERS.find((name) =>
+    offer.installer.toLowerCase().startsWith(name.toLowerCase()),
+  );
+  const name = pkg?.provider ?? known ?? (offer.installer.trim() || '?');
+  return {
+    name,
+    kwp: pkg ? packageSizeKwp(pkg) : null,
+    initials: providerInitials(name),
+    tone: providerTone(name),
+  };
+}

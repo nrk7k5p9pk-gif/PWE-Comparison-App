@@ -78,6 +78,8 @@ Schnell-Erfassung (Pflichtfelder) und Detail-Erfassung (aufklappbar):
 - Diagramme: kumulierter Cashflow über 25 Jahre (Linie pro Angebot), Kosten pro kWp (Balken)
 - **Gesamtbewertung 0–100** aus gewichteten Kategorien: Preis/Leistung, Wirtschaftlichkeit, Komponentenqualität, Garantien, Leistungsumfang, Passung zum Haushalt. Gewichte im Experten-Modus einstellbar.
 - Klartext-Fazit: „Angebot B ist am wirtschaftlichsten, weil … Achtung bei Angebot A: …“
+- **Kurz zuerst (seit v0.10.0):** Gewinner-Fläche mit drei Zahlen (Preis inkl. IVA, Amortisation, Gewinn nach 25 Jahren) und einem Satz; Begründung und Hinweise zu anderen Angeboten unter „Begründung und N Hinweise“. Tabelle/Karten zeigen erst `KEY_ROWS` (`compareModel.ts`), „Alle Kennzahlen“ auf Wunsch; Diagramme zugeklappt (werden erst beim Öffnen geladen). Handy: Reiter mit Firmenkürzel und Name über den Wischkarten statt Punkten.
+- Kurze Bestätigungen („Angebot gespeichert/gelöscht“) über `useToast` (`src/store/toast.ts`), angezeigt von `ToastHost` in der App-Hülle.
 
 ### 4.5 Warnsignale (Red Flags) – Regeln in `src/engine/redFlags.ts`
 Beispiele (Schwellen aus dem Fachwissen, editierbar):

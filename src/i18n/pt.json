@@ -182,7 +182,21 @@
     "today": "Hoje",
     "yearShort": "Ano {{year}}",
     "afterYears": "Ao fim de {{year}} anos",
-    "groupRating": "Avaliação"
+    "groupRating": "Avaliação",
+    "allRows": "Todos os valores (mais {{count}})",
+    "fewerRows": "Só o essencial",
+    "chartsTitle": "Gráficos",
+    "showCharts": "Mostrar gráficos",
+    "hideCharts": "Ocultar gráficos",
+    "figurePrice": "Preço com IVA",
+    "figurePayback": "Retorno em",
+    "figureNever": "mais de 25 anos",
+    "figureProfit": "Ganho ao fim de 25 anos",
+    "why": "Porquê",
+    "whyWithHints_one": "Porquê e {{count}} alerta",
+    "whyWithHints_other": "Porquê e {{count}} alertas",
+    "whyLess": "Menos",
+    "cardTabs": "Escolher proposta"
   },
   "knowledge": {
     "title": "Guia e ajuda",
@@ -608,7 +622,9 @@
     "draftRestored": "O seu rascunho por terminar foi recuperado.",
     "draftDiscard": "Recomeçar",
     "datesTitle": "Data e validade",
-    "validUntilSummary": "válida até {{date}}"
+    "validUntilSummary": "válida até {{date}}",
+    "savedToast": "Proposta guardada",
+    "deletedToast": "Proposta eliminada"
   },
   "offerDetail": {
     "keyFigures": "Indicadores principais",
@@ -932,7 +948,7 @@
     "tabMarket": "Preços das empresas",
     "tabsLabel": "Propostas",
     "title": "Preços das empresas",
-    "description": "Preços de referência publicados por empresas que instalam no Algarve – calculados para a sua casa. O preço real só fica definido depois da visita técnica.",
+    "description": "Preços publicados pelas empresas, calculados para a sua casa.",
     "needTitle": "O que a sua casa precisa",
     "needPriceLabel": "Preço habitual para esta potência, com IVA",
     "needBatteryLabel": "Uma bateria acrescenta cerca de",
@@ -964,7 +980,7 @@
     "farmTitle": "Para explorações agrícolas",
     "farmText": "Os agricultores podem neste momento obter um apoio do IFAP: 80 % de valores de referência fixos para painéis e baterias, até 50 000 € por exploração, enquanto houver dotação. Só alguns produtores são elegíveis.",
     "farmLink": "Energia solar na agricultura",
-    "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. Preços, campanhas e condições mudam – confirme com a empresa.",
+    "disclaimer": "Preços de referência de fontes públicas, verificados em {{date}}. Não é uma recomendação nem uma lista completa. O preço real só fica definido depois da visita técnica; preços, campanhas e condições mudam – confirme com a empresa.",
     "notesTitle": "Notas e fontes",
     "addToCompare": "Comparar",
     "inCompare": "Na comparação",
