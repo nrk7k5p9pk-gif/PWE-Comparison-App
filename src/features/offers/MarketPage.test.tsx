@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../../App';
@@ -97,5 +97,55 @@ describe('Marktpreise', () => {
       'aria-current',
       'page',
     );
+  });
+
+  it('Firmenname groß, Bedarf kompakt, Details auf Wunsch', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await go('#/offers');
+    // Bedarf als kurze Zeile, Details zugeklappt
+    expect(screen.getByRole('heading', { name: 'Was dein Haus braucht' })).toBeInTheDocument();
+    const more = screen.getByRole('button', { name: /Mehr dazu/ });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/Üblicher Preis inkl\. IVA:/)).not.toBeInTheDocument();
+    await user.click(more);
+    expect(screen.getByText(/Üblicher Preis inkl\. IVA:/)).toBeInTheDocument();
+
+    // Firma als Überschrift jeder Zeile
+    const list = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(list.slice(0, 3).every((name) => name === 'Goldenergy' || name === 'EDP')).toBe(true);
+
+    // Details eines Pakets aufklappen
+    const toggle = screen.getAllByRole('button', { name: /^Details zu .* zeigen$/ })[0];
+    if (!toggle) throw new Error('kein Details-Knopf');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Preisangabe')).toBeInTheDocument();
+  });
+
+  it('filtert nach Firma und sortiert nach Preis', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await go('#/offers');
+    const filters = screen.getByRole('group', { name: 'Pakete filtern' });
+    await user.click(within(filters).getByRole('button', { name: 'EDP' }));
+    expect(screen.getByText('2 Pakete')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'EDP',
+      'EDP',
+    ]);
+
+    await user.click(within(filters).getByRole('button', { name: 'Alle' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Sortieren' }), 'price');
+    // Günstigstes Paket mit genauer Größe zuerst: Goldenergy Kit 2 painéis (1.800 €)
+    expect(screen.getAllByText(/1\.800\s€/).length).toBeGreaterThan(0);
+    const firstRow = screen.getAllByRole('article')[0];
+    if (!firstRow) throw new Error('keine Zeile');
+    expect(within(firstRow).getByText('Kit 2 painéis')).toBeInTheDocument();
+
+    // „Passt zu meinem Haus“ und „Mit Speicher“
+    await user.click(within(filters).getByRole('button', { name: 'Passt zu meinem Haus' }));
+    expect(screen.getByText(/^\d+ Pakete?$/)).toBeInTheDocument();
+    expect(within(filters).queryByRole('button', { name: 'Mit Speicher' })).not.toBeInTheDocument();
   });
 });

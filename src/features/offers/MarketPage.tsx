@@ -7,6 +7,7 @@ import { Button } from '../../components/Button';
 import { Disclosure } from '../../components/Form';
 import { Narrow, PageHeader } from '../../components/Page';
 import { CheckIcon, ChevronRightIcon, PlusIcon } from '../../components/icons';
+import { ProviderMark } from '../../components/ProviderMark';
 import { evaluateOffer } from '../../data/evaluate';
 import type { MarketPackage } from '../../data/marketOffers';
 import {
@@ -26,18 +27,20 @@ import { BATTERY_ADDON_PRICE_CORRIDOR_EUR, MARKET_PRICE_CORRIDOR_EUR_PER_KWP } f
 import { formatCurrency, formatDate, formatInputNumber, formatNumber } from '../../lib/format';
 import { DURATION, EASE_IOS, SPRING_UI, staggerContainer, staggerItem } from '../../lib/motion';
 import { MAX_COMPARE, selectCompareOffers, useCalcSettings, useData } from '../../store/data';
+import type { Evaluated, MarketFilter, MarketSort } from './marketView';
+import {
+  MARKET_PROVIDERS,
+  NO_FILTER,
+  SCALE_DOT,
+  isFiltered,
+  providerInitials,
+  providerTone,
+  viewPackages,
+} from './marketView';
 import { OffersTabs } from './OffersTabs';
 
 const SURFACE =
   'bg-surface divide-line divide-y overflow-hidden rounded-[22px] shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06]';
-
-interface Evaluated {
-  pkg: MarketPackage;
-  kwp: number | null;
-  perKwp: number | null;
-  paybackYears: number | null;
-  profit25: number | null;
-}
 
 /**
  * Marktübersicht (CLAUDE.md 4.8): veröffentlichte Richtpreise, für den eigenen Haushalt durchgerechnet.
@@ -85,14 +88,21 @@ export function MarketPage() {
     [profile, settings],
   );
 
-  const exact = evaluated
-    .filter((e) => isExactPackage(e.pkg))
-    .sort((a, b) => (b.profit25 ?? -Infinity) - (a.profit25 ?? -Infinity));
-  const fromPrices = evaluated.filter((e) => !isExactPackage(e.pkg));
+  const home = { needKwp, annualConsumptionKwh: profile.annualConsumptionKwh };
+  const byProfit = viewPackages(evaluated, NO_FILTER, 'profit', home);
+  const exact = byProfit.filter((e) => isExactPackage(e.pkg));
+  // „Am besten für dein Haus“ bleibt beim Paket mit dem höchsten Gewinn – egal wie sortiert wird
   const bestId = exact[0]?.profit25 !== null ? exact[0]?.pkg.id : undefined;
+
+  const [filter, setFilter] = useState<MarketFilter>(NO_FILTER);
+  const [sort, setSort] = useState<MarketSort>('profit');
+  const [needOpen, setNeedOpen] = useState(false);
   // Übersichtlich: erst die besten drei, der Rest auf Wunsch. Ausgewählte bleiben immer sichtbar.
   const [showAll, setShowAll] = useState(false);
-  const allPackages = [...exact, ...fromPrices];
+  const allPackages = viewPackages(evaluated, filter, sort, home);
+  const hasBatteryChoice =
+    MARKET_PACKAGES.some((p) => p.batteryKwh > 0) &&
+    MARKET_PACKAGES.some((p) => p.batteryKwh === 0);
 
   const chosen = new Set(offers.filter(isMarketOffer).map((o) => o.id));
   const comparedCount = selectCompareOffers(offers, compareIds).length;
@@ -116,9 +126,10 @@ export function MarketPage() {
   const eur = (n: number) => formatCurrency(n, language);
   const corridor = MARKET_PRICE_CORRIDOR_EUR_PER_KWP;
 
-  const visible = showAll
-    ? allPackages
-    : allPackages.filter((e, i) => i < TOP_COUNT || chosen.has(marketOfferId(e.pkg)));
+  const visible =
+    showAll || isFiltered(filter)
+      ? allPackages
+      : allPackages.filter((e, i) => i < TOP_COUNT || chosen.has(marketOfferId(e.pkg)));
   const hidden = allPackages.length - visible.length;
 
   return (
@@ -132,49 +143,49 @@ export function MarketPage() {
         animate="show"
         className="flex flex-col gap-9"
       >
-        {/* Signatur dieser Seite: der eigene Bedarf und wo die Pakete preislich liegen */}
+        {/* Signatur dieser Seite: der eigene Bedarf – kurz, Details auf Wunsch */}
         <motion.section
           variants={staggerItem}
           aria-labelledby="need-title"
-          className="bg-navy grain relative isolate overflow-hidden rounded-[24px] p-6 text-white shadow-[var(--shadow-lift)] @3xl:p-8"
+          className="bg-navy grain relative isolate overflow-hidden rounded-[24px] px-5 py-5 text-white shadow-[var(--shadow-lift)] @3xl:px-7"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 -right-24 -z-10 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.28),transparent)]"
+            className="pointer-events-none absolute -top-32 -right-24 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.28),transparent)]"
           />
-          <h2 id="need-title" className="headline text-[24px] font-[650]">
-            {t('market.needTitle')}
-          </h2>
-          <p className="mt-3 text-[16px] leading-relaxed text-white/85">
-            {t('market.needSize', {
-              kwh: formatNumber(profile.annualConsumptionKwh, language),
-            })}
-          </p>
-          <p className="headline mt-2 text-[44px] leading-none font-[650] tabular-nums">
-            {formatInputNumber(needKwp, language, 1)}
-            <span className="ml-2 text-[20px] font-[560] text-white/70">kWp</span>
-          </p>
-          <dl className="mt-6 grid gap-4 @md:grid-cols-2">
-            <div>
-              <dt className="text-[13.5px] text-white/70">{t('market.needPriceLabel')}</dt>
-              <dd className="mt-0.5 text-[18px] font-semibold tabular-nums">
-                {`${eur(needKwp * corridor.min)} – ${eur(needKwp * corridor.max)}`}
-              </dd>
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+            <div className="min-w-0">
+              <h2 id="need-title" className="text-[14px] font-medium text-white/75">
+                {t('market.needTitle')}
+              </h2>
+              <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span className="headline text-[32px] leading-none font-[650] tabular-nums">
+                  {formatInputNumber(needKwp, language, 1)}
+                  <span className="ml-1.5 text-[17px] font-[560] text-white/70">kWp</span>
+                </span>
+                <span className="text-[15.5px] font-semibold tabular-nums">
+                  {t('market.needPriceShort', {
+                    min: eur(needKwp * corridor.min),
+                    max: eur(needKwp * corridor.max),
+                  })}
+                </span>
+              </p>
             </div>
-            <div>
-              <dt className="text-[13.5px] text-white/70">{t('market.needBatteryLabel')}</dt>
-              <dd className="mt-0.5 text-[18px] font-semibold tabular-nums">
-                {`+ ${eur(BATTERY_ADDON_PRICE_CORRIDOR_EUR.min)} – ${eur(BATTERY_ADDON_PRICE_CORRIDOR_EUR.max)}`}
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-5 max-w-[60ch] text-[14.5px] leading-relaxed text-white/75">
-            {t('market.needHint', {
-              feedIn: formatCurrency(profile.feedInTariffEurPerKwh, language, 2),
-            })}
-          </p>
+            <button
+              type="button"
+              aria-expanded={needOpen}
+              aria-controls="need-details"
+              onClick={() => setNeedOpen((v) => !v)}
+              className="press inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/12 px-4 text-[14.5px] font-semibold ring-1 ring-white/30"
+            >
+              {needOpen ? t('market.needLess') : t('market.needMore')}
+              <ChevronRightIcon
+                className={`ease-ios size-4 transition-transform duration-(--duration-base) ${needOpen ? '-rotate-90' : 'rotate-90'}`}
+              />
+            </button>
+          </div>
           {!profileSet && (
-            <p className="mt-4 text-[14.5px] text-white/85">
+            <p className="mt-3 text-[14.5px] text-white/85">
               {t('market.profileHint')}{' '}
               <a
                 href={hrefFor('profile')}
@@ -184,7 +195,45 @@ export function MarketPage() {
               </a>
             </p>
           )}
-          <PriceScale items={exact} />
+          <AnimatePresence initial={false}>
+            {needOpen && (
+              <motion.div
+                id="need-details"
+                key="need-details"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: DURATION.base, ease: EASE_IOS }}
+              >
+                <p className="mt-4 text-[15px] leading-relaxed text-white/85">
+                  {t('market.needSizeFull', {
+                    kwh: formatNumber(profile.annualConsumptionKwh, language),
+                    kwp: formatInputNumber(needKwp, language, 1),
+                  })}
+                </p>
+                <dl className="mt-4 grid gap-4 @md:grid-cols-2">
+                  <div>
+                    <dt className="text-[13.5px] text-white/70">{t('market.needPriceLabel')}</dt>
+                    <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">
+                      {`${eur(needKwp * corridor.min)} – ${eur(needKwp * corridor.max)}`}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13.5px] text-white/70">{t('market.needBatteryLabel')}</dt>
+                    <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">
+                      {`+ ${eur(BATTERY_ADDON_PRICE_CORRIDOR_EUR.min)} – ${eur(BATTERY_ADDON_PRICE_CORRIDOR_EUR.max)}`}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-4 max-w-[60ch] text-[14.5px] leading-relaxed text-white/75">
+                  {t('market.needHint', {
+                    feedIn: formatCurrency(profile.feedInTariffEurPerKwh, language, 2),
+                  })}
+                </p>
+                <PriceScale items={exact} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.section>
 
         <motion.section variants={staggerItem} aria-labelledby="priced-title">
@@ -194,31 +243,53 @@ export function MarketPage() {
           <p className="text-ink-muted mb-4 text-[15px] leading-relaxed">
             {t('market.pricedText')}
           </p>
-          <ul className={SURFACE}>
-            {visible.map((e) => (
-              <li key={e.pkg.id}>
-                <PackageRow
-                  item={e}
-                  best={e.pkg.id === bestId}
-                  chosen={chosen.has(marketOfferId(e.pkg))}
-                  ready={hydrated}
-                  onToggle={toggleCompare}
-                />
-              </li>
-            ))}
-            {hidden > 0 && (
-              <li>
-                <button
-                  type="button"
-                  onClick={() => setShowAll(true)}
-                  className="text-accent-strong hover:bg-surface-muted/50 flex min-h-14 w-full items-center justify-center gap-1.5 px-5 py-3 text-[15.5px] font-semibold"
-                >
-                  {t('market.showAll', { count: allPackages.length })}
-                  <ChevronRightIcon className="size-4 rotate-90" />
-                </button>
-              </li>
-            )}
-          </ul>
+          <FilterBar
+            filter={filter}
+            onFilter={(f) => setFilter(f)}
+            sort={sort}
+            onSort={setSort}
+            count={allPackages.length}
+            showBattery={hasBatteryChoice}
+          />
+          {allPackages.length === 0 ? (
+            <div className="bg-surface rounded-[22px] px-5 py-8 text-center shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.06]">
+              <p className="text-[16px] font-semibold">{t('market.noMatch')}</p>
+              <Button
+                variant="tertiary"
+                chevron={false}
+                onClick={() => setFilter(NO_FILTER)}
+                className="mt-1"
+              >
+                {t('market.resetFilter')}
+              </Button>
+            </div>
+          ) : (
+            <ul className={SURFACE}>
+              {visible.map((e) => (
+                <li key={e.pkg.id}>
+                  <PackageRow
+                    item={e}
+                    best={e.pkg.id === bestId}
+                    chosen={chosen.has(marketOfferId(e.pkg))}
+                    ready={hydrated}
+                    onToggle={toggleCompare}
+                  />
+                </li>
+              ))}
+              {hidden > 0 && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setShowAll(true)}
+                    className="text-accent-strong hover:bg-surface-muted/50 flex min-h-14 w-full items-center justify-center gap-1.5 px-5 py-3 text-[15.5px] font-semibold"
+                  >
+                    {t('market.showAll', { count: allPackages.length })}
+                    <ChevronRightIcon className="size-4 rotate-90" />
+                  </button>
+                </li>
+              )}
+            </ul>
+          )}
           <SourceNotes />
         </motion.section>
 
@@ -251,6 +322,7 @@ export function MarketPage() {
                       rel="noopener noreferrer"
                       className="group hover:bg-surface-muted/50 flex items-center gap-3 px-5 py-4"
                     >
+                      <ProviderMark initials={providerInitials(p.name)} tone={3} />
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold">{p.name}</span>
                         <span className="text-ink-muted block text-[14px] leading-snug">
@@ -357,32 +429,43 @@ function PackageRow({
 }) {
   const { t } = useTranslation();
   const language = useLanguage();
+  const [open, setOpen] = useState(false);
+  const detailsId = `pkg-${item.pkg.id}`;
   const { pkg, kwp, perKwp, paybackYears } = item;
   const exact = isExactPackage(pkg);
   const eur = (n: number) => formatCurrency(n, language);
 
-  const facts: string[] = [];
-  if (kwp !== null) {
-    facts.push(`${formatInputNumber(kwp, language, 2)} kWp`);
-    facts.push(t('market.panels', { count: pkg.panels.min, watt: pkg.panelW }));
-  } else {
-    facts.push(t('market.panelsRange', { min: pkg.panels.min, max: pkg.panels.max }));
-  }
-  if (pkg.forConsumptionKwh)
-    facts.push(
-      t('market.forConsumption', {
-        min: formatNumber(pkg.forConsumptionKwh.min, language),
-        max: formatNumber(pkg.forConsumptionKwh.max, language),
-      }),
-    );
-  if (pkg.inverter?.topology === 'micro') facts.push(t('market.microInverters'));
-  else if (pkg.inverter?.brand)
-    facts.push(t('market.inverterBrand', { brand: pkg.inverter.brand }));
+  // Kurz sichtbar: Größe bzw. Verbrauchsbereich. Alles andere in den Details.
+  const size =
+    kwp !== null
+      ? `${formatInputNumber(kwp, language, 2)} kWp`
+      : pkg.forConsumptionKwh
+        ? t('market.forConsumption', {
+            min: formatNumber(pkg.forConsumptionKwh.min, language),
+            max: formatNumber(pkg.forConsumptionKwh.max, language),
+          })
+        : t('market.panelsRange', { min: pkg.panels.min, max: pkg.panels.max });
+
+  const details: [string, string][] = [];
+  details.push([
+    t('market.detailModules'),
+    kwp !== null && pkg.panelW !== null
+      ? t('market.panels', { count: pkg.panels.min, watt: pkg.panelW })
+      : t('market.panelsRange', { min: pkg.panels.min, max: pkg.panels.max }),
+  ]);
+  if (pkg.inverter?.topology === 'micro')
+    details.push([t('market.detailInverter'), t('market.microInverters')]);
+  else if (pkg.inverter?.brand) details.push([t('market.detailInverter'), pkg.inverter.brand]);
   if (pkg.warranties.inverterYears)
-    facts.push(t('market.inverterWarranty', { years: pkg.warranties.inverterYears }));
+    details.push([
+      t('market.detailInverterWarranty'),
+      t('market.years', { count: pkg.warranties.inverterYears }),
+    ]);
+  if (perKwp !== null) details.push([t('metrics.pricePerKwp'), eur(perKwp)]);
+  details.push([t('market.detailPriceBasis'), t(`market.basis.${pkg.basis}`)]);
 
   return (
-    <article className="relative px-5 py-5">
+    <article className="relative px-5 py-4">
       {best && (
         <motion.div
           aria-hidden="true"
@@ -392,83 +475,219 @@ function PackageRow({
           className="pointer-events-none absolute -top-16 -left-10 size-56 rounded-full bg-[radial-gradient(closest-side,rgb(255_179_71/0.25),transparent)]"
         />
       )}
-      <div className="relative grid grid-cols-1 gap-x-4 gap-y-2 @md:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="min-w-0">
-          <p className="text-ink-muted text-[13.5px] font-medium">{pkg.provider}</p>
-          <h3 className="text-[17px] leading-snug font-semibold">{pkg.name}</h3>
-          {best && (
-            <span className="bg-accent-soft text-accent-ink mt-1.5 inline-flex rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
-              {t('market.bestBadge')}
-            </span>
-          )}
-        </div>
-        <div className="@md:max-w-[22ch] @md:text-right">
-          <p className="headline text-[24px] leading-tight font-[650] tabular-nums">
-            {pkg.basis === 'from'
-              ? t('market.fromPrice', { price: eur(pkg.priceGrossEur) })
-              : eur(pkg.priceGrossEur)}
-          </p>
-          <p className="text-ink-muted text-[12.5px] leading-snug">
-            {t(`market.basis.${pkg.basis}`)}
-            {pkg.vatIncluded === null && (
-              <span className="text-coral-ink block font-medium">{t('market.vatUnknown')}</span>
-            )}
-          </p>
-        </div>
-      </div>
-
-      <p className="text-ink-muted relative mt-2 text-[14px] leading-relaxed tabular-nums">
-        {facts.join(', ')}
-      </p>
-
-      {exact && (
-        <dl className="relative mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[14.5px]">
-          {perKwp !== null && (
-            <div className="flex gap-1.5">
-              <dt className="text-ink-muted">{t('metrics.pricePerKwp')}</dt>
-              <dd className="font-semibold tabular-nums">{eur(perKwp)}</dd>
+      <div className="relative flex gap-3.5">
+        <ProviderMark initials={providerInitials(pkg.provider)} tone={providerTone(pkg.provider)} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="text-[17px] leading-snug font-semibold">{pkg.provider}</h3>
+              <p className="text-ink-muted text-[14.5px] leading-snug">
+                <span>{pkg.name}</span>
+                <span className="tabular-nums">{`, ${size}`}</span>
+              </p>
             </div>
-          )}
-          <div className="flex gap-1.5">
-            <dt className="text-ink-muted">{t('market.paybackLabel')}</dt>
-            <dd className="font-semibold tabular-nums">
-              {paybackYears !== null
-                ? t('market.paybackYears', { years: formatInputNumber(paybackYears, language, 1) })
-                : t('market.paybackNever')}
-            </dd>
+            <div className="shrink-0 text-right">
+              <p className="headline text-[22px] leading-tight font-[650] tabular-nums">
+                {pkg.basis === 'from'
+                  ? t('market.fromPrice', { price: eur(pkg.priceGrossEur) })
+                  : eur(pkg.priceGrossEur)}
+              </p>
+              <p className="text-ink-muted text-[12.5px] leading-snug">
+                {t(`market.basisShort.${pkg.basis}`)}
+              </p>
+            </div>
           </div>
-        </dl>
-      )}
 
-      <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {exact && (
-          <button
-            type="button"
-            aria-pressed={chosen}
-            disabled={!ready}
-            aria-label={t(chosen ? 'market.removeFromCompare' : 'market.addNamed', {
-              name: `${pkg.provider} ${pkg.name}`,
-            })}
-            onClick={() => onToggle(pkg)}
-            className={`press inline-flex min-h-11 disabled:opacity-45 items-center gap-2 rounded-full px-4 text-[15px] font-semibold ${
-              chosen
-                ? 'bg-sun text-[#0b1b2f] shadow-[0_8px_20px_-10px_rgb(255_179_71/0.9)]'
-                : 'bg-surface-muted text-ink hover:bg-sun/25'
-            }`}
-          >
-            {chosen ? (
-              <CheckIcon className="size-[18px]" strokeWidth={2.4} />
-            ) : (
-              <PlusIcon className="size-[18px]" strokeWidth={2.2} />
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {best && (
+              <span className="bg-accent-soft text-accent-ink rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
+                {t('market.bestBadge')}
+              </span>
             )}
-            {chosen ? t('market.inCompare') : t('market.addToCompare')}
-          </button>
-        )}
-        <Button variant="tertiary" href={pkg.requestUrl} target="_blank" rel="noopener noreferrer">
-          {t('market.website')}
-        </Button>
+            {exact && (
+              <span className="bg-surface-muted rounded-full px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">
+                {paybackYears !== null
+                  ? t('market.paybackChip', { years: formatInputNumber(paybackYears, language, 1) })
+                  : t('market.paybackNeverChip')}
+              </span>
+            )}
+            {pkg.vatIncluded === null && (
+              <span className="text-coral-ink bg-coral/10 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold">
+                {t('market.vatUnknown')}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+            {exact && (
+              <button
+                type="button"
+                aria-pressed={chosen}
+                disabled={!ready}
+                aria-label={t(chosen ? 'market.removeFromCompare' : 'market.addNamed', {
+                  name: `${pkg.provider} ${pkg.name}`,
+                })}
+                onClick={() => onToggle(pkg)}
+                className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold disabled:opacity-45 ${
+                  chosen
+                    ? 'bg-sun text-[#0b1b2f] shadow-[0_8px_20px_-10px_rgb(255_179_71/0.9)]'
+                    : 'bg-surface-muted text-ink hover:bg-sun/25'
+                }`}
+              >
+                {chosen ? (
+                  <CheckIcon className="size-[18px]" strokeWidth={2.4} />
+                ) : (
+                  <PlusIcon className="size-[18px]" strokeWidth={2.2} />
+                )}
+                {chosen ? t('market.inCompare') : t('market.addToCompare')}
+              </button>
+            )}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={detailsId}
+              aria-label={t(open ? 'market.hideDetailsFor' : 'market.showDetailsFor', {
+                name: `${pkg.provider} ${pkg.name}`,
+              })}
+              onClick={() => setOpen((v) => !v)}
+              className="text-accent-strong hover:bg-surface-muted/60 inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[15px] font-semibold"
+            >
+              {t('market.details')}
+              <ChevronRightIcon
+                className={`ease-ios size-4 transition-transform duration-(--duration-base) ${open ? '-rotate-90' : 'rotate-90'}`}
+              />
+            </button>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                id={detailsId}
+                key="details"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: DURATION.base, ease: EASE_IOS }}
+                className="bg-surface-muted/60 mt-2 rounded-[16px] px-4 py-3"
+              >
+                <dl className="divide-line divide-y text-[14.5px]">
+                  {details.map(([label, value]) => (
+                    <div key={label} className="flex justify-between gap-4 py-2">
+                      <dt className="text-ink-muted">{label}</dt>
+                      <dd className="text-right font-medium whitespace-nowrap tabular-nums">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <Button
+                  variant="tertiary"
+                  href={pkg.requestUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1"
+                >
+                  {t('market.websiteOf', { provider: pkg.provider })}
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </article>
+  );
+}
+
+/** Firmen-Filter, Schnellfilter und Sortierung über der Paketliste. */
+function FilterBar({
+  filter,
+  onFilter,
+  sort,
+  onSort,
+  count,
+  showBattery,
+}: {
+  filter: MarketFilter;
+  onFilter: (f: MarketFilter) => void;
+  sort: MarketSort;
+  onSort: (s: MarketSort) => void;
+  count: number;
+  showBattery: boolean;
+}) {
+  const { t } = useTranslation();
+  const chip = (pressed: boolean) =>
+    `press inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold whitespace-nowrap transition-colors duration-(--duration-fast) ${
+      pressed
+        ? 'bg-sun text-[#0b1b2f]'
+        : 'bg-surface text-ink shadow-[var(--shadow-card)] hover:bg-sun/20 dark:ring-1 dark:ring-white/[0.08]'
+    }`;
+  return (
+    <div className="mb-4">
+      <div
+        role="group"
+        aria-label={t('market.filterLabel')}
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] [scrollbar-width:none] @3xl:mx-0 @3xl:flex-wrap @3xl:px-0 @3xl:[mask-image:none]"
+      >
+        <button
+          type="button"
+          aria-pressed={filter.provider === null}
+          onClick={() => onFilter({ ...filter, provider: null })}
+          className={chip(filter.provider === null)}
+        >
+          {t('market.filterAll')}
+        </button>
+        {MARKET_PROVIDERS.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={filter.provider === name}
+            onClick={() =>
+              onFilter({ ...filter, provider: filter.provider === name ? null : name })
+            }
+            className={`${chip(filter.provider === name)} pl-1.5`}
+          >
+            <ProviderMark initials={providerInitials(name)} tone={providerTone(name)} size="sm" />
+            {name}
+          </button>
+        ))}
+        <span aria-hidden="true" className="bg-line mx-1 my-2 w-px shrink-0" />
+        <button
+          type="button"
+          aria-pressed={filter.fitsHome}
+          onClick={() => onFilter({ ...filter, fitsHome: !filter.fitsHome })}
+          className={chip(filter.fitsHome)}
+        >
+          {t('market.filterFits')}
+        </button>
+        {showBattery && (
+          <button
+            type="button"
+            aria-pressed={filter.withBattery}
+            onClick={() => onFilter({ ...filter, withBattery: !filter.withBattery })}
+            className={chip(filter.withBattery)}
+          >
+            {t('market.filterBattery')}
+          </button>
+        )}
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <p className="text-ink-muted text-[14px]" aria-live="polite">
+          {t('market.resultCount', { count })}
+        </p>
+        <label className="text-ink-muted flex items-center gap-2 text-[14px]">
+          {t('market.sortLabel')}
+          <select
+            value={sort}
+            onChange={(e) => onSort(e.target.value as MarketSort)}
+            className="bg-surface text-ink min-h-11 rounded-full px-4 text-[14.5px] font-semibold shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.08]"
+          >
+            <option value="profit">{t('market.sortProfit')}</option>
+            <option value="price">{t('market.sortPrice')}</option>
+            <option value="payback">{t('market.sortPayback')}</option>
+          </select>
+        </label>
+      </div>
+    </div>
   );
 }
 
@@ -526,7 +745,7 @@ function PriceScale({ items }: { items: Evaluated[] }) {
   const eur = (n: number) => formatCurrency(n, language);
 
   return (
-    <figure className="mt-8">
+    <figure className="mt-6">
       <figcaption className="mb-3 text-[13.5px] text-white/70">{t('market.scaleTitle')}</figcaption>
       <div className="relative h-10">
         <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/20" />
@@ -548,7 +767,7 @@ function PriceScale({ items }: { items: Evaluated[] }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.25 + i * 0.04, duration: DURATION.slow, ease: EASE_IOS }}
             className={`absolute top-1/2 -mt-[7px] -ml-[7px] size-3.5 rounded-full ring-2 ring-[var(--sc-navy)] ${
-              p.pkg.provider === 'EDP' ? 'bg-[#7fb3e6]' : 'bg-sun'
+              SCALE_DOT[providerTone(p.pkg.provider)]
             }`}
             style={{ left: `${pos(p.perKwp)}%` }}
           />
@@ -560,14 +779,12 @@ function PriceScale({ items }: { items: Evaluated[] }) {
         <span>{eur(hi)}</span>
       </div>
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px] text-white/75">
-        <span className="inline-flex items-center gap-2">
-          <span className="bg-sun size-2.5 rounded-full" />
-          Goldenergy
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-[#7fb3e6]" />
-          EDP
-        </span>
+        {[...new Set(points.map((p) => p.pkg.provider))].map((name) => (
+          <span key={name} className="inline-flex items-center gap-2">
+            <span className={`size-2.5 rounded-full ${SCALE_DOT[providerTone(name)]}`} />
+            {name}
+          </span>
+        ))}
       </div>
     </figure>
   );
